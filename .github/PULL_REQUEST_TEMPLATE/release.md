@@ -13,7 +13,7 @@ The changelog entry must already be on development (docs(changelog) PR).
 <!-- One line per PR merged into development since the last Release. -->
 - #
 
-## Issues
+## Related issues
 
-<!-- One line per issue the included PRs close; they close when this merges. -->
-Closes #
+<!-- One "- Closes #n" item per issue the included PRs close; they close when this merges. -->
+- Closes #

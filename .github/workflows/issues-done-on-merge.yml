@@ -1,6 +1,7 @@
 # When a feature PR merges into development, move the issues it closes to
 # Done on the Portfolio project. GitHub does not link "Closes #n" for PRs into
-# a branch other than main, so the keywords are read from the PR body.
+# a branch other than main, so the keywords are read from the PR body's
+# "Related issues" section.
 # Status IDs are documented in CONTRIBUTING.md (Status on the board).
 
 name: Move merged issues to Done
@@ -30,8 +31,11 @@ jobs:
         run: |
           set -euo pipefail
 
-          issues=$(printf '%s' "${PR_BODY:-}" \
-            | grep -oiE '(close[sd]?|fix(e[sd])?|resolve[sd]?) #[0-9]+' \
+          # Only list items (or lines) starting with a closing keyword inside the
+          # "## Related issues" section count (CONTRIBUTING.md).
+          issues=$(printf '%s\n' "${PR_BODY:-}" | tr -d '\r' \
+            | awk '/^## Related issues/ {f=1; next} /^## / {f=0} f' \
+            | grep -oiE '^[[:space:]]*([-*][[:space:]]+)?(close[sd]?|fix(e[sd])?|resolve[sd]?) #[0-9]+' \
             | grep -oE '[0-9]+' | sort -un || true)
 
           if [ -z "$issues" ]; then
