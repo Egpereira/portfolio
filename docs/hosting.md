@@ -50,6 +50,16 @@ The Development environment and every Preview sit behind Cloudflare Access. Prod
 3. They open it, enter their email, and use the code they receive.
 4. When the review is done, remove their email from the policy.
 
+## Email
+
+The public contact address is `hello@eduardopereira.dev`. **Email Routing** (on the eduardopereira.dev zone, **Email → Email Routing**) forwards it to the owner's personal inbox, so that address never appears on the site.
+
+- **Routing rule**: custom address `hello` → *Send to an email* → the verified destination address.
+- **Catch-all**: off. Mail to any other address on the domain is rejected ("Address not found").
+- **DNS**: Email Routing added three MX records (`route1`–`route3.mx.cloudflare.net`) and an SPF TXT record (`v=spf1 include:_spf.mx.cloudflare.net ~all`). They don't affect the site.
+- **Receive only**: replies are sent from the personal inbox's own address. Sending as `hello@` would need a separate sending service.
+- **Activity log**: **Email Routing → Activity log** shows whether a message was forwarded or rejected.
+
 ## GitHub side
 
 The board automation's `PROJECT_TOKEN` secret is described in [CONTRIBUTING.md](../CONTRIBUTING.md) (Status on the board), since it belongs to GitHub, not Cloudflare.

@@ -106,7 +106,7 @@ Docs change in the same commit as the behaviour they describe. Each doc owns one
 | When a change affects… | Update |
 | --- | --- |
 | how to install, run, build or deploy | [README.md](README.md) |
-| hosting, domains, Access or any other Cloudflare dashboard setting | [docs/hosting.md](docs/hosting.md) |
+| hosting, domains, Access, email or any other Cloudflare dashboard setting | [docs/hosting.md](docs/hosting.md) |
 | branches, issues, commits, PRs or Releases | this file, and the skills in `.claude/skills/` that carry its steps |
 | how CSS or markup is written | [docs/styling.md](docs/styling.md) |
 | the meaning of a project term | [GLOSSARY.md](GLOSSARY.md) |
