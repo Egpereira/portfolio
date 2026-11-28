@@ -62,6 +62,10 @@ A PR normally holds **one commit** describing the whole change. It holds more on
 - To change an earlier commit in the branch: `git commit --fixup <sha>`, then `git rebase -i --autosquash origin/development` (with `GIT_SEQUENCE_EDITOR=:` to accept the plan without an editor).
 - Then `git push --force-with-lease`.
 
+### Git hooks
+
+`pnpm install` installs git hooks (configured in `lefthook.yml`). Before each commit they format and lint the staged files, they check the commit message against the format above, and before each push they run the full lint, type-check and unit tests. If a hook fails, fix the cause and try again. CI runs the same checks, so skipping a hook only moves the failure to the PR.
+
 ## Pull requests
 
 - **Title**: in commit format. For a single-commit PR, the title is that commit's first line.
