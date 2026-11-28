@@ -77,7 +77,7 @@ A PR normally holds **one commit** describing the whole change. It holds more on
 ## Pull requests
 
 - **Title**: in commit format. For a single-commit PR, the title is that commit's first line.
-- **Body**:
+- **Body**, following `.github/pull_request_template.md`:
   - **What and why**: a short paragraph.
   - `Closes #<issue>` for each issue it completes.
   - **How it was tested**: commands run and what was checked by hand.
@@ -93,7 +93,7 @@ A PR normally holds **one commit** describing the whole change. It holds more on
 
 - From `development` into `main`, titled `chore(release): YYYY-MM-DD`. For a second Release on the same day, add `.2` (then `.3`, …): `chore(release): 2026-11-28.2`.
 - Before opening it, merge a PR into `development` titled `docs(changelog): add entry for YYYY-MM-DD` that adds the reader-facing entry to [CHANGELOG.md](CHANGELOG.md).
-- The Release PR body lists the PRs included, repeats that changelog entry, and has a `Closes #<issue>` line for every issue those PRs close. Issues therefore close when their work reaches Production.
+- The Release PR body follows `.github/PULL_REQUEST_TEMPLATE/release.md` (on GitHub, add `?template=release.md` to the new-PR URL): it lists the PRs included, repeats that changelog entry, and has a `Closes #<issue>` line for every issue those PRs close. Issues therefore close when their work reaches Production.
 - `git log --first-parent main` then reads as the list of Releases.
 - In Claude Code, `/create-release` runs all of this from the terminal.
 
