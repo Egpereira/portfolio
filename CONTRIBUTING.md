@@ -6,7 +6,7 @@ How work is tracked, committed and merged in this repo. Terms such as Release, P
 
 - `main` builds Production. It only receives Release PRs from `development`.
 - `development` builds the Development environment. Feature PRs target it. `main` is the repository's default branch, so a PR opened on GitHub's website needs its base switched to `development`.
-- Feature branches start from `development` and are named `<type>/<short-slug>`, using the commit types below (for example `feat/theme-toggle`). They may be force-pushed; `main` and `development` may not.
+- Feature branches start from `development` and are named `<type>/<issue-number>-<short-slug>`, using the commit types below (for example `feat/18-theme-toggle`). Without an issue, the number is left out (`chore/update-readme`). They may be force-pushed; `main` and `development` may not.
 
 ## Issues
 

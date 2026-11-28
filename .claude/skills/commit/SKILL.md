@@ -7,7 +7,7 @@ description: Commit changes in this repo following its Conventional Commits and 
 
 The message format and the one-commit-per-change rule are in the **Commits** section of [CONTRIBUTING.md](../../../CONTRIBUTING.md). Read it first; this skill only adds the steps.
 
-1. **Check the branch**: it must be a feature branch, never `main` or `development`. If you are on one of those, create `<type>/<short-slug>` from `development` first.
+1. **Check the branch**: it must be a feature branch, never `main` or `development`. If you are on one of those, create a branch with the `create-branch` skill first.
 2. **Decide: new commit or reshape?** Run `git log --oneline origin/development..HEAD`.
    - No commits yet on the branch → a new commit.
    - The change belongs to an existing commit on the branch (a fix, a review change, more of the same feature) → reshape: `git commit --amend` for the latest commit, or `git commit --fixup <sha>` plus `GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash origin/development` for an earlier one.
