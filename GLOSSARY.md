@@ -19,7 +19,7 @@ Work intended to become a Project once its listed prerequisites (evidence, demo,
 _Avoid_: Draft project, upcoming project
 
 **Client industry**:
-The sector a client project belongs to (e.g. insurance, agriculture, entertainment, communications), used in place of the client's name. Employer names may appear; client names never do.
+The sector a client project belongs to (e.g. insurance, agriculture, entertainment, communications), used in place of the client's name by default. Employer names may appear; a client's name appears only when Eduardo has confirmed it can.
 _Avoid_: Client, customer (when naming them)
 
 **Accessibility statement**:
@@ -77,7 +77,7 @@ The private, never-published holding area for raw notes about work done, includi
 _Avoid_: Raw data, brag/raw
 
 **Brag entry**:
-A curated, public-safe record of one accomplishment (what changed, impact, skills, proof), with client names replaced by their Client industry.
+A curated, public-safe record of one accomplishment (what changed, impact, skills, proof), with client names replaced by their Client industry unless confirmed otherwise.
 _Avoid_: Achievement, highlight (when meaning the record itself)
 
 **Master record**:

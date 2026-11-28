@@ -41,6 +41,7 @@ The full workflow (issues, commits, pull requests, Releases) is in [CONTRIBUTING
 | [GLOSSARY.md](GLOSSARY.md) | The project's vocabulary: Project, Post, Translation, Release and the environments |
 | [docs/adr/](docs/adr/) | Decision records: why Astro, Cloudflare, React Aria and plain CSS |
 | [docs/styling.md](docs/styling.md) | How CSS and markup are written |
+| [brag/README.md](brag/README.md) | The brag database: raw notes kept private, curated entries published |
 | [docs/hosting.md](docs/hosting.md) | Cloudflare settings outside the repo, and how to share a draft with a reviewer |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How work moves from issue to Production |
 | [AGENTS.md](AGENTS.md) | Instructions for AI coding agents working in this repo |
