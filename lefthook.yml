@@ -1,0 +1,29 @@
+# Git hooks. CI runs the same checks, since hooks can be skipped.
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: biome
+      glob: "*.{js,mjs,cjs,ts,tsx,jsx,json,jsonc,astro,css}"
+      run: pnpm exec biome check --write --no-errors-on-unmatched {staged_files}
+      stage_fixed: true
+    - name: stylelint
+      glob: "*.{css,astro}"
+      run: pnpm exec stylelint --allow-empty-input {staged_files}
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: biome
+      run: pnpm exec biome check .
+    - name: stylelint
+      run: pnpm run lint:css
+    - name: astro-check
+      run: pnpm run check
+    - name: unit-tests
+      run: pnpm run --if-present test

@@ -1,0 +1,51 @@
+# eduardopereira.dev
+
+Source for Eduardo Pereira's personal site: a portfolio, an extended résumé and a place for writing, in English and Brazilian Portuguese. It is built with [Astro](https://astro.build), TypeScript and React islands, and hosted on Cloudflare.
+
+The repository is meant to be read, too: how the site is built, tested and released is part of what it shows.
+
+## Run it
+
+You need [nvm](https://github.com/nvm-sh/nvm) (or another way to get the Node version in `.nvmrc`) and [corepack](https://github.com/nodejs/corepack), which provides the pinned pnpm version.
+
+```sh
+nvm use                                   # Node version from .nvmrc
+npm install -g corepack && corepack enable  # once per Node install
+pnpm install                              # also installs the git hooks
+pnpm dev                                  # starts the dev server in the background
+```
+
+The dev server runs at http://localhost:4321. Stop it with `pnpm astro dev stop`.
+
+The other scripts (build, type-check, lint, format) are listed in `package.json`. `pnpm lint` and `pnpm check` run the same checks as the git hooks and CI.
+
+## How it ships
+
+The site is a static build served by Cloudflare Workers ([ADR-0005](docs/adr/0005-cloudflare-workers-static-assets.md)). Cloudflare builds and deploys every push itself (Workers Builds), using `wrangler.jsonc`:
+
+| Branch | Deployed to |
+| --- | --- |
+| `main` | Production, eduardopereira.dev |
+| `development` | Development environment, development.eduardopereira.dev |
+| any feature branch | a Preview at `<branch>.eduardopereira.dev`, linked from its pull request |
+
+- Feature branches merge into `development`; Releases merge `development` into `main`.
+- Work is tracked in the [Portfolio project](https://github.com/users/Egpereira/projects/1).
+
+The full workflow (issues, commits, pull requests, Releases) is in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Where things are explained
+
+| Document | What it covers |
+| --- | --- |
+| [GLOSSARY.md](GLOSSARY.md) | The project's vocabulary: Project, Post, Translation, Release and the environments |
+| [docs/adr/](docs/adr/) | Decision records: why Astro, Cloudflare, React Aria and plain CSS |
+| [docs/styling.md](docs/styling.md) | How CSS and markup are written |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How work moves from issue to Production |
+| [AGENTS.md](AGENTS.md) | Instructions for AI coding agents working in this repo |
+
+## Licence
+
+The **code** is released under the [MIT License](LICENSE).
+
+The **content** is not: the text in `src/content/`, and all images, are © Eduardo Pereira, all rights reserved. Translations of other people's work follow the terms of the original author, credited on each one.
