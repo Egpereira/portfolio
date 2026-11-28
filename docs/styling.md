@@ -21,7 +21,7 @@ The `reset` layer is based on [Josh Comeau's custom CSS reset](https://www.joshw
 
 ## Tokens, not hard-coded values
 
-Font sizes, spacing (margin, padding, gap, inset) and colours always use a token (`var(--…)`), never a literal value. Keywords such as `0`, `auto`, `inherit`, `currentColor` and `transparent` are fine. Only the token files themselves contain raw values.
+Font sizes, spacing (margin, padding, gap, inset) and colours always use a token (`var(--…)`), never a literal value. Keywords such as `0`, `auto`, `inherit`, `currentcolor` and `transparent` are fine. Only the token files themselves contain raw values.
 
 ## Selectors and classes
 
