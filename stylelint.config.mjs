@@ -21,6 +21,13 @@ export default {
 	ignoreFiles: ["dist/**", ".astro/**"],
 	rules: {
 		"block-no-empty": true,
+		// Imports name files and packages for the bundler to resolve, so plain strings read best.
+		"import-notation": "string",
+		// Astro's scoped styles use :global() to reach outside the component.
+		"selector-pseudo-class-no-unknown": [
+			true,
+			{ ignorePseudoClasses: ["global"] },
+		],
 		"selector-max-type": 0,
 		"scale-unlimited/declaration-strict-value": [
 			tokenOnlyProperties,
