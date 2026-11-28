@@ -8,3 +8,20 @@ Personal portfolio site (Astro, TypeScript, React islands), published in English
 - **Workflow**: issues, branches, commits, PRs and Releases follow [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Docs**: after any change, update the docs it affects in the same commit, using the table in CONTRIBUTING.md's **Keeping docs current** section.
 - **Privacy**: everything committed is public. Raw career notes stay in `brag/inbox/` (git-ignored); client names are replaced by their Client industry; location is "Brazil" only.
+
+## Commands
+
+Scripts are in `package.json`; [README.md](README.md) explains setup. What isn't obvious from either:
+
+- **Node version**: run commands on the version in `.nvmrc`. A shell may default to an older Node, where `pnpm` resolves to the wrong install; check `node -v` first.
+- **Dev server**: `pnpm dev` starts it in the background and returns. Use `pnpm astro dev status` to see it and `pnpm astro dev stop` to stop it; leave none running when you finish.
+- **Before calling work done**: `pnpm lint`, `pnpm check` and `pnpm build` all pass. The git hooks run the first two on push, but run them yourself first so failures surface while you still have context.
+
+## Interactive components and accessibility
+
+Interactive components follow [ADR-0003](docs/adr/0003-astro-components-with-react-aria-islands.md): React Aria Components, with interaction rules and acceptance criteria from Magoo. The `magoo` MCP server (configured in `.mcp.json`) is a read-only copy of the Magoo library:
+
+- `search_components` finds a component by name or category; `get_component` returns its full guidance.
+- `get_acceptance_criteria` returns its Gherkin scenarios. Use them as the acceptance criteria and as the basis for its Playwright tests.
+
+Magoo's content is in Brazilian Portuguese. Translate what you use into English for issues, code comments and test names. Before building or changing an interactive component, look it up in Magoo and say which version of the guidance you used.
