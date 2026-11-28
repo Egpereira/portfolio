@@ -28,7 +28,8 @@ Release rules (naming, changelog-first, merge commit) are in the **Release PRs**
    - Collect the issues the included PRs close: `gh pr view <n> --json closingIssuesReferences --jq '.closingIssuesReferences[].number'` for each PR.
    - Open a PR from `development` into `main` with the Release name as the title. The body lists the included PRs, repeats the changelog entry, and has one `Closes #<issue>` line per collected issue. `main` is the default branch, so those issues close when the Release merges, which is when they reach Production.
    - Wait for checks, then merge with `gh pr merge <n> --merge`. Always use a merge commit here, never rebase.
-7. **Verify.**
+7. **Move the released issues to In Production**: set every issue collected in step 6 to **In Production**, as described in CONTRIBUTING.md's **Status on the board**. Do this after the merge, so it overrides the board's own "closed" automation.
+8. **Verify.**
    - `git fetch origin && git log --first-parent origin/main -1 --oneline` shows the Release.
    - Once hosting exists, open Production and check that the changes are live.
 

@@ -30,6 +30,6 @@ Branch naming is in the **Branches** section of [CONTRIBUTING.md](../../../CONTR
 5. **Create it from the latest `development`**: `git fetch origin`, check that the name exists neither locally nor on `origin`, then `git switch --no-track -c <name> origin/development`.
 6. **Mark the issue as started** (only when there is an issue):
    - Run `gh issue edit <n> -R Egpereira/portfolio --add-assignee @me`.
-   - Set its Status to **In Progress** in the [Portfolio project](https://github.com/users/Egpereira/projects/1): find the item ID with `gh project item-list 1 --owner Egpereira --format json`, then run `gh project item-edit --project-id PVT_kwHOALtNS84Bth5i --id <item-id> --field-id PVTSSF_lAHOALtNS84Bth5izhrq9cU --single-select-option-id 47fc9ee4`.
+   - Set its Status to **In Progress**, as described in CONTRIBUTING.md's **Status on the board**.
 
 Finish by telling the user the branch name and, if there is one, the issue it belongs to.
