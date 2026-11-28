@@ -99,6 +99,18 @@ A PR normally holds **one commit** describing the whole change. It holds more on
 - `git log --first-parent main` then reads as the list of Releases.
 - In Claude Code, `/create-release` runs all of this from the terminal.
 
+## Dependency updates
+
+[Renovate](https://docs.renovatebot.com) keeps dependencies current, configured in `renovate.json`:
+
+- It opens PRs into `development` once a week, early on Monday (São Paulo time), and lists everything pending in a **Dependency Dashboard** issue.
+- Related packages arrive together (Astro, React, lint and hooks, Cloudflare, GitHub Actions), and the lockfile is refreshed weekly.
+- A new version is only proposed once it has been published for 3 days, which gives the ecosystem time to catch a compromised release.
+- Minor, patch and digest updates merge on their own (rebase) once CI passes. Major updates wait for review.
+- TypeScript is held below 7 until `astro check` supports it; the rule says when to lift it.
+
+Renovate reads its configuration from `main`, so changes to `renovate.json` take effect at the next Release.
+
 ## Keeping docs current
 
 Docs change in the same commit as the behaviour they describe. Each doc owns one subject:
@@ -112,6 +124,7 @@ Docs change in the same commit as the behaviour they describe. Each doc owns one
 | the meaning of a project term | [GLOSSARY.md](GLOSSARY.md) |
 | a decision recorded in [docs/adr/](docs/adr/) | a **new** record that supersedes the old one; set the old one's status to `superseded by ADR-NNNN` |
 | what agents need to know | [AGENTS.md](AGENTS.md) |
+| how dependencies are updated | this file (Dependency updates) and `renovate.json` |
 | something visitors would notice | [CHANGELOG.md](CHANGELOG.md), at Release time |
 
 Docs point to the environment instead of copying it. Name the `package.json` script or config file rather than repeating its contents, so there is nothing to go stale.

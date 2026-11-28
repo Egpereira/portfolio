@@ -1,0 +1,78 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"description": "Dependency updates. The reasoning is in CONTRIBUTING.md (Dependency updates).",
+	"extends": [
+		"config:recommended",
+		":semanticCommits",
+		"helpers:pinGitHubActionDigests"
+	],
+	"baseBranchPatterns": ["development"],
+	"timezone": "America/Sao_Paulo",
+	"schedule": ["before 6am on monday"],
+	"minimumReleaseAge": "3 days",
+	"internalChecksFilter": "strict",
+	"dependencyDashboard": true,
+	"labels": ["chore"],
+	"automergeType": "pr",
+	"automergeStrategy": "rebase",
+	"platformAutomerge": true,
+	"lockFileMaintenance": {
+		"enabled": true,
+		"automerge": true,
+		"schedule": ["before 6am on monday"]
+	},
+	"packageRules": [
+		{
+			"description": "Low-risk updates merge on their own once CI passes; major updates wait for review.",
+			"matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+			"automerge": true
+		},
+		{
+			"groupName": "astro",
+			"matchPackageNames": ["astro", "@astrojs/**"]
+		},
+		{
+			"groupName": "react",
+			"matchPackageNames": [
+				"react",
+				"react-dom",
+				"@types/react",
+				"@types/react-dom"
+			]
+		},
+		{
+			"groupName": "lint and git hooks",
+			"matchPackageNames": [
+				"@biomejs/biome",
+				"stylelint",
+				"stylelint-**",
+				"postcss-html",
+				"@commitlint/**",
+				"lefthook"
+			]
+		},
+		{
+			"groupName": "cloudflare",
+			"matchPackageNames": ["wrangler"]
+		},
+		{
+			"groupName": "github actions",
+			"matchManagers": ["github-actions"]
+		},
+		{
+			"description": "astro check doesn't support TypeScript 7 yet; lift this when it (or @astrojs/ts-content-mapper) does.",
+			"matchPackageNames": ["typescript"],
+			"allowedVersions": "<7"
+		}
+	],
+	"customManagers": [
+		{
+			"description": "The Magoo MCP server version pinned in .mcp.json.",
+			"customType": "regex",
+			"managerFilePatterns": ["/^\\.mcp\\.json$/"],
+			"matchStrings": ["\"@acessibilidade/magoo-mcp@(?<currentValue>[^\"]+)\""],
+			"depNameTemplate": "@acessibilidade/magoo-mcp",
+			"datasourceTemplate": "npm"
+		}
+	]
+}
