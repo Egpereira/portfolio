@@ -1,0 +1,6 @@
+# Response headers added by Cloudflare. See docs/hosting.md.
+
+# Everything on preview.eduardopereira.dev (the Development environment and
+# every Preview) stays out of search engines. Production is not matched.
+https://:name.preview.eduardopereira.dev/*
+  X-Robots-Tag: noindex, nofollow
