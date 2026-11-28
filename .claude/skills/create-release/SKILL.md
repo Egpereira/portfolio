@@ -25,7 +25,7 @@ Release rules (naming, changelog-first, merge commit) are in the **Release PRs**
    - Wait for checks with `gh pr checks <n> --watch`, then merge with `gh pr merge <n> --rebase --delete-branch`.
    - If a check fails, stop and report it.
 6. **Merge the Release PR.**
-   - Collect the issues the included PRs close: `gh pr view <n> --json closingIssuesReferences --jq '.closingIssuesReferences[].number'` for each PR.
+   - Collect the issues each included PR closes, read from its body as described in CONTRIBUTING.md's **Status on the board**.
    - Open a PR from `development` into `main` with the Release name as the title. The body lists the included PRs, repeats the changelog entry, and has one `Closes #<issue>` line per collected issue. `main` is the default branch, so those issues close when the Release merges, which is when they reach Production.
    - Wait for checks, then merge with `gh pr merge <n> --merge`. Always use a merge commit here, never rebase.
 7. **Move the released issues to In Production**: set every issue collected in step 6 to **In Production**, as described in CONTRIBUTING.md's **Status on the board**. Do this after the merge, so it overrides the board's own "closed" automation.

@@ -36,6 +36,12 @@ gh project item-edit --project-id PVT_kwHOALtNS84Bth5i --field-id PVTSSF_lAHOALt
 
 Option IDs: Todo `f75ad846`, In Progress `47fc9ee4`, Done `98236657`, In Production `240eccea`.
 
+To find the issues a PR closes, read its body. GitHub only links `Closes #n` for PRs into the default branch (`main`), so for a feature PR into `development` the `closingIssuesReferences` field stays empty:
+
+```sh
+gh pr view <n> --json body --jq .body | grep -oiE '(close[sd]?|fix(e[sd])?|resolve[sd]?) #[0-9]+' | grep -oE '[0-9]+'
+```
+
 ## Commits
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/):
