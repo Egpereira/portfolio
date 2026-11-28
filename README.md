@@ -26,8 +26,8 @@ The site is a static build served by Cloudflare Workers ([ADR-0005](docs/adr/000
 | Branch | Deployed to |
 | --- | --- |
 | `main` | Production, eduardopereira.dev |
-| `development` | Development environment, development.eduardopereira.dev |
-| any feature branch | a Preview at `<branch>.eduardopereira.dev`, linked from its pull request |
+| `development` | Development environment, development.preview.eduardopereira.dev |
+| any feature branch | a Preview at `<branch>.preview.eduardopereira.dev` (with `/` in the branch name turned into `-`, e.g. `feat-17-language-switcher`), linked from its pull request |
 
 - Feature branches merge into `development`; Releases merge `development` into `main`.
 - Work is tracked in the [Portfolio project](https://github.com/users/Egpereira/projects/1).
