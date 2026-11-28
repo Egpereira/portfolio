@@ -27,7 +27,9 @@ Branch naming is in the **Branches** section of [CONTRIBUTING.md](../../../CONTR
    - With an issue: `<type>/<issue-number>-<slug>`, for example `feat/17-language-switcher`.
    - Without one: `<type>/<slug>`.
    - The slug is the issue title or description's key words, in lower case, joined by hyphens, with filler words (`add`, `the`, `a`, `and`) dropped. Keep it at most 40 characters.
-5. **Create it from the latest `development`**: `git fetch origin`, check that the name exists neither locally nor on `origin`, then `git switch --no-track -c <name> origin/development`.
+5. **Create it from the latest `development`**: run `git fetch origin` and check that the name exists neither locally nor on `origin`. Then:
+   - With an issue: `gh issue develop <n> -R Egpereira/portfolio --base development --name <name> --checkout`. This creates the branch on GitHub linked to the issue, so it shows under the issue's **Development** section.
+   - Without one: `git switch --no-track -c <name> origin/development`.
 6. **Mark the issue as started** (only when there is an issue):
    - Run `gh issue edit <n> -R Egpereira/portfolio --add-assignee @me`.
    - Set its Status to **In Progress**, as described in CONTRIBUTING.md's **Status on the board**.

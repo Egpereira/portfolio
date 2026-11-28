@@ -81,6 +81,7 @@ A PR normally holds **one commit** describing the whole change. It holds more on
   - **How it was tested**: commands run and what was checked by hand.
   - **Screenshots** for visual changes, in both themes.
   - **Docs**: which docs this PR updated, or why none needed it (see [Keeping docs current](#keeping-docs-current)).
+- **Metadata**: the PR gets the same label and milestone as its issue, and its author as assignee. PRs are not added to the Portfolio project, which tracks issues only. Branches for an issue are created with `gh issue develop`, so the issue lists them under **Development**.
 - **Merging**:
   - Feature PRs into `development` use **rebase and merge**, so their commits land unchanged and history stays linear.
   - Release PRs into `main` use a **merge commit**, so `main` and `development` keep the same commits.
