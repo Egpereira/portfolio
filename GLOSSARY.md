@@ -55,11 +55,11 @@ The public site at eduardopereira.dev, built from `main`.
 _Avoid_: Live, prod (in writing)
 
 **Development environment**:
-The deployed, access-protected, non-indexed site at development.eduardopereira.dev, built from the `development` branch.
+The deployed, access-protected, non-indexed site at development.preview.eduardopereira.dev, built from the `development` branch.
 _Avoid_: Staging, dev (ambiguous with a local machine)
 
 **Preview**:
-A throwaway, access-protected deployment of a single feature branch at `<branch>.eduardopereira.dev`, used to review a pull request or share a draft Post with chosen reviewers.
+A throwaway, access-protected deployment of a single feature branch at `<branch>.preview.eduardopereira.dev`, used to review a pull request or share a draft Post with chosen reviewers.
 _Avoid_: Staging, review app
 
 **Release**:
