@@ -2,7 +2,10 @@
 
 <!-- What changed and why, in a short paragraph. -->
 
-Closes #
+## Related issues
+
+<!-- One list item per issue. "- Closes #n" for each issue this PR completes (only these move issues on the board); "- Related to #n" for context. -->
+- Closes #
 
 ## How it was tested
 

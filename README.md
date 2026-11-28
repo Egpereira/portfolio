@@ -26,8 +26,8 @@ The site is a static build served by Cloudflare Workers ([ADR-0005](docs/adr/000
 | Branch | Deployed to |
 | --- | --- |
 | `main` | Production, eduardopereira.dev |
-| `development` | Development environment, development.eduardopereira.dev |
-| any feature branch | a Preview at `<branch>.eduardopereira.dev`, linked from its pull request |
+| `development` | Development environment, development.preview.eduardopereira.dev |
+| any feature branch | a Preview at `<branch>.preview.eduardopereira.dev` (with `/` in the branch name turned into `-`, e.g. `feat-17-language-switcher`), linked from its pull request |
 
 - Feature branches merge into `development`; Releases merge `development` into `main`.
 - Work is tracked in the [Portfolio project](https://github.com/users/Egpereira/projects/1).
@@ -41,6 +41,8 @@ The full workflow (issues, commits, pull requests, Releases) is in [CONTRIBUTING
 | [GLOSSARY.md](GLOSSARY.md) | The project's vocabulary: Project, Post, Translation, Release and the environments |
 | [docs/adr/](docs/adr/) | Decision records: why Astro, Cloudflare, React Aria and plain CSS |
 | [docs/styling.md](docs/styling.md) | How CSS and markup are written |
+| [brag/README.md](brag/README.md) | The brag database: raw notes kept private, curated entries published |
+| [docs/hosting.md](docs/hosting.md) | Cloudflare settings outside the repo, and how to share a draft with a reviewer |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How work moves from issue to Production |
 | [AGENTS.md](AGENTS.md) | Instructions for AI coding agents working in this repo |
 

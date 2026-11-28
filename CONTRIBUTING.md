@@ -38,10 +38,12 @@ gh project item-edit --project-id PVT_kwHOALtNS84Bth5i --field-id PVTSSF_lAHOALt
 
 Option IDs: Todo `f75ad846`, In Progress `47fc9ee4`, Done `98236657`, In Production `240eccea`.
 
-To find the issues a PR closes, read its body. GitHub only links `Closes #n` for PRs into the default branch (`main`), so for a feature PR into `development` the `closingIssuesReferences` field stays empty:
+To find the issues a PR closes, read the **Related issues** section of its body. The section is a list: `- Closes #n` (or `Fixes`, `Resolves`) for each issue the PR completes, and `- Related to #n` for issues it only touches. Only the closing items count, so issue numbers mentioned anywhere else, or as `Related to`, never move an issue. GitHub only links `Closes #n` for PRs into the default branch (`main`), so for a feature PR into `development` its `closingIssuesReferences` field stays empty and the body is the source:
 
 ```sh
-gh pr view <n> --json body --jq .body | grep -oiE '(close[sd]?|fix(e[sd])?|resolve[sd]?) #[0-9]+' | grep -oE '[0-9]+'
+gh pr view <n> --json body --jq .body \
+  | awk '/^## Related issues/ {f=1; next} /^## / {f=0} f' \
+  | grep -oiE '^[[:space:]]*([-*][[:space:]]+)?(close[sd]?|fix(e[sd])?|resolve[sd]?) #[0-9]+' | grep -oE '[0-9]+'
 ```
 
 ## Commits
@@ -79,7 +81,7 @@ A PR normally holds **one commit** describing the whole change. It holds more on
 - **Title**: in commit format. For a single-commit PR, the title is that commit's first line.
 - **Body**, following `.github/pull_request_template.md`:
   - **What and why**: a short paragraph.
-  - `Closes #<issue>` for each issue it completes.
+  - **Related issues**: a `## Related issues` list with a `- Closes #<issue>` item for each issue it completes, and `- Related to #<issue>` for issues it only touches.
   - **How it was tested**: commands run and what was checked by hand.
   - **Screenshots** for visual changes, in both themes.
   - **Docs**: which docs this PR updated, or why none needed it (see [Keeping docs current](#keeping-docs-current)).
@@ -97,6 +99,18 @@ A PR normally holds **one commit** describing the whole change. It holds more on
 - `git log --first-parent main` then reads as the list of Releases.
 - In Claude Code, `/create-release` runs all of this from the terminal.
 
+## Dependency updates
+
+[Renovate](https://docs.renovatebot.com) keeps dependencies current, configured in `renovate.json`:
+
+- It opens PRs into `development` once a week, early on Monday (São Paulo time), and lists everything pending in a **Dependency Dashboard** issue.
+- Related packages arrive together (Astro, React, lint and hooks, Cloudflare, GitHub Actions), and the lockfile is refreshed weekly.
+- A new version is only proposed once it has been published for 3 days, which gives the ecosystem time to catch a compromised release.
+- Minor, patch and digest updates merge on their own (rebase) once CI passes. Major updates wait for review.
+- TypeScript is held below 7 until `astro check` supports it; the rule says when to lift it.
+
+Renovate reads its configuration from `main`, so changes to `renovate.json` take effect at the next Release.
+
 ## Keeping docs current
 
 Docs change in the same commit as the behaviour they describe. Each doc owns one subject:
@@ -104,11 +118,13 @@ Docs change in the same commit as the behaviour they describe. Each doc owns one
 | When a change affects… | Update |
 | --- | --- |
 | how to install, run, build or deploy | [README.md](README.md) |
+| hosting, domains, Access, email or any other Cloudflare dashboard setting | [docs/hosting.md](docs/hosting.md) |
 | branches, issues, commits, PRs or Releases | this file, and the skills in `.claude/skills/` that carry its steps |
 | how CSS or markup is written | [docs/styling.md](docs/styling.md) |
 | the meaning of a project term | [GLOSSARY.md](GLOSSARY.md) |
 | a decision recorded in [docs/adr/](docs/adr/) | a **new** record that supersedes the old one; set the old one's status to `superseded by ADR-NNNN` |
 | what agents need to know | [AGENTS.md](AGENTS.md) |
+| how dependencies are updated | this file (Dependency updates) and `renovate.json` |
 | something visitors would notice | [CHANGELOG.md](CHANGELOG.md), at Release time |
 
 Docs point to the environment instead of copying it. Name the `package.json` script or config file rather than repeating its contents, so there is nothing to go stale.
