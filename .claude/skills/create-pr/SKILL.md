@@ -15,7 +15,8 @@ PR title, body, merge method and Release rules are in the **Pull requests** sect
    - **Title** in commit format. For a single-commit PR, use the commit's first line.
    - **Body**: what and why, `Closes #<issue>`, how it was tested, screenshots in both themes for visual changes, and the **Docs** line from step 3.
    - Find the issue with `gh issue list -R Egpereira/portfolio --search …` if the user hasn't named it.
-6. **Show the draft title and body**, then create it with `gh pr create --base development --title … --body …`.
+6. **Copy the issue's metadata**: read its label and milestone with `gh issue view <n> --json labels,milestone`. The PR gets the same label and milestone, and you as assignee. It is not added to the Portfolio project, which tracks issues only.
+7. **Show the draft** (title, body, label, milestone), then create it with `gh pr create --base development --title … --body … --assignee @me --label <label> --milestone "<milestone>"`. Leave out `--label` and `--milestone` when there is no issue.
 
 Finish by giving the user the PR URL. Merging is the user's call.
 
