@@ -21,8 +21,15 @@ The other scripts (build, type-check, lint, format) are listed in `package.json`
 
 ## How it ships
 
-- Feature branches merge into `development`, which builds the Development environment.
-- Releases merge `development` into `main`, which builds Production at eduardopereira.dev.
+The site is a static build served by Cloudflare Workers ([ADR-0005](docs/adr/0005-cloudflare-workers-static-assets.md)). Cloudflare builds and deploys every push itself (Workers Builds), using `wrangler.jsonc`:
+
+| Branch | Deployed to |
+| --- | --- |
+| `main` | Production, eduardopereira.dev |
+| `development` | Development environment, development.eduardopereira.dev |
+| any feature branch | a Preview at `<branch>.eduardopereira.dev`, linked from its pull request |
+
+- Feature branches merge into `development`; Releases merge `development` into `main`.
 - Work is tracked in the [Portfolio project](https://github.com/users/Egpereira/projects/1).
 
 The full workflow (issues, commits, pull requests, Releases) is in [CONTRIBUTING.md](CONTRIBUTING.md).
