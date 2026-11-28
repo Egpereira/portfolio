@@ -1,0 +1,20 @@
+/*
+ * Shared overrides for the visitor's accessibility preferences. They sit in
+ * `tokens.preferences`, after the design tokens, so they always win.
+ */
+@layer tokens.preferences {
+	/* Components animate only through the duration tokens, so this covers them all. */
+	@media (prefers-reduced-motion: reduce) {
+		:root {
+			--duration-short: 0s;
+			--duration-medium: 0s;
+		}
+	}
+
+	/* Decorative background patterns add visual noise; drop them when more contrast is asked for. */
+	@media (prefers-contrast: more) {
+		:root {
+			--pattern-page: none;
+		}
+	}
+}

@@ -1,0 +1,57 @@
+/* Element defaults built from the tokens. Only this layer and `reset` style elements directly. */
+@layer base {
+	:root {
+		/* A theme switch overrides --color-scheme; base sits after tokens, so it must read a token, not be overridden. */
+		color-scheme: var(--color-scheme, light dark);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
+
+	body {
+		background-color: var(--color-bg);
+		background-image: var(--pattern-page);
+		background-size: var(--pattern-size);
+		color: var(--color-text);
+		font-family: var(--font-body);
+		font-size: var(--font-size-body);
+		line-height: var(--line-height-body);
+	}
+
+	h1,
+	h2,
+	h3 {
+		font-family: var(--font-heading);
+		font-weight: var(--font-weight-heading);
+		line-height: var(--line-height-heading);
+		letter-spacing: var(--letter-spacing-heading);
+		text-transform: var(--text-transform-heading);
+	}
+
+	a {
+		color: var(--color-link);
+		text-decoration-thickness: var(--underline-thickness);
+		text-underline-offset: var(--underline-offset);
+		transition:
+			text-decoration-thickness var(--duration-short) var(--ease-out),
+			text-underline-offset var(--duration-short) var(--ease-out);
+	}
+
+	a:hover {
+		text-decoration-thickness: var(--underline-thickness-hover);
+		text-underline-offset: var(--underline-offset-hover);
+	}
+
+	:focus-visible {
+		outline: var(--focus-width) solid var(--color-focus);
+		outline-offset: var(--focus-offset);
+	}
+
+	::selection {
+		background-color: var(--color-accent);
+		color: var(--color-on-accent);
+	}
+}
