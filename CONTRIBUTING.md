@@ -38,10 +38,12 @@ gh project item-edit --project-id PVT_kwHOALtNS84Bth5i --field-id PVTSSF_lAHOALt
 
 Option IDs: Todo `f75ad846`, In Progress `47fc9ee4`, Done `98236657`, In Production `240eccea`.
 
-To find the issues a PR closes, read its body. GitHub only links `Closes #n` for PRs into the default branch (`main`), so for a feature PR into `development` the `closingIssuesReferences` field stays empty:
+To find the issues a PR closes, read the **Related issues** section of its body. The section is a list: `- Closes #n` (or `Fixes`, `Resolves`) for each issue the PR completes, and `- Related to #n` for issues it only touches. Only the closing items count, so issue numbers mentioned anywhere else, or as `Related to`, never move an issue. GitHub only links `Closes #n` for PRs into the default branch (`main`), so for a feature PR into `development` its `closingIssuesReferences` field stays empty and the body is the source:
 
 ```sh
-gh pr view <n> --json body --jq .body | grep -oiE '(close[sd]?|fix(e[sd])?|resolve[sd]?) #[0-9]+' | grep -oE '[0-9]+'
+gh pr view <n> --json body --jq .body \
+  | awk '/^## Related issues/ {f=1; next} /^## / {f=0} f' \
+  | grep -oiE '^[[:space:]]*([-*][[:space:]]+)?(close[sd]?|fix(e[sd])?|resolve[sd]?) #[0-9]+' | grep -oE '[0-9]+'
 ```
 
 ## Commits
@@ -79,7 +81,7 @@ A PR normally holds **one commit** describing the whole change. It holds more on
 - **Title**: in commit format. For a single-commit PR, the title is that commit's first line.
 - **Body**, following `.github/pull_request_template.md`:
   - **What and why**: a short paragraph.
-  - `Closes #<issue>` for each issue it completes.
+  - **Related issues**: a `## Related issues` list with a `- Closes #<issue>` item for each issue it completes, and `- Related to #<issue>` for issues it only touches.
   - **How it was tested**: commands run and what was checked by hand.
   - **Screenshots** for visual changes, in both themes.
   - **Docs**: which docs this PR updated, or why none needed it (see [Keeping docs current](#keeping-docs-current)).

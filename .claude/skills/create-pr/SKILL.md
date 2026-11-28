@@ -13,7 +13,7 @@ PR title, body, merge method and Release rules are in the **Pull requests** sect
 4. **Push**: `git push --force-with-lease -u origin HEAD`. The pre-push hook runs lint, type-check and unit tests. If it fails, fix the cause, amend the commit it belongs to, and push again. Done when the push succeeds.
 5. **Write the PR**:
    - **Title** in commit format. For a single-commit PR, use the commit's first line.
-   - **Body**: what and why, `Closes #<issue>`, how it was tested, screenshots in both themes for visual changes, and the **Docs** line from step 3.
+   - **Body**: what and why, a `## Related issues` list (`- Closes #<issue>` per completed issue, `- Related to #<issue>` for context), how it was tested, screenshots in both themes for visual changes, and the **Docs** line from step 3.
    - Find the issue with `gh issue list -R Egpereira/portfolio --search …` if the user hasn't named it.
 6. **Copy the issue's metadata**: read its label and milestone with `gh issue view <n> --json labels,milestone`. The PR gets the same label and milestone, and you as assignee. It is not added to the Portfolio project, which tracks issues only.
 7. **Show the draft** (title, body, label, milestone), then create it with `gh pr create --base development --title … --body … --assignee @me --label <label> --milestone "<milestone>"`. Leave out `--label` and `--milestone` when there is no issue.
