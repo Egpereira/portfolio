@@ -19,6 +19,23 @@ Every piece of work starts as an issue in the [Portfolio GitHub Project](https:/
 5. **One label**: `feat`, `chore`, `ci`, `design`, `content`, `documentation`, `bug` or `question`. The `accessibility` label is for barriers someone reports, as described in [ACCESSIBILITY.md](ACCESSIBILITY.md).
 6. **A milestone**, or none for the backlog.
 
+### Status on the board
+
+| Status | Meaning | Set when |
+| --- | --- | --- |
+| Todo | Not started | the issue is created |
+| In Progress | Being worked on | its branch is created |
+| Done | Merged into `development`, waiting for a Release | its feature PR merges |
+| In Production | Live in Production; the issue is closed | the Release that contains it merges |
+
+To set an issue's Status from the terminal, get its item ID with `gh project item-list 1 --owner Egpereira --format json --limit 100` (the item whose `content.number` is the issue), then run:
+
+```sh
+gh project item-edit --project-id PVT_kwHOALtNS84Bth5i --field-id PVTSSF_lAHOALtNS84Bth5izhrq9cU --id <item-id> --single-select-option-id <option-id>
+```
+
+Option IDs: Todo `f75ad846`, In Progress `47fc9ee4`, Done `98236657`, In Production `240eccea`.
+
 ## Commits
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/):

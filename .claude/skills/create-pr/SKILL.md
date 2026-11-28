@@ -1,6 +1,6 @@
 ---
 name: create-pr
-description: Open a feature pull request into development in this repo. Use when asked to open, create or update a PR.
+description: Open a feature pull request into development in this repo. Use when asked to open, create, update or merge a PR.
 ---
 
 # Create a pull request
@@ -18,5 +18,11 @@ PR title, body, merge method and Release rules are in the **Pull requests** sect
 6. **Show the draft title and body**, then create it with `gh pr create --base development --title … --body …`.
 
 Finish by giving the user the PR URL. Merging is the user's call.
+
+## Merging, when the user asks
+
+1. Merge with `gh pr merge <n> --rebase --delete-branch`.
+2. Set every issue the PR closes (`gh pr view <n> --json closingIssuesReferences`) to **Done**, as described in CONTRIBUTING.md's **Status on the board**.
+3. Sync locally: `git fetch --prune origin`, switch to `development`, `git merge --ff-only origin/development`, and delete the local feature branch.
 
 Releases (`development` into `main`) have their own steps: tell the user to run `/create-release`.
