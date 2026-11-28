@@ -22,8 +22,7 @@ Finish by giving the user the PR URL. Merging is the user's call.
 
 ## Merging, when the user asks
 
-1. Merge with `gh pr merge <n> --rebase --delete-branch`.
-2. Set every issue the PR closes to **Done**. Finding those issues and setting the Status are both described in CONTRIBUTING.md's **Status on the board**.
-3. Sync locally: `git fetch --prune origin`, switch to `development`, `git merge --ff-only origin/development`, and delete the local feature branch.
+1. Merge with `gh pr merge <n> --rebase`. GitHub deletes the branch, and the `issues-done-on-merge` workflow moves the issues it closes to **Done**.
+2. Sync locally: `git fetch --prune origin`, switch to `development`, `git merge --ff-only origin/development`, and delete the local feature branch.
 
 Releases (`development` into `main`) have their own steps: tell the user to run `/create-release`.

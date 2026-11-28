@@ -25,8 +25,10 @@ Every piece of work starts as an issue in the [Portfolio GitHub Project](https:/
 | --- | --- | --- |
 | Todo | Not started | the issue is created |
 | In Progress | Being worked on | its branch is created |
-| Done | Merged into `development`, waiting for a Release | its feature PR merges |
+| Done | Merged into `development`, waiting for a Release | its feature PR merges (automatic) |
 | In Production | Live in Production; the issue is closed | the Release that contains it merges |
+
+Two things move issues automatically. The `issues-done-on-merge` workflow sets an issue to Done when a feature PR that closes it merges into `development`; it uses the `PROJECT_TOKEN` repo secret, a classic personal access token with only the `project` scope that expires yearly and must then be replaced. The board's own workflows close an issue when it reaches In Production, and move a closed issue to In Production.
 
 To set an issue's Status from the terminal, get its item ID with `gh project item-list 1 --owner Egpereira --format json --limit 100` (the item whose `content.number` is the issue), then run:
 
