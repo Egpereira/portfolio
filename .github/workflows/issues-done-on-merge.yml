@@ -47,6 +47,13 @@ jobs:
             }
           }'
 
+          set_status='mutation($project: ID!, $item: ID!, $field: ID!, $option: String!) {
+            updateProjectV2ItemFieldValue(input: {
+              projectId: $project, itemId: $item, fieldId: $field,
+              value: { singleSelectOptionId: $option }
+            }) { projectV2Item { id } }
+          }'
+
           for n in $issues; do
             item_id=$(gh api graphql -f query="$query" -f owner="$OWNER" -f name="$REPO_NAME" -F number="$n" \
               --jq ".data.repository.issue.projectItems.nodes[] | select(.project.id == \"$PROJECT_ID\") | .id" \
@@ -55,7 +62,9 @@ jobs:
               echo "::warning::Issue #$n is not on the project board."
               continue
             fi
-            gh project item-edit --project-id "$PROJECT_ID" --field-id "$STATUS_FIELD_ID" \
-              --id "$item_id" --single-select-option-id "$DONE_OPTION_ID"
+            # Plain GraphQL: `gh project item-edit` also demands the read:org
+            # and read:discussion scopes, which this change doesn't need.
+            gh api graphql -f query="$set_status" -f project="$PROJECT_ID" -f item="$item_id" \
+              -f field="$STATUS_FIELD_ID" -f option="$DONE_OPTION_ID" > /dev/null
             echo "Issue #$n set to Done."
           done
