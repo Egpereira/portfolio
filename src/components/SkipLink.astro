@@ -1,0 +1,36 @@
+---
+/* Hidden until focused; the first Tab on every page lands here (Magoo "Regiões da página", v1.7.0). */
+import { type Language, ui } from "../i18n/ui";
+
+interface Props {
+	lang: Language;
+}
+
+const { lang } = Astro.props;
+---
+
+<a class="skip-link" href="#main">{ui[lang].skipToContent}</a>
+
+<style>
+	@layer components {
+		.skip-link {
+			position: absolute;
+			inset-block-start: var(--space-1);
+			inset-inline-start: var(--space-1);
+			z-index: 1;
+			display: inline-flex;
+			align-items: center;
+			min-block-size: var(--target-min);
+			padding-inline: var(--space-2);
+			border: var(--border-width) solid var(--color-border);
+			background-color: var(--color-surface);
+			color: var(--color-text);
+			font-weight: var(--font-weight-strong);
+			translate: 0 -200%;
+		}
+
+		.skip-link:focus-visible {
+			translate: none;
+		}
+	}
+</style>

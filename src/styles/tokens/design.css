@@ -50,6 +50,9 @@
 		--content-max: 70rem;
 		--measure: 65ch;
 		--gutter: clamp(var(--space-2), 4vw, var(--space-6));
+		--layout-columns: [full-start] minmax(var(--gutter), 1fr) [content-start]
+			min(100% - 2 * var(--gutter), var(--content-max)) [content-end]
+			minmax(var(--gutter), 1fr) [full-end];
 
 		/*
 		 * Interactive targets are at least 44 × 44px (WCAG 2.5.5, AAA). It is a floor
@@ -86,10 +89,12 @@
 		--focus-width: var(--border-2);
 		--focus-offset: var(--border-2);
 		--focus-offset-raised: calc(var(--offset-1) + var(--focus-offset));
+
+		/* On hover the underline thickens but stays below the text; moving it up into the letters made it vanish. */
 		--underline-thickness: 2px;
-		--underline-thickness-hover: 0.35em;
+		--underline-thickness-hover: 0.2em;
 		--underline-offset: 0.15em;
-		--underline-offset-hover: -0.1em;
+		--underline-offset-hover: var(--underline-offset);
 
 		/* Motion. tokens.preferences sets the durations to 0s under reduced motion. */
 		--duration-short: var(--duration-120);

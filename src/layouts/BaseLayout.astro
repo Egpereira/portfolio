@@ -1,0 +1,59 @@
+---
+/*
+ * The shell every page shares: skip link, header, main content on the
+ * 3-column grid, and footer. Regions follow Magoo "Regiões da página" (v1.7.0).
+ */
+import "../styles/global.css";
+import "../styles/tokens/design.css";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SkipLink from "../components/SkipLink.astro";
+import type { Language } from "../i18n/ui";
+
+interface Props {
+	title: string;
+	lang?: Language;
+	/* "full" puts the halftone behind the whole page; "fade" fades it out for longer reads. */
+	pattern?: "full" | "fade";
+}
+
+const { title, lang = "en", pattern = "fade" } = Astro.props;
+---
+
+<html lang={lang} data-pattern={pattern}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+	</head>
+	<body class="body">
+		<SkipLink lang={lang} />
+		<SiteHeader lang={lang} />
+		<main id="main" class="main">
+			<slot />
+		</main>
+		<SiteFooter lang={lang} />
+	</body>
+</html>
+
+<style>
+	@layer components {
+		/* The footer stays at the bottom on short pages. */
+		.body {
+			display: grid;
+			grid-template-rows: auto 1fr auto;
+			min-block-size: 100dvh;
+		}
+
+		.main {
+			display: grid;
+			grid-template-columns: var(--layout-columns);
+			align-content: start;
+			padding-block: var(--space-6) var(--space-10);
+		}
+
+		.main > :global(*) {
+			grid-column: content;
+		}
+	}
+</style>

@@ -1,0 +1,99 @@
+---
+import { type Language, ui } from "../i18n/ui";
+
+interface Props {
+	lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const home = "/";
+const links = [
+	{ href: "/about/", label: t.about },
+	{ href: "/resume/", label: t.resume },
+];
+const path = Astro.url.pathname.endsWith("/")
+	? Astro.url.pathname
+	: `${Astro.url.pathname}/`;
+const current = (href: string) => (href === path ? "page" : undefined);
+---
+
+<header class="header">
+	<div class="inner">
+		<a class="name" href={home} aria-current={current(home)}>
+			Eduardo Pereira<span class="visually-hidden">, {t.homeLabel}</span>
+		</a>
+		<nav aria-label={t.mainNav}>
+			<ul class="links">
+				{
+					links.map((link) => (
+						<li>
+							<a class="link" href={link.href} aria-current={current(link.href)}>
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<style>
+	@layer components {
+		.header {
+			display: grid;
+			grid-template-columns: var(--layout-columns);
+			border-block-end: var(--border-width) solid var(--color-border);
+		}
+
+		/* Name on the start side, links on the end; the links wrap below on narrow screens. */
+		.inner {
+			grid-column: content;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--space-1) var(--space-4);
+			padding-block: var(--space-2);
+		}
+
+		.name {
+			display: inline-flex;
+			align-items: center;
+			min-block-size: var(--target-min);
+			color: var(--color-text);
+			font-family: var(--font-heading);
+			font-size: var(--font-size-h3);
+			line-height: var(--line-height-heading);
+			text-decoration: none;
+		}
+
+		.links {
+			display: flex;
+			flex-wrap: wrap;
+			gap: var(--space-half) var(--space-3);
+			padding: 0;
+			list-style: none;
+		}
+
+		.link {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-block-size: var(--target-min);
+			min-inline-size: var(--target-min);
+			color: var(--color-text);
+			text-decoration-color: transparent;
+		}
+
+		.link:hover,
+		.link[aria-current="page"] {
+			text-decoration-color: var(--color-accent);
+		}
+
+		.link[aria-current="page"] {
+			font-weight: var(--font-weight-strong);
+		}
+	}
+</style>
