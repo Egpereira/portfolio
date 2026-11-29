@@ -1,7 +1,14 @@
 ---
+import Hero from "../components/Hero.astro";
+import { profile } from "../data/profile";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Eduardo Pereira" lang="en" alternate="/" pattern="full">
-	<h1>Eduardo Pereira</h1>
+<BaseLayout
+	title={`${profile.name}, ${profile.role.en}`}
+	lang="en"
+	alternate="/"
+	pattern="full"
+>
+	<Hero lang="en" />
 </BaseLayout>

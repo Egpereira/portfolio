@@ -32,6 +32,11 @@ const english = lang === "en" ? self : counterpart;
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
+		<!-- Declared before any stylesheet: CSS fixes layer order where each name first appears. -->
+		<style is:inline>
+			@layer reset, tokens, base, components, utilities;
+			@layer tokens.primitives, tokens.design, tokens.preferences;
+		</style>
 		{
 			counterpart && (
 				<>
@@ -61,6 +66,7 @@ const english = lang === "en" ? self : counterpart;
 		}
 
 		.main {
+			container: page / inline-size;
 			display: grid;
 			grid-template-columns: var(--layout-columns);
 			align-content: start;

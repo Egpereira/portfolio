@@ -78,6 +78,7 @@
 		/* tokens.preferences sets these to 0s under reduced motion. */
 		--duration-short: var(--duration-120);
 		--duration-medium: var(--duration-260);
+		--duration-long: var(--duration-600);
 		--ease-out: var(--ease-snappy);
 		--ease-spring: var(--ease-bounce);
 	}

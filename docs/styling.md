@@ -6,7 +6,7 @@ How CSS and markup are written in this repo. The reasoning behind the approach i
 
 - **`.astro` components**: in the component's own `<style>` block, which Astro scopes automatically.
 - **React islands**: in a `Component.module.css` file next to the component. Style React Aria's state attributes (`[data-focused]`, `[data-pressed]`) instead of adding state classes.
-- **Global styles** sit in cascade layers, in this order: `reset`, `tokens`, `base`, `components`, `utilities`. Only `reset` and `base` style elements directly. `src/styles/utilities.css` holds the global helpers: `.visually-hidden` (hidden on screen, still read by screen readers) and `.full-bleed`. The order is declared once in `src/styles/global.css`, which every page imports first.
+- **Global styles** sit in cascade layers, in this order: `reset`, `tokens`, `base`, `components`, `utilities`. Only `reset` and `base` style elements directly. `src/styles/utilities.css` holds the global helpers: `.visually-hidden` (hidden on screen, still read by screen readers) and `.full-bleed`. The order is declared once, in an inline `<style>` at the top of `BaseLayout`'s `<head>`, so it comes before any bundled CSS whatever the import order.
 - **Component styles go inside `@layer components { … }`**. Astro's scoped styles are otherwise unlayered, and unlayered styles beat every layer, including `utilities`.
 - **When a component's `<style>` passes about 150 lines**, split the component into smaller ones. Moving the CSS to another file is not the fix: a plain imported stylesheet is global, and a big style block usually means the component is doing too much.
 
@@ -95,7 +95,7 @@ Focus indicators meet WCAG 2.2 SC 2.4.13 Focus Appearance (AAA), not just the AA
 
 ## Motion
 
-- Transitions and animations take their timing from the duration and easing tokens (`--duration-short`, `--duration-medium`, `--ease-out`, `--ease-spring`), so reduced motion is handled in one place.
+- Transitions and animations take their timing from the duration and easing tokens (`--duration-short`, `--duration-medium`, `--duration-long`, `--ease-out`, `--ease-spring`), so reduced motion is handled in one place.
 - Nothing sits rotated or skewed at rest, because angled content is harder to read. Tilt and lift are hover or focus effects only.
 - Micro-interactions are welcome where they fit and help, never required.
 

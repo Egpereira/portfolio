@@ -1,13 +1,4 @@
-/*
- * Entry point for global styles. The layer order is declared once, here,
- * before anything else, so every later layer block slots into it.
- * Component styles live in their own components inside `@layer components`.
- */
-@layer reset, tokens, base, components, utilities;
-
-/* Primitives hold raw values, design maps them to roles, and the visitor's preferences override both. */
-@layer tokens.primitives, tokens.design, tokens.preferences;
-
+/* The layer order is declared in BaseLayout. */
 @import "./reset.css";
 @import "./tokens/preferences.css";
 @import "./base.css";

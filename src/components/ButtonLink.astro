@@ -1,0 +1,58 @@
+---
+interface Props {
+	href: string;
+	variant?: "primary" | "secondary";
+}
+
+const { href, variant = "primary" } = Astro.props;
+---
+
+<a class:list={["button", variant]} href={href}><slot /></a>
+
+<style>
+	@layer components {
+		.button {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-block-size: var(--target-min);
+			padding-inline: var(--space-3);
+			border: var(--border-width) solid var(--color-shadow);
+			box-shadow: var(--shadow-button);
+			font-weight: var(--font-weight-strong);
+			text-decoration: none;
+			transition:
+				translate var(--duration-long) var(--ease-out),
+				box-shadow var(--duration-long) var(--ease-out);
+		}
+
+		.button:focus-visible {
+			outline-offset: var(--focus-offset-raised);
+		}
+
+		@media (hover: hover) {
+			.button:hover {
+				translate: 0 calc(var(--press-depth) / -2);
+				transition-duration: var(--duration-medium);
+				transition-timing-function: var(--ease-spring);
+			}
+		}
+
+		/* Instant: a click is about as short as a transition, so an animated press gets cut off. */
+		.button:active {
+			translate: var(--press-depth) var(--press-depth);
+			box-shadow: var(--shadow-button-pressed);
+			transition-duration: 0s;
+		}
+
+		.primary {
+			background-color: var(--color-accent);
+			color: var(--color-on-accent);
+		}
+
+		.secondary {
+			background-color: var(--color-surface);
+			color: var(--color-text);
+		}
+	}
+</style>
