@@ -4,6 +4,7 @@
 		:root {
 			--duration-short: 0s;
 			--duration-medium: 0s;
+			--duration-long: 0s;
 		}
 	}
 

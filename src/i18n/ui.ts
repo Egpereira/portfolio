@@ -13,6 +13,7 @@ export const ui = {
 		about: "About",
 		resume: "Résumé",
 		contact: "Contact",
+		getInTouch: "Get in touch",
 		linkedin: "https://www.linkedin.com/in/egpereira",
 	},
 	"pt-BR": {
@@ -26,6 +27,7 @@ export const ui = {
 		about: "Sobre",
 		resume: "Currículo",
 		contact: "Contato",
+		getInTouch: "Entre em contato",
 		linkedin: "https://www.linkedin.com/in/egpereira/?locale=pt-BR",
 	},
 } satisfies Record<Language, Record<string, string>>;
