@@ -68,6 +68,10 @@ Size things with limits and rules, not fixed values, so layouts survive zoom, la
 
 Use logical properties, which follow the writing direction, instead of physical ones: `margin-inline` and `margin-block` instead of `margin-left`/`margin-top`, likewise `padding-inline`, `padding-block`, `inset-inline-start`, `border-block-end`, `inline-size` and `block-size`, `max-inline-size`, and `text-align: start`. They read as "along the line" and "across lines", and keep the layout correct if a language with another direction is ever added.
 
+## Links
+
+Links are underlined in the text colour. On hover the underline thickens and turns the accent colour; this lives in `base.css`, so a component only needs its own rule when it changes the underline at rest, as the nav does by hiding it.
+
 ## Icons and external links
 
 - Icons come from [Phosphor](https://phosphoricons.com/) (`@phosphor-icons/core`): the bold weight for interface icons. Import each SVG on its own (`…/assets/bold/<name>-bold.svg?raw`), so only the icons used are bundled.

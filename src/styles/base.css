@@ -40,6 +40,7 @@
 	}
 
 	a:hover {
+		text-decoration-color: var(--color-accent);
 		text-decoration-thickness: var(--underline-thickness-hover);
 		text-underline-offset: var(--underline-offset-hover);
 	}
