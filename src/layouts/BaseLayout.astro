@@ -1,8 +1,4 @@
 ---
-/*
- * The shell every page shares: skip link, header, main content on the
- * 3-column grid, and footer. Regions follow Magoo "Regiões da página" (v1.7.0).
- */
 import "../styles/global.css";
 import "../styles/tokens/design.css";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -14,13 +10,8 @@ import type { Language } from "../i18n/ui";
 interface Props {
 	title: string;
 	lang: Language;
-	/*
-	 * This page's path in the other language, without the language prefix
-	 * (usually the same slug, such as "/about/"), or null when it has no
-	 * other-language version. Required, so no page can forget it (#17).
-	 */
+	/* The page's path in the other language, or null when it has none. */
 	alternate: string | null;
-	/* "full" puts the halftone behind the whole page; "fade" fades it out for longer reads. */
 	pattern?: "full" | "fade";
 }
 
@@ -63,7 +54,6 @@ const english = lang === "en" ? self : counterpart;
 
 <style>
 	@layer components {
-		/* The footer stays at the bottom on short pages. */
 		.body {
 			display: grid;
 			grid-template-rows: auto 1fr auto;

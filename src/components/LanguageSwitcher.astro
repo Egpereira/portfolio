@@ -1,17 +1,9 @@
 ---
-/*
- * Shows both site languages as short codes, with the current one marked; the
- * other is a plain link to the same page in that language (#17). With two
- * languages there is only ever one destination, so it needs no menu or script.
- * Each code is completed with hidden text ("EN - English"), so the accessible
- * name starts with what is visible (Magoo "Links", v1.7.0; WCAG 2.5.3).
- */
 import translateIcon from "@phosphor-icons/core/assets/bold/translate-bold.svg?raw";
 import { type Language, languages, ui } from "../i18n/ui";
 
 interface Props {
 	lang: Language;
-	/* The other language's version of this page, or its home page when there is none. */
 	href: string;
 }
 
@@ -58,7 +50,6 @@ const { lang, href } = Astro.props;
 			margin-inline-end: calc(-1 * var(--space-1));
 		}
 
-		/* In the header's one-line layout (see SiteHeader): a divider between the primary nav and the switcher. */
 		@container site-header (width >= 44rem) {
 			.switcher::before {
 				content: "";
@@ -69,7 +60,6 @@ const { lang, href } = Astro.props;
 			}
 		}
 
-		/* Sized in em, so the icon follows the text when it is enlarged. */
 		.glyph {
 			display: inline-flex;
 			inline-size: 1em;
@@ -92,7 +82,6 @@ const { lang, href } = Astro.props;
 			color: var(--color-text-muted);
 		}
 
-		/* Both options get the same padding, so the spacing matches whichever is current. */
 		.option {
 			display: inline-flex;
 			align-items: center;

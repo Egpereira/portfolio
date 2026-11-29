@@ -5,7 +5,6 @@ import LanguageSwitcher from "./LanguageSwitcher.astro";
 
 interface Props {
 	lang: Language;
-	/* Where the language switcher leads: this page in the other language, or that language's home. */
 	switchHref: string;
 }
 
@@ -40,7 +39,6 @@ const current = (href: string) => (href === path ? "page" : undefined);
 				}
 			</ul>
 		</nav>
-		<!-- Utility controls: the language switcher now, the theme toggle with #18. Last in focus order. -->
 		<div class="tools">
 			<LanguageSwitcher lang={lang} href={switchHref} />
 		</div>
@@ -49,7 +47,6 @@ const current = (href: string) => (href === path ? "page" : undefined);
 
 <style>
 	@layer components {
-		/* A named size container: the header and the language switcher change layout from its width. */
 		.header {
 			container: site-header / inline-size;
 			display: grid;
@@ -57,11 +54,7 @@ const current = (href: string) => (href === path ? "page" : undefined);
 			border-block-end: var(--border-width) solid var(--color-border);
 		}
 
-		/*
-		 * Mobile first: the tools in the top right corner, then the name and the
-		 * links centred below. The tools come last in the HTML, so they stay last
-		 * in focus order wherever they are shown.
-		 */
+		/* The tools are last in the HTML, so they stay last in focus order. */
 		.inner {
 			grid-column: content;
 			display: grid;
@@ -81,7 +74,6 @@ const current = (href: string) => (href === path ? "page" : undefined);
 			align-items: center;
 		}
 
-		/* Once everything fits on one line: the name on the start side, the links and tools on the end. */
 		@container site-header (width >= 44rem) {
 			.inner {
 				grid-template-areas: "name primary tools";

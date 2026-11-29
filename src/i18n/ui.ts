@@ -1,6 +1,3 @@
-/**
- * Interface strings for the site shell, by language.
- */
 export const languages = ["en", "pt-BR"] as const;
 export type Language = (typeof languages)[number];
 

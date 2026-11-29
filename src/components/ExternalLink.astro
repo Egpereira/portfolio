@@ -1,8 +1,4 @@
 ---
-/*
- * A link to another site. It opens in a new tab and says so: visually with an
- * icon, and in words for screen readers (Magoo "Links", v1.7.0).
- */
 import arrowSquareOut from "@phosphor-icons/core/assets/bold/arrow-square-out-bold.svg?raw";
 import { type Language, ui } from "../i18n/ui";
 
@@ -28,7 +24,6 @@ const { href, lang, class: className } = Astro.props;
 			gap: var(--space-half);
 		}
 
-		/* Sized in em, so the icon follows the link text when it is enlarged. */
 		.icon {
 			display: inline-flex;
 			flex-shrink: 0;
