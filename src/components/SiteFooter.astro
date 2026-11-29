@@ -21,7 +21,7 @@ const profiles = [
 		<!-- role="list": Safari drops list semantics from unstyled lists outside a nav. -->
 		<ul class="links" role="list">
 			<li>
-				<a href={`mailto:${contact.email}`}>{contact.email}</a>
+				<a class="link" href={`mailto:${contact.email}`}>{contact.email}</a>
 			</li>
 			{
 				profiles.map((profile) => (
@@ -61,6 +61,10 @@ const profiles = [
 			gap: var(--space-half) var(--space-3);
 			padding: 0;
 			list-style: none;
+		}
+
+		.link {
+			display: inline-flex;
 		}
 
 		.copyright {
