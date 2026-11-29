@@ -1,6 +1,6 @@
 # Styling and markup rules
 
-How CSS and markup are written in this repo. The reasoning behind the approach is in [ADR-0004](adr/0004-modern-css-without-a-utility-framework.md).
+How CSS and markup are written in this repo. The reasoning behind the approach is in [ADR-0004](adr/0004-modern-css-without-a-utility-framework.md). The visual design itself (ink on paper, fonts, halftone, accent) is recorded in [ADR-0006](adr/0006-ink-on-paper-design.md).
 
 ## Where styles live
 
