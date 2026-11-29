@@ -1,13 +1,7 @@
-/*
- * Semantic tokens: the roles components use, mapped onto the primitives for
- * the light and dark themes. The design: ink on paper, with thick panel
- * borders, hard shadows, caption boxes and a halftone page (ADR-0006).
- */
 @import "./primitives.css";
 
 @layer tokens.design {
 	:root {
-		/* Colour. Every text and UI pair meets WCAG 2.2 AA in both themes. */
 		--color-bg: light-dark(var(--neutral-50), var(--neutral-950));
 		--color-surface: light-dark(var(--neutral-0), var(--neutral-850));
 		--color-text: light-dark(var(--neutral-900), var(--neutral-100));
@@ -45,19 +39,12 @@
 		--letter-spacing-heading: var(--tracking-normal);
 		--letter-spacing-label: var(--tracking-wide);
 		--text-transform-heading: none;
-
-		/* Layout: limits, not fixed sizes. See "Layout" in docs/styling.md. */
 		--content-max: 70rem;
 		--measure: 65ch;
 		--gutter: clamp(var(--space-2), 4vw, var(--space-6));
 		--layout-columns: [full-start] minmax(var(--gutter), 1fr) [content-start]
 			min(100% - 2 * var(--gutter), var(--content-max)) [content-end]
 			minmax(var(--gutter), 1fr) [full-end];
-
-		/*
-		 * Interactive targets are at least 44 × 44px (WCAG 2.5.5, AAA). It is a floor
-		 * in CSS px, as the criterion is; larger text still grows the target past it.
-		 */
 		--target-min: 44px;
 
 		/* Shape */
@@ -69,8 +56,6 @@
 		--shadow-card-hover: var(--offset-3) var(--offset-3) 0 var(--color-accent);
 		--shadow-button: var(--offset-1) var(--offset-1) 0 var(--color-shadow);
 		--shadow-button-pressed: 0 0 0 var(--color-shadow);
-
-		/* Halftone: small, fine dots read as a discreet pattern. */
 		--halftone: radial-gradient(var(--color-halftone) 1px, transparent 1.5px);
 		--pattern-page: var(--halftone);
 		--pattern-size: 0.75rem 0.75rem;
@@ -80,12 +65,6 @@
 		--tilt-hover: -1deg;
 		--lift-hover: calc(-1 * var(--offset-2));
 		--press-depth: var(--offset-1);
-
-		/*
-		 * Focus meets WCAG 2.2 SC 2.4.13 Focus Appearance (AAA): a 2px solid ring,
-		 * 3:1 or more against what it covers. Anything with a hard shadow uses the
-		 * raised offset, so the ring clears the shadow instead of running over it.
-		 */
 		--focus-width: var(--border-2);
 		--focus-offset: var(--border-2);
 		--focus-offset-raised: calc(var(--offset-1) + var(--focus-offset));
@@ -96,14 +75,13 @@
 		--underline-offset: 0.15em;
 		--underline-offset-hover: var(--underline-offset);
 
-		/* Motion. tokens.preferences sets the durations to 0s under reduced motion. */
+		/* tokens.preferences sets these to 0s under reduced motion. */
 		--duration-short: var(--duration-120);
 		--duration-medium: var(--duration-260);
 		--ease-out: var(--ease-snappy);
 		--ease-spring: var(--ease-bounce);
 	}
 
-	/* Pages with longer text: the halftone fades to flat paper before the reading starts. */
 	:root[data-pattern="fade"] {
 		--pattern-page:
 			linear-gradient(transparent, var(--color-bg) 30rem), var(--halftone);

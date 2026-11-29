@@ -1,4 +1,3 @@
-/* Element defaults built from the tokens. Only this layer and `reset` style elements directly. */
 @layer base {
 	:root {
 		/* A theme switch overrides --color-scheme; base sits after tokens, so it must read a token, not be overridden. */

@@ -1,6 +1,4 @@
-/* Single-purpose helpers, usable from any component. They come last, so they win over component styles. */
 @layer utilities {
-	/* Hidden on screen, still read by screen readers. */
 	.visually-hidden:not(:focus-within, :active) {
 		position: absolute;
 		inline-size: 1px;
@@ -10,7 +8,6 @@
 		white-space: nowrap;
 	}
 
-	/* Spans the whole width of a page grid built on --layout-columns. */
 	.full-bleed {
 		grid-column: full;
 	}
