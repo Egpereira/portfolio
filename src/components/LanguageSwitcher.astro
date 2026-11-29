@@ -1,0 +1,111 @@
+---
+/*
+ * Shows both site languages as short codes, with the current one marked; the
+ * other is a plain link to the same page in that language (#17). With two
+ * languages there is only ever one destination, so it needs no menu or script.
+ * Each code is completed with hidden text ("EN - English"), so the accessible
+ * name starts with what is visible (Magoo "Links", v1.7.0; WCAG 2.5.3).
+ */
+import translateIcon from "@phosphor-icons/core/assets/bold/translate-bold.svg?raw";
+import { type Language, languages, ui } from "../i18n/ui";
+
+interface Props {
+	lang: Language;
+	/* The other language's version of this page, or its home page when there is none. */
+	href: string;
+}
+
+const { lang, href } = Astro.props;
+---
+
+<nav aria-label={ui[lang].switchLanguage}>
+	<div class="switcher">
+		<span class="glyph" aria-hidden="true" set:html={translateIcon} />
+		<ul class="options">
+			{
+				languages.map((option, index) => (
+					<li class="item">
+						{index > 0 && (
+							<span class="separator" aria-hidden="true">
+								/
+							</span>
+						)}
+						{option === lang ? (
+							<span class="option current" lang={option} aria-current="true">
+								{ui[option].languageCode}
+								<span class="visually-hidden"> - {ui[option].languageName}</span>
+							</span>
+						) : (
+							<a class="option link" href={href} hreflang={option} lang={option}>
+								{ui[option].languageCode}
+								<span class="visually-hidden"> - {ui[option].languageName}</span>
+							</a>
+						)}
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</nav>
+
+<style>
+	@layer components {
+		/* The negative end margin cancels the last option's padding, so its text lines up with the content edge. */
+		.switcher {
+			display: inline-flex;
+			align-items: center;
+			gap: var(--space-1);
+			margin-inline-end: calc(-1 * var(--space-1));
+		}
+
+		/* In the header's one-line layout (see SiteHeader): a divider between the primary nav and the switcher. */
+		@container site-header (width >= 44rem) {
+			.switcher::before {
+				content: "";
+				inline-size: var(--border-2);
+				block-size: 1.25em;
+				margin-inline-end: var(--space-2);
+				background-color: var(--color-border);
+			}
+		}
+
+		/* Sized in em, so the icon follows the text when it is enlarged. */
+		.glyph {
+			display: inline-flex;
+			inline-size: 1em;
+			block-size: 1em;
+		}
+
+		.options {
+			display: flex;
+			align-items: center;
+			padding: 0;
+			list-style: none;
+		}
+
+		.item {
+			display: flex;
+			align-items: center;
+		}
+
+		.separator {
+			color: var(--color-text-muted);
+		}
+
+		/* Both options get the same padding, so the spacing matches whichever is current. */
+		.option {
+			display: inline-flex;
+			align-items: center;
+			min-block-size: var(--target-min);
+			padding-inline: var(--space-1);
+		}
+
+		.current {
+			font-weight: var(--font-weight-strong);
+		}
+
+		.link {
+			color: var(--color-text);
+		}
+	}
+</style>

@@ -1,5 +1,6 @@
 ---
 import { contact, type Language, ui } from "../i18n/ui";
+import ExternalLink from "./ExternalLink.astro";
 
 interface Props {
 	lang: Language;
@@ -8,8 +9,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = ui[lang];
 const year = new Date().getFullYear();
-const links = [
-	{ href: `mailto:${contact.email}`, label: contact.email },
+const profiles = [
 	{ href: t.linkedin, label: "LinkedIn" },
 	{ href: contact.github, label: "GitHub" },
 ];
@@ -18,13 +18,17 @@ const links = [
 <footer class="footer">
 	<div class="inner">
 		<h2 class="visually-hidden">{t.contact}</h2>
-		<ul class="links">
+		<!-- role="list": Safari drops list semantics from unstyled lists outside a nav. -->
+		<ul class="links" role="list">
+			<li>
+				<a href={`mailto:${contact.email}`}>{contact.email}</a>
+			</li>
 			{
-				links.map((link) => (
+				profiles.map((profile) => (
 					<li>
-						<a class="link" href={link.href}>
-							{link.label}
-						</a>
+						<ExternalLink href={profile.href} lang={lang}>
+							{profile.label}
+						</ExternalLink>
 					</li>
 				))
 			}
@@ -57,14 +61,6 @@ const links = [
 			gap: var(--space-half) var(--space-3);
 			padding: 0;
 			list-style: none;
-		}
-
-		.link {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			min-block-size: var(--target-min);
-			min-inline-size: var(--target-min);
 		}
 
 		.copyright {

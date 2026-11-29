@@ -45,6 +45,14 @@ The `reset` layer is based on [Josh Comeau's custom CSS reset](https://www.joshw
 - `--content-max` (70rem) caps the content column. `--gutter` keeps at least 16px on each side on small screens and grows to 48px on large ones.
 - Running text is capped at `--measure` (65ch), about 65 characters per line, well under WCAG 1.4.8's 80. It is in `ch`, so it grows with the font.
 
+## Mobile first
+
+Write styles for the smallest screen first, then add what changes as space grows.
+
+- The default styles, outside any query, are the small-screen layout.
+- Larger layouts come in `min-width` queries, written as `(width >= …)`. Prefer container queries (`@container`) when a component's layout depends on the space it has, not on the whole viewport.
+- Avoid `max-width` queries (`width < …`) that undo styles for small screens; turn them around so small screens get the defaults.
+
 ## Sizing with limits
 
 Size things with limits and rules, not fixed values, so layouts survive zoom, larger default fonts and text spacing changes (WCAG 1.4.4, 1.4.10 and 1.4.12).
@@ -52,13 +60,19 @@ Size things with limits and rules, not fixed values, so layouts survive zoom, la
 - Prefer `min()`, `max()`, `clamp()`, `minmax()`, `max-inline-size` and `min-block-size` over fixed `width` and `height`.
 - Never give a box that holds text a fixed height; let its content size it.
 - Minimums are fine: `min-inline-size` and `min-block-size` set a floor without stopping growth. Keep them small enough to fit a 320px-wide viewport.
-- Interactive targets (buttons, nav links, icon buttons, form controls) are at least 44 × 44px, WCAG 2.5.5 Target Size (Enhanced, AAA), whenever possible: give them `min-inline-size` and `min-block-size` of `--target-min`. It is in `px` on purpose: the criterion is measured in CSS pixels, and as a floor it never stops the target growing with its text. Links inside running text are exempt, as the criterion allows; never shrink a target below the 24px AA minimum (2.5.8).
+- Interactive targets (buttons, nav links, icon buttons, form controls) aim for 44 × 44px, WCAG 2.5.5 Target Size (Enhanced, AAA), using `min-inline-size` and `min-block-size` of `--target-min`. Don't force it where a 44px box would look wrong, for example a short code like "EN" or links in a footer list; padding is often enough there. It is in `px` on purpose: the criterion is measured in CSS pixels, and as a floor it never stops the target growing with its text. Links inside running text are exempt, as the criterion allows; never shrink a target below the 24px AA minimum (2.5.8).
 - Use `rem` for sizes tied to the root font size and `ch` or `em` for sizes tied to the text inside, never `px` for type or text containers. Borders, outlines, hairline details and minimum target sizes can stay in `px`.
 - Let content wrap and grids reflow (`flex-wrap`, `auto-fit` with `minmax()`) instead of fixing column counts.
 
 ## Logical properties
 
 Use logical properties, which follow the writing direction, instead of physical ones: `margin-inline` and `margin-block` instead of `margin-left`/`margin-top`, likewise `padding-inline`, `padding-block`, `inset-inline-start`, `border-block-end`, `inline-size` and `block-size`, `max-inline-size`, and `text-align: start`. They read as "along the line" and "across lines", and keep the layout correct if a language with another direction is ever added.
+
+## Icons and external links
+
+- Icons come from [Phosphor](https://phosphoricons.com/) (`@phosphor-icons/core`): the bold weight for interface icons. Import each SVG on its own (`…/assets/bold/<name>-bold.svg?raw`), so only the icons used are bundled.
+- Decorative icons get `aria-hidden="true"`, and their meaning is also given in text. They are sized in `em`, so they follow the text they sit next to.
+- Links to other sites use the `ExternalLink` component: it opens a new tab, shows the arrow-square-out icon, and adds a visually hidden "(external link, opens in a new tab)" in the page's language.
 
 ## Focus
 
@@ -104,6 +118,7 @@ Font sizes, spacing (margin, padding, gap, inset) and colours always use a token
   - Block content goes in a block element (`<p>`, `<section>`, `<ul>`, `<div>`).
   - Use a `<div>` when you need a block, rather than a `<span>` set to `display: block`, and the reverse for inline.
 - **Prefer semantic elements over generic ones**: `<nav>`, `<header>`, `<article>`, `<ul>` for lists, `<button>` for actions, `<a>` for navigation. Reach for `<div>` or `<span>` only when nothing more specific fits.
+- **Lists without markers outside a `nav` get `role="list"`.** Safari drops list semantics from a `ul` or `ol` styled with `list-style: none`, so VoiceOver stops announcing it as a list and how many items it has. Lists inside a `nav` keep their semantics and don't need it.
 - This rule is about choosing between generic elements, `<div>` and `<span>`. Changing the display of a meaningful element is fine when the design needs it, such as a link styled as a block or a list laid out with `flex` or `grid`.
 
 ## What is checked automatically

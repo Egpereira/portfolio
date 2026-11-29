@@ -1,6 +1,5 @@
 /**
- * Interface strings for the site shell, by language. Routing and the language
- * switcher come with #17; until then pages use "en".
+ * Interface strings for the site shell, by language.
  */
 export const languages = ["en", "pt-BR"] as const;
 export type Language = (typeof languages)[number];
@@ -10,6 +9,10 @@ export const ui = {
 		skipToContent: "Skip to content",
 		homeLabel: "home page",
 		mainNav: "Primary",
+		switchLanguage: "Switch language",
+		languageCode: "EN",
+		languageName: "English",
+		externalLink: "external link, opens in a new tab",
 		about: "About",
 		resume: "Résumé",
 		contact: "Contact",
@@ -19,6 +22,10 @@ export const ui = {
 		skipToContent: "Pular para o conteúdo",
 		homeLabel: "página inicial",
 		mainNav: "Principal",
+		switchLanguage: "Trocar idioma",
+		languageCode: "PT-BR",
+		languageName: "Português Brasileiro",
+		externalLink: "link externo, abre em uma nova aba",
 		about: "Sobre",
 		resume: "Currículo",
 		contact: "Contato",
