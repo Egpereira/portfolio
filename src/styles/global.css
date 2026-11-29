@@ -5,8 +5,8 @@
  */
 @layer reset, tokens, base, components, utilities;
 
-/* The design's token file fills `tokens.design`; the visitor's preferences override it. */
-@layer tokens.design, tokens.preferences;
+/* Primitives hold raw values, design maps them to roles, and the visitor's preferences override both. */
+@layer tokens.primitives, tokens.design, tokens.preferences;
 
 @import "./reset.css";
 @import "./tokens/preferences.css";

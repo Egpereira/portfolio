@@ -1,0 +1,77 @@
+/*
+ * Primitive tokens: the raw values of the design (ADR-0006). Components never
+ * use these directly, except the spacing scale; they use the semantic tokens
+ * in design.css, which map these values to roles for the light and dark themes.
+ */
+@import "@fontsource/dela-gothic-one/latin.css";
+@import "@fontsource/archivo-black";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+
+@layer tokens.primitives {
+	:root {
+		/* Colour: neutrals run from paper (a warm off-white) to ink (near-black). */
+		--neutral-0: #fff;
+		--neutral-50: #fbf9f2;
+		--neutral-100: #f5f4ee;
+		--neutral-300: #c9c8bf;
+		--neutral-700: #3b3b3b;
+		--neutral-850: #1b1b1b;
+		--neutral-900: #121212;
+		--neutral-950: #0f0f0f;
+
+		/* Colour: the green accent. */
+		--green-100: #dcefe2;
+		--green-400: #5ad98c;
+		--green-700: #0b7a3e;
+		--green-900: #16281d;
+
+		/* Font families */
+		--font-atkinson:
+			"Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+		--font-dela: "Dela Gothic One", impact, sans-serif;
+		--font-archivo: "Archivo Black", impact, sans-serif;
+
+		/* Type scale */
+		--text-sm: 0.875rem;
+		--text-md: 1.125rem;
+		--text-lg: 1.25rem;
+		--text-xl: 1.375rem;
+		--text-2xl: 2.25rem;
+		--text-3xl: 3rem;
+		--text-display: clamp(2.75rem, 1.5rem + 4.5vw, 4.75rem);
+		--weight-regular: 400;
+		--weight-bold: 700;
+		--leading-tight: 1.1;
+		--leading-relaxed: 1.7;
+		--tracking-normal: 0;
+		--tracking-wide: 0.1em;
+
+		/*
+		 * Spacing on an 8px grid: --space-N is N × 8px. The two smaller steps are
+		 * only for tightly related items, such as an icon and its label.
+		 */
+		--space-quarter: 0.125rem;
+		--space-half: 0.25rem;
+		--space-1: 0.5rem;
+		--space-2: 1rem;
+		--space-3: 1.5rem;
+		--space-4: 2rem;
+		--space-6: 3rem;
+		--space-8: 4rem;
+		--space-10: 5rem;
+
+		/* Borders, radii and offsets for hard shadows */
+		--border-2: 2px;
+		--border-3: 3px;
+		--radius-none: 0;
+		--offset-1: 0.25rem;
+		--offset-2: 0.375rem;
+		--offset-3: 0.625rem;
+
+		/* Motion */
+		--duration-120: 120ms;
+		--duration-260: 260ms;
+		--ease-snappy: cubic-bezier(0.3, 0.8, 0.3, 1);
+		--ease-bounce: linear(0, 0.4 12%, 1.12 32%, 0.96 52%, 1.02 72%, 1);
+	}
+}
