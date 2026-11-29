@@ -16,9 +16,63 @@ The `reset` layer is based on [Josh Comeau's custom CSS reset](https://www.joshw
 
 ## Tokens
 
-- Token names are semantic and shared: `--color-text`, `--color-accent`, `--space-3`, `--font-size-body`, `--radius-card`, `--duration-short` and so on. A token file only supplies values for those names, and defines every one of them.
+- Tokens come in two levels:
+  - **Primitives** (`src/styles/tokens/primitives.css`) hold the raw values: colour ramps such as `--neutral-900` and `--green-700`, the type scale (`--text-md`), spacing, borders and motion.
+  - **Semantic tokens** (`src/styles/tokens/design.css`) name a role and point at a primitive: `--color-text`, `--color-accent`, `--font-size-body`, `--radius-card`, `--duration-short` and so on.
+- Components use semantic tokens. The one exception is the spacing scale, which components use directly.
+- Spacing is on an 8px grid: `--space-N` is N × 8px (`--space-1` is 8px, `--space-3` is 24px). `--space-half` (4px) and `--space-quarter` (2px) are only for tightly related items, such as an icon and its label.
 - Colours are written with `light-dark()`, so each token carries its light and dark value and follows the visitor's `prefers-color-scheme`. To force a theme, set `--color-scheme` to `light` or `dark`; `base` applies it.
-- Token files sit in the `tokens.design` sublayer. `tokens.preferences` comes after it and applies the visitor's accessibility preferences: the duration tokens become `0s` under `prefers-reduced-motion: reduce`, and `--pattern-page` becomes `none` under `prefers-contrast: more`.
+- Every text and UI colour pair meets WCAG 2.2 AA in both themes: 4.5:1 for text, 3:1 for borders, focus rings and icons. Check new pairs before adding them.
+- The layers run `tokens.primitives`, then `tokens.design`, then `tokens.preferences`, which applies the visitor's accessibility preferences: the duration tokens become `0s` under `prefers-reduced-motion: reduce`, and `--pattern-page` becomes `none` under `prefers-contrast: more`.
+
+## Layout
+
+- Pages sit on a 3-column grid: a gutter, the content column and a gutter, with named lines so any child can span the full width.
+
+  ```css
+  .layout {
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(var(--gutter), 1fr)
+      [content-start] min(100% - 2 * var(--gutter), var(--content-max)) [content-end]
+      minmax(var(--gutter), 1fr) [full-end];
+  }
+
+  .layout > * {
+    grid-column: content;
+  }
+
+  .layout > .full-bleed {
+    grid-column: full;
+  }
+  ```
+
+- `--content-max` (70rem) caps the content column. `--gutter` keeps at least 16px on each side on small screens and grows to 48px on large ones.
+- Running text is capped at `--measure` (65ch), about 65 characters per line, well under WCAG 1.4.8's 80. It is in `ch`, so it grows with the font.
+
+## Sizing with limits
+
+Size things with limits and rules, not fixed values, so layouts survive zoom, larger default fonts and text spacing changes (WCAG 1.4.4, 1.4.10 and 1.4.12).
+
+- Prefer `min()`, `max()`, `clamp()`, `minmax()`, `max-inline-size` and `min-block-size` over fixed `width` and `height`.
+- Never give a box that holds text a fixed height; let its content size it.
+- Minimums are fine: `min-inline-size` and `min-block-size` set a floor without stopping growth. Keep them small enough to fit a 320px-wide viewport.
+- Interactive targets (buttons, nav links, icon buttons, form controls) are at least 44 × 44px, WCAG 2.5.5 Target Size (Enhanced, AAA), whenever possible: give them `min-inline-size` and `min-block-size` of `--target-min`. It is in `px` on purpose: the criterion is measured in CSS pixels, and as a floor it never stops the target growing with its text. Links inside running text are exempt, as the criterion allows; never shrink a target below the 24px AA minimum (2.5.8).
+- Use `rem` for sizes tied to the root font size and `ch` or `em` for sizes tied to the text inside, never `px` for type or text containers. Borders, outlines, hairline details and minimum target sizes can stay in `px`.
+- Let content wrap and grids reflow (`flex-wrap`, `auto-fit` with `minmax()`) instead of fixing column counts.
+
+## Logical properties
+
+Use logical properties, which follow the writing direction, instead of physical ones: `margin-inline` and `margin-block` instead of `margin-left`/`margin-top`, likewise `padding-inline`, `padding-block`, `inset-inline-start`, `border-block-end`, `inline-size` and `block-size`, `max-inline-size`, and `text-align: start`. They read as "along the line" and "across lines", and keep the layout correct if a language with another direction is ever added.
+
+## Focus
+
+Focus indicators meet WCAG 2.2 SC 2.4.13 Focus Appearance (AAA), not just the AA minimum.
+
+- The default ring, set in `base`, is a 2px solid `--color-focus` outline with a 2px offset (`--focus-width`, `--focus-offset`). Never remove it without a replacement that meets the same bar.
+- Anything with a hard shadow, such as buttons, uses `--focus-offset-raised` so the ring clears the shadow instead of running over it. A component with a bigger shadow uses its shadow offset plus `--focus-offset`.
+- Where an outside ring would be cropped, use a negative offset so the ring sits on the component's own fill, clear of its border. On an accent fill, use `--color-focus-on-accent`.
+- The ring needs 3:1 or more against every colour it covers, in both themes.
 
 ## Background patterns
 
