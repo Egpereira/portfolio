@@ -6,7 +6,7 @@ How CSS and markup are written in this repo. The reasoning behind the approach i
 
 - **`.astro` components**: in the component's own `<style>` block, which Astro scopes automatically.
 - **React islands**: in a `Component.module.css` file next to the component. Style React Aria's state attributes (`[data-focused]`, `[data-pressed]`) instead of adding state classes.
-- **Global styles** sit in cascade layers, in this order: `reset`, `tokens`, `base`, `components`, `utilities`. Only `reset` and `base` style elements directly. The order is declared once in `src/styles/global.css`, which every page imports first.
+- **Global styles** sit in cascade layers, in this order: `reset`, `tokens`, `base`, `components`, `utilities`. Only `reset` and `base` style elements directly. `src/styles/utilities.css` holds the global helpers: `.visually-hidden` (hidden on screen, still read by screen readers) and `.full-bleed`. The order is declared once in `src/styles/global.css`, which every page imports first.
 - **Component styles go inside `@layer components { … }`**. Astro's scoped styles are otherwise unlayered, and unlayered styles beat every layer, including `utilities`.
 - **When a component's `<style>` passes about 150 lines**, split the component into smaller ones. Moving the CSS to another file is not the fix: a plain imported stylesheet is global, and a big style block usually means the component is doing too much.
 
@@ -27,25 +27,20 @@ The `reset` layer is based on [Josh Comeau's custom CSS reset](https://www.joshw
 
 ## Layout
 
-- Pages sit on a 3-column grid: a gutter, the content column and a gutter, with named lines so any child can span the full width.
+- Pages sit on a 3-column grid: a gutter, the content column and a gutter, with named lines so any child can span the full width. The template is the `--layout-columns` token, so the header, main content and footer all line up:
 
   ```css
-  .layout {
+  .main {
     display: grid;
-    grid-template-columns:
-      [full-start] minmax(var(--gutter), 1fr)
-      [content-start] min(100% - 2 * var(--gutter), var(--content-max)) [content-end]
-      minmax(var(--gutter), 1fr) [full-end];
+    grid-template-columns: var(--layout-columns);
   }
 
-  .layout > * {
+  .main > * {
     grid-column: content;
   }
-
-  .layout > .full-bleed {
-    grid-column: full;
-  }
   ```
+
+- A child opts into the full width with the global `.full-bleed` utility (`grid-column: full`).
 
 - `--content-max` (70rem) caps the content column. `--gutter` keeps at least 16px on each side on small screens and grows to 48px on large ones.
 - Running text is capped at `--measure` (65ch), about 65 characters per line, well under WCAG 1.4.8's 80. It is in `ch`, so it grows with the font.

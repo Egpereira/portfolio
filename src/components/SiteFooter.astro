@@ -1,0 +1,75 @@
+---
+import { contact, type Language, ui } from "../i18n/ui";
+
+interface Props {
+	lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const year = new Date().getFullYear();
+const links = [
+	{ href: `mailto:${contact.email}`, label: contact.email },
+	{ href: t.linkedin, label: "LinkedIn" },
+	{ href: contact.github, label: "GitHub" },
+];
+---
+
+<footer class="footer">
+	<div class="inner">
+		<h2 class="visually-hidden">{t.contact}</h2>
+		<ul class="links">
+			{
+				links.map((link) => (
+					<li>
+						<a class="link" href={link.href}>
+							{link.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+		<p class="copyright">© {year} Eduardo Pereira</p>
+	</div>
+</footer>
+
+<style>
+	@layer components {
+		.footer {
+			display: grid;
+			grid-template-columns: var(--layout-columns);
+			border-block-start: var(--border-width) solid var(--color-border);
+		}
+
+		.inner {
+			grid-column: content;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--space-1) var(--space-4);
+			padding-block: var(--space-3);
+		}
+
+		.links {
+			display: flex;
+			flex-wrap: wrap;
+			gap: var(--space-half) var(--space-3);
+			padding: 0;
+			list-style: none;
+		}
+
+		.link {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-block-size: var(--target-min);
+			min-inline-size: var(--target-min);
+		}
+
+		.copyright {
+			color: var(--color-text-muted);
+			font-size: var(--font-size-small);
+		}
+	}
+</style>
