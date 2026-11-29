@@ -1,0 +1,39 @@
+---
+/*
+ * A link to another site. It opens in a new tab and says so: visually with an
+ * icon, and in words for screen readers (Magoo "Links", v1.7.0).
+ */
+import arrowSquareOut from "@phosphor-icons/core/assets/bold/arrow-square-out-bold.svg?raw";
+import { type Language, ui } from "../i18n/ui";
+
+interface Props {
+	href: string;
+	lang: Language;
+	class?: string;
+}
+
+const { href, lang, class: className } = Astro.props;
+---
+
+<a class:list={["external", className]} href={href} target="_blank" rel="noopener noreferrer">
+	<slot /><span class="visually-hidden"> ({ui[lang].externalLink})</span>
+	<span class="icon" aria-hidden="true" set:html={arrowSquareOut} />
+</a>
+
+<style>
+	@layer components {
+		.external {
+			display: inline-flex;
+			align-items: center;
+			gap: var(--space-half);
+		}
+
+		/* Sized in em, so the icon follows the link text when it is enlarged. */
+		.icon {
+			display: inline-flex;
+			flex-shrink: 0;
+			inline-size: 1em;
+			block-size: 1em;
+		}
+	}
+</style>

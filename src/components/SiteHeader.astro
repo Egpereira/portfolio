@@ -1,16 +1,20 @@
 ---
+import { localizePath } from "../i18n/routes";
 import { type Language, ui } from "../i18n/ui";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
 
 interface Props {
 	lang: Language;
+	/* Where the language switcher leads: this page in the other language, or that language's home. */
+	switchHref: string;
 }
 
-const { lang } = Astro.props;
+const { lang, switchHref } = Astro.props;
 const t = ui[lang];
-const home = "/";
+const home = localizePath(lang, "/");
 const links = [
-	{ href: "/about/", label: t.about },
-	{ href: "/resume/", label: t.resume },
+	{ href: localizePath(lang, "/about/"), label: t.about },
+	{ href: localizePath(lang, "/resume/"), label: t.resume },
 ];
 const path = Astro.url.pathname.endsWith("/")
 	? Astro.url.pathname
@@ -23,7 +27,7 @@ const current = (href: string) => (href === path ? "page" : undefined);
 		<a class="name" href={home} aria-current={current(home)}>
 			Eduardo Pereira<span class="visually-hidden">, {t.homeLabel}</span>
 		</a>
-		<nav aria-label={t.mainNav}>
+		<nav class="primary" aria-label={t.mainNav}>
 			<ul class="links">
 				{
 					links.map((link) => (
@@ -36,29 +40,64 @@ const current = (href: string) => (href === path ? "page" : undefined);
 				}
 			</ul>
 		</nav>
+		<!-- Utility controls: the language switcher now, the theme toggle with #18. Last in focus order. -->
+		<div class="tools">
+			<LanguageSwitcher lang={lang} href={switchHref} />
+		</div>
 	</div>
 </header>
 
 <style>
 	@layer components {
+		/* A named size container: the header and the language switcher change layout from its width. */
 		.header {
+			container: site-header / inline-size;
 			display: grid;
 			grid-template-columns: var(--layout-columns);
 			border-block-end: var(--border-width) solid var(--color-border);
 		}
 
-		/* Name on the start side, links on the end; the links wrap below on narrow screens. */
+		/*
+		 * Mobile first: the tools in the top right corner, then the name and the
+		 * links centred below. The tools come last in the HTML, so they stay last
+		 * in focus order wherever they are shown.
+		 */
 		.inner {
 			grid-column: content;
+			display: grid;
+			grid-template-areas: "tools" "name" "primary";
+			justify-items: center;
+			padding-block: var(--space-1) var(--space-2);
+		}
+
+		.primary {
+			grid-area: primary;
+		}
+
+		.tools {
+			grid-area: tools;
+			justify-self: end;
 			display: flex;
-			flex-wrap: wrap;
 			align-items: center;
-			justify-content: space-between;
-			gap: var(--space-1) var(--space-4);
-			padding-block: var(--space-2);
+		}
+
+		/* Once everything fits on one line: the name on the start side, the links and tools on the end. */
+		@container site-header (width >= 44rem) {
+			.inner {
+				grid-template-areas: "name primary tools";
+				grid-template-columns: 1fr auto auto;
+				align-items: center;
+				column-gap: var(--space-3);
+				padding-block: var(--space-2);
+			}
+
+			.name {
+				justify-self: start;
+			}
 		}
 
 		.name {
+			grid-area: name;
 			display: inline-flex;
 			align-items: center;
 			min-block-size: var(--target-min);
@@ -72,6 +111,7 @@ const current = (href: string) => (href === path ? "page" : undefined);
 		.links {
 			display: flex;
 			flex-wrap: wrap;
+			justify-content: center;
 			gap: var(--space-half) var(--space-3);
 			padding: 0;
 			list-style: none;

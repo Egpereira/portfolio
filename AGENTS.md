@@ -7,6 +7,7 @@ Personal portfolio site (Astro, TypeScript, React islands), published in English
 - **Styling**: before writing CSS or markup, read [docs/styling.md](docs/styling.md).
 - **Workflow**: issues, branches, commits, PRs and Releases follow [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Docs**: after any change, update the docs it affects in the same commit, using the table in CONTRIBUTING.md's **Keeping docs current** section.
+- **Languages**: English pages live at the root and Portuguese ones under `/pt-br/`, with the same slug for a page's two versions. Every page is built on `BaseLayout`, which requires `lang` and `alternate`: the page's path in the other language, or `null` when it has none (the language switcher then goes to that language's home). Interface text lives in `src/i18n/ui.ts`; build links with `localizePath` from `src/i18n/routes.ts`.
 - **Privacy**: everything committed is public. Raw career notes stay in `brag/inbox/` (git-ignored); client names are replaced by their Client industry unless Eduardo confirms a name can be used, so ask before publishing one; location is "Brazil" only.
 
 ## Commands
