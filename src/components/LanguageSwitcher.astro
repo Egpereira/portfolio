@@ -10,7 +10,7 @@ interface Props {
 const { lang, href } = Astro.props;
 ---
 
-<nav aria-label={ui[lang].switchLanguage}>
+<nav aria-label={ui[lang].languageSwitcher.label}>
 	<div class="switcher">
 		<span class="glyph" aria-hidden="true" set:html={translateIcon} />
 		<ul class="options">
@@ -24,13 +24,13 @@ const { lang, href } = Astro.props;
 						)}
 						{option === lang ? (
 							<span class="option current" lang={option} aria-current="true">
-								{ui[option].languageCode}
-								<span class="visually-hidden"> - {ui[option].languageName}</span>
+								{ui[option].languageSwitcher.code}
+								<span class="visually-hidden"> - {ui[option].languageSwitcher.name}</span>
 							</span>
 						) : (
 							<a class="option link" href={href} hreflang={option} lang={option}>
-								{ui[option].languageCode}
-								<span class="visually-hidden"> - {ui[option].languageName}</span>
+								{ui[option].languageSwitcher.code}
+								<span class="visually-hidden"> - {ui[option].languageSwitcher.name}</span>
 							</a>
 						)}
 					</li>

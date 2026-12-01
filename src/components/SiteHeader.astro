@@ -12,8 +12,8 @@ const { lang, switchHref } = Astro.props;
 const t = ui[lang];
 const home = localizePath(lang, "/");
 const links = [
-	{ href: localizePath(lang, "/about/"), label: t.about },
-	{ href: localizePath(lang, "/resume/"), label: t.resume },
+	{ href: localizePath(lang, "/about/"), label: t.pages.about },
+	{ href: localizePath(lang, "/resume/"), label: t.pages.resume },
 ];
 const path = Astro.url.pathname.endsWith("/")
 	? Astro.url.pathname
@@ -24,9 +24,9 @@ const current = (href: string) => (href === path ? "page" : undefined);
 <header class="header">
 	<div class="inner">
 		<a class="name" href={home} aria-current={current(home)}>
-			Eduardo Pereira<span class="visually-hidden">, {t.homeLabel}</span>
+			Eduardo Pereira<span class="visually-hidden">, {t.layout.homeLabel}</span>
 		</a>
-		<nav class="primary" aria-label={t.mainNav}>
+		<nav class="primary" aria-label={t.layout.mainNav}>
 			<ul class="links">
 				{
 					links.map((link) => (

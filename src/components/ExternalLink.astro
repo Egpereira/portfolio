@@ -12,7 +12,7 @@ const { href, lang, class: className } = Astro.props;
 ---
 
 <a class:list={["external", className]} href={href} target="_blank" rel="noopener noreferrer">
-	<slot /><span class="visually-hidden"> ({ui[lang].externalLink})</span>
+	<slot /><span class="visually-hidden"> ({ui[lang].externalLink.hint})</span>
 	<span class="icon" aria-hidden="true" set:html={arrowSquareOut} />
 </a>
 

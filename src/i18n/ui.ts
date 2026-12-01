@@ -1,31 +1,52 @@
 export const languages = ["en", "pt-BR"] as const;
 export type Language = (typeof languages)[number];
 
-export const ui = {
-	en: {
+const en = {
+	layout: {
 		skipToContent: "Skip to content",
 		homeLabel: "home page",
 		mainNav: "Primary",
-		switchLanguage: "Switch language",
-		languageCode: "EN",
-		languageName: "English",
-		externalLink: "external link, opens in a new tab",
+		contact: "Contact",
+	},
+	pages: {
 		about: "About",
 		resume: "Résumé",
-		contact: "Contact",
+	},
+	languageSwitcher: {
+		label: "Switch language",
+		code: "EN",
+		name: "English",
+	},
+	externalLink: {
+		hint: "external link, opens in a new tab",
+	},
+	hero: {
 		getInTouch: "Get in touch",
 	},
-	"pt-BR": {
+};
+
+const ptBR: typeof en = {
+	layout: {
 		skipToContent: "Pular para o conteúdo",
 		homeLabel: "página inicial",
 		mainNav: "Principal",
-		switchLanguage: "Trocar idioma",
-		languageCode: "PT-BR",
-		languageName: "Português Brasileiro",
-		externalLink: "link externo, abre em uma nova aba",
+		contact: "Contato",
+	},
+	pages: {
 		about: "Sobre",
 		resume: "Currículo",
-		contact: "Contato",
+	},
+	languageSwitcher: {
+		label: "Trocar idioma",
+		code: "PT-BR",
+		name: "Português Brasileiro",
+	},
+	externalLink: {
+		hint: "link externo, abre em uma nova aba",
+	},
+	hero: {
 		getInTouch: "Entre em contato",
 	},
-} satisfies Record<Language, Record<string, string>>;
+};
+
+export const ui: Record<Language, typeof en> = { en, "pt-BR": ptBR };
