@@ -1,7 +1,5 @@
 /** Profile part of the master record; experience is in src/content/experience/. */
-import type { Language } from "../i18n/ui";
-
-type Localized = Record<Language, string>;
+import type { Localized } from "../i18n/ui";
 
 export const profile = {
 	name: "Eduardo Pereira",
@@ -24,7 +22,7 @@ export const profile = {
 	onetCode: "15-1252.00",
 	location: {
 		en: "Brazil, open to remote",
-		"pt-BR": "Brasil, aberto a trabalho remoto",
+		"pt-BR": "Brasil, disponível para trabalho remoto",
 	} satisfies Localized,
 	links: {
 		site: "https://eduardopereira.dev",

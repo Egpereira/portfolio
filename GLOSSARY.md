@@ -80,6 +80,10 @@ _Avoid_: Raw data, brag/raw
 A curated, public-safe record of one accomplishment (what changed, impact, skills, proof), with client names replaced by their Client industry unless confirmed otherwise.
 _Avoid_: Achievement, highlight (when meaning the record itself)
 
+**Engagement**:
+A piece of client work within one role in the master record, described by its Client industry, what was built and the stack used.
+_Avoid_: Project (reserved for the showcase), assignment
+
 **Master record**:
 The single source of truth for profile, headline, experience and Projects, from which the site, the résumé and profile checks are all derived.
 _Avoid_: Résumé data, profile config

@@ -1,0 +1,19 @@
+title: Senior Software Developer
+org: Globo
+start: 2022-08
+end: 2024-09
+summary:
+  en: Full-stack developer on the Globoplay streaming team, responsible for the web single-page app and the backend behind Globo's video products (Globoplay, Canais Globo, Premiere and Combate).
+  pt-BR: Desenvolvedor full-stack no time de streaming do Globoplay, responsável pela aplicação web (SPA) e pelo backend dos produtos de vídeo da Globo (Globoplay, Canais Globo, Premiere e Combate).
+skills:
+  - JavaScript
+  - React
+  - Server-side rendering
+  - Redux
+  - SCSS
+  - Jest
+  - React Testing Library
+  - Node.js
+  - Express
+  - GraphQL
+  - Apollo

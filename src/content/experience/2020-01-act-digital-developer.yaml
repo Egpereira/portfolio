@@ -1,0 +1,19 @@
+title: Software Developer
+org: act digital
+start: 2020-01
+end: 2021-05
+summary:
+  en: Web and backend developer allocated to Globo, on the Globoplay streaming service.
+  pt-BR: Desenvolvedor web e backend alocado na Globo, no serviço de streaming Globoplay.
+skills:
+  - JavaScript
+  - React
+  - Server-side rendering
+  - Redux
+  - SCSS
+  - Jest
+  - React Testing Library
+  - Node.js
+  - Express
+  - GraphQL
+  - Apollo

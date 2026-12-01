@@ -1,0 +1,47 @@
+title: Senior Software Engineer
+org: TELUS Digital
+start: 2024-09
+end: 2026-08
+engagements:
+  - industry: telecommunications
+    summary:
+      en: Built a standalone, accessible messaging experience embedded in the client's website, managing the handoff between the chatbot and human agents.
+      pt-BR: Desenvolvi uma experiência de mensagens independente e acessível, incorporada ao site do cliente, que gerencia a transição entre o chatbot e o atendimento humano.
+    skills:
+      - Next.js
+      - TypeScript
+      - React
+      - Bun
+      - Tailwind CSS
+      - React Aria Components
+      - TanStack Form
+      - Zod
+      - Vitest
+      - React Testing Library
+      - Playwright
+      - Biome
+      - Husky
+      - Docker
+  - industry: hospitality
+    summary:
+      en: Evolved an Nx monorepo for a resort website built with Angular and integrated Contentful as a headless CMS, making deployments more flexible and cutting time-to-content for the editorial teams.
+      pt-BR: Evoluí um monorepo Nx do site de um grupo de resorts, feito em Angular, e integrei o Contentful como CMS headless, tornando os deploys mais flexíveis e reduzindo o tempo de publicação de conteúdo dos times editoriais.
+    skills:
+      - Angular
+      - Nx
+      - Contentful
+      - TypeScript
+      - SCSS
+      - Jest
+      - Storybook
+      - Husky
+      - ESLint
+      - RxJS
+  - industry: telecommunications
+    summary:
+      en: Expanded one brand of a design system that supports a platform unifying customer interaction data across websites, call centres and retail stores.
+      pt-BR: Expandi uma das marcas de um design system que dá suporte a uma plataforma que unifica dados de interação com clientes em sites, call centers e lojas físicas.
+    skills:
+      - React
+      - JavaScript
+      - Storybook
