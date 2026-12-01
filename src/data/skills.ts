@@ -16,6 +16,7 @@ export const skills = [
 	"ESLint",
 	"Express",
 	"GraphQL",
+	"HTML",
 	"Husky",
 	"iOS",
 	"JavaScript",
