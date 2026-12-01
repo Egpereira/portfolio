@@ -3,7 +3,42 @@ org: Poatek
 start: 2017-08
 end: 2019-08
 summary:
-  en: Software development intern, working mostly on React projects.
-  pt-BR: Estagiário de desenvolvimento de software, trabalhando principalmente em projetos React.
+  en: Software development intern. Built internal tools for clocking in and scheduling vacations, then worked on client projects.
+  pt-BR: Estagiário de desenvolvimento de software. Desenvolvi ferramentas internas de registro de ponto e agendamento de férias e, depois, trabalhei em projetos para clientes.
 skills:
   - React
+  - JavaScript
+  - HTML
+  - SCSS
+  - Jest
+engagements:
+  - industry: agriculture
+    summary:
+      en: Built a crop management web application for an agribusiness company.
+      pt-BR: Desenvolvimento de uma aplicação web de gerenciamento de plantações para uma empresa do agronegócio.
+    skills:
+      - React
+      - JavaScript
+      - HTML
+      - SCSS
+      - Jest
+  - industry: agriculture
+    summary:
+      en: Built a platform for trading agricultural supplies.
+      pt-BR: Desenvolvimento de uma plataforma de negociação de insumos agrícolas.
+    skills:
+      - React
+      - JavaScript
+      - HTML
+      - SCSS
+      - Jest
+  - industry: real-estate
+    summary:
+      en: Built web applications for a real estate company.
+      pt-BR: Desenvolvimento de aplicações web para uma empresa do mercado imobiliário.
+    skills:
+      - React
+      - JavaScript
+      - HTML
+      - SCSS
+      - Jest
