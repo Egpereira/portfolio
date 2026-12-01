@@ -1,0 +1,64 @@
+title: Sobre
+lead: Sou Staff Software Engineer na TELUS Digital, trabalhando principalmente com frontend. A acessibilidade está presente em tudo isso, nos produtos que desenvolvo, nas palestras que dou e nos engenheiros que mentoro.
+
+background:
+  title: Como cheguei aqui
+  paragraphs:
+    - Estudei ciência da computação na Universidade Federal do Rio Grande do Sul (UFRGS). No meio do curso, entrei na Apple Developer Academy, onde passei dois anos desenvolvendo apps para iOS, tvOS e watchOS em times ágeis pequenos.
+    - Desde 2017 desenvolvo produtos web na Poatek, na act digital, na Globo e agora na TELUS Digital, para clientes de mídia, seguros, telecomunicações e hotelaria. Comecei como estagiário na Poatek, trabalhando em ferramentas internas de registro de ponto e agendamento de férias, e em produtos para clientes do agronegócio e do mercado imobiliário.
+    - No caminho, fiz uma pós-graduação em experiência do usuário na PUCRS. Sempre achei que um bom desenvolvedor frontend precisa conhecer o básico de experiência do usuário e de design, para colaborar melhor com designers e entregar resultados melhores.
+
+accessibility:
+  title: Acessibilidade
+  paragraphs:
+    - Acessibilidade é aquilo pelo que sou mais conhecido. Trato ela como parte da qualidade, e não como um checklist no fim. Isso significa HTML semântico primeiro, ARIA só onde é necessário, e testes com teclado e leitor de tela, além das ferramentas automatizadas.
+    - Na TELUS Digital, criei uma mentoria de acessibilidade web em nove encontros para o time do Brasil, cobrindo WCAG, HTML semântico, ARIA, nomes acessíveis e testes. Já foram duas turmas, com 26 pessoas, e um Net Promoter Score de 87 na primeira e 100 na segunda. Sou Professional Member da International Association of Accessibility Professionals (IAAP).
+  talksTitle: Palestras
+  talks:
+    - title: "Roda de conversa: carreira em tech, de júnior a sênior+"
+      occasions:
+        - event: DevFest Porto Alegre, organizado pelo GDG Porto Alegre e pelo GDG Caxias do Sul
+          year: 2026
+    - title: Seu código é ótimo, mas isso não vai te promover
+      occasions:
+        - event: DevFest Porto Alegre, organizado pelo GDG Porto Alegre e pelo GDG Caxias do Sul
+          year: 2025
+    - title: Por que acessibilidade na web pode ser difícil?
+      occasions:
+        - event: Gravada para o canal CodandoTV no YouTube
+          year: 2025
+          href: https://www.youtube.com/watch?v=0c7S8LoSTuc
+        - event: Meetup Front Feelings, organizado pelo GDG Porto Alegre, duas vezes na mesma noite
+          year: 2025
+        - event: Meetup 4DevConnect
+          year: 2024
+        - event: DevFest Pelotas, organizado pelo GDG Porto Alegre e pelo GDG Pelotas
+          year: 2024
+
+mentoring:
+  title: Ajudando outras pessoas a crescer
+  paragraphs:
+    - Em 2026, me tornei Engineering Educational Leader do programa de estágio da TELUS Digital no Brasil. Defini a trilha de aprendizado de frontend, ajudei a criar um projeto em que estagiários de frontend, backend, mobile e design constroem um produto juntos, e apoio os engenheiros que os mentoram.
+    - Também coordeno o programa interno de mentorias da TELUS Digital no Brasil, que tem dois ciclos por ano. O primeiro ciclo sob a minha coordenação, no primeiro semestre de 2026, teve 16 trilhas, de Kubernetes a educação financeira, com 24 mentores e 163 participantes, que deram ao programa um Net Promoter Score de 93. A minha mentoria de acessibilidade é uma das trilhas. Além disso, entrevisto candidatos e mentoro estagiários individualmente.
+
+offTheClock:
+  title: Fora do expediente
+  items:
+    - title: Animes e filmes
+      icon: film-slate
+      text: Filmes, séries e animes. One Piece é o meu favorito, e eu vou até o fim.
+    - title: Coleção
+      icon: package
+      text: Action figures e Funko Pops de universos demais para caber em uma prateleira só.
+    - title: Noite de jogos
+      icon: dice-five
+      text: Jogos de tabuleiro, party games e campanhas de RPG de mesa com os amigos.
+    - title: Cozinha
+      icon: bowl-steam
+      text: Comida de outras culturas, sushi acima de tudo, e um strogonoff do qual me orgulho.
+    - title: Athena e Kai
+      icon: cat
+      text: Meus dois gatos, que revisam todo pull request direto do teclado.
+    - title: Tinta
+      icon: flower-tulip
+      text: Umas dez tatuagens, entre elas personagens de quadrinhos, frases em runas, um π e muitas rosas.

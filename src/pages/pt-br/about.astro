@@ -1,0 +1,14 @@
+---
+import About from "../../components/About.astro";
+import { profile } from "../../data/profile";
+import { ui } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	title={`${ui["pt-BR"].pages.about}, ${profile.name}`}
+	lang="pt-BR"
+	alternate="/about/"
+>
+	<About lang="pt-BR" />
+</BaseLayout>

@@ -1,0 +1,96 @@
+---
+import { getEntry } from "astro:content";
+import type { Language } from "../i18n/ui";
+import InterestCard from "./InterestCard.astro";
+import Section from "./Section.astro";
+import TalkList from "./TalkList.astro";
+
+interface Props {
+	lang: Language;
+}
+
+const { lang } = Astro.props;
+const entry = await getEntry("about", lang.toLowerCase());
+if (!entry) {
+	throw new Error(`No About content for ${lang} in src/content/about/.`);
+}
+const { title, lead, background, accessibility, mentoring, offTheClock } =
+	entry.data;
+---
+
+<div class="about">
+	<header class="intro">
+		<h1 class="title">{title}</h1>
+		<p class="lead">{lead}</p>
+	</header>
+
+	<Section id="background" title={background.title}>
+		<div class="prose">{background.paragraphs.map((text) => <p>{text}</p>)}</div>
+	</Section>
+
+	<Section id="accessibility" title={accessibility.title}>
+		<div class="prose">
+			{accessibility.paragraphs.map((text) => <p>{text}</p>)}
+		</div>
+		<TalkList
+			lang={lang}
+			title={accessibility.talksTitle}
+			note={accessibility.talksNote}
+			talks={accessibility.talks}
+		/>
+	</Section>
+
+	<Section id="mentoring" title={mentoring.title}>
+		<div class="prose">{mentoring.paragraphs.map((text) => <p>{text}</p>)}</div>
+	</Section>
+
+	<Section id="off-the-clock" title={offTheClock.title}>
+		<ul class="cards" role="list">
+			{
+				offTheClock.items.map((item) => (
+					<InterestCard title={item.title} icon={item.icon}>
+						{item.text}
+					</InterestCard>
+				))
+			}
+		</ul>
+	</Section>
+</div>
+
+<style>
+	@layer components {
+		.about {
+			display: grid;
+			gap: var(--space-8);
+		}
+
+		.intro {
+			display: grid;
+			gap: var(--space-3);
+			max-inline-size: var(--measure);
+		}
+
+		.title {
+			font-size: var(--font-size-h1);
+		}
+
+		.lead {
+			font-size: var(--font-size-lead);
+		}
+
+		.prose {
+			display: grid;
+			gap: var(--space-2);
+			max-inline-size: var(--measure);
+		}
+
+		/* The top padding and row gap leave room for the icons that peek above each card. */
+		.cards {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+			gap: var(--space-8) var(--space-4);
+			padding: var(--space-6) 0 0;
+			list-style: none;
+		}
+	}
+</style>

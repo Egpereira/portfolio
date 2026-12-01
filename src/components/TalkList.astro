@@ -1,0 +1,87 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { Language } from "../i18n/ui";
+import ExternalLink from "./ExternalLink.astro";
+
+type Accessibility = CollectionEntry<"about">["data"]["accessibility"];
+
+interface Props {
+	lang: Language;
+	title: string;
+	note?: string | undefined;
+	talks: Accessibility["talks"];
+}
+
+const { lang, title, note, talks } = Astro.props;
+---
+
+<div class="talks">
+	<h3 class="heading">{title}</h3>
+	{note && <p class="note">{note}</p>}
+	<ul class="list" role="list">
+		{
+			talks.map((talk) => (
+				<li class="talk">
+					<span class="name">{talk.title}</span>
+					<ul class="occasions" role="list">
+						{talk.occasions.map((occasion) => (
+							<li>
+								{occasion.href ? (
+									<ExternalLink href={occasion.href} lang={lang}>
+										{occasion.event}
+									</ExternalLink>
+								) : (
+									occasion.event
+								)}{`, ${occasion.year}`}
+							</li>
+						))}
+					</ul>
+				</li>
+			))
+		}
+	</ul>
+</div>
+
+<style>
+	@layer components {
+		.talks {
+			display: grid;
+			gap: var(--space-2);
+			max-inline-size: var(--measure);
+		}
+
+		.heading {
+			font-family: var(--font-heading-small);
+			font-size: var(--font-size-h3);
+		}
+
+		.note,
+		.occasions {
+			color: var(--color-text-muted);
+		}
+
+		.list {
+			display: grid;
+			gap: var(--space-3);
+			padding: 0;
+			list-style: none;
+		}
+
+		.talk {
+			display: grid;
+			gap: var(--space-half);
+			padding-inline-start: var(--space-2);
+			border-inline-start: var(--border-width) solid var(--color-accent);
+		}
+
+		.name {
+			font-weight: var(--font-weight-strong);
+		}
+
+		.occasions {
+			display: grid;
+			padding: 0;
+			list-style: none;
+		}
+	}
+</style>

@@ -1,0 +1,81 @@
+---
+import { type InterestIcon, interestIcons } from "./interest-icons";
+
+interface Props {
+	title: string;
+	icon: InterestIcon;
+}
+
+const { title, icon } = Astro.props;
+---
+
+<li class="card">
+	<span class="art" aria-hidden="true" set:html={interestIcons[icon]} />
+	<div class="content">
+		<h3 class="title">{title}</h3>
+		<p class="text"><slot /></p>
+	</div>
+</li>
+
+<style>
+	@layer components {
+		/* isolation keeps the icon's negative z-index inside the card, behind its panel. */
+		.card {
+			position: relative;
+			isolation: isolate;
+			transition: transform var(--duration-medium) var(--ease-spring);
+		}
+
+		.art {
+			position: absolute;
+			inset-block-start: calc(-1 * var(--space-7));
+			inset-inline-end: var(--space-3);
+			z-index: -1;
+			inline-size: 4.5rem;
+			padding: var(--space-1);
+			border: var(--border-width) solid var(--color-border);
+			background-color: var(--color-tint);
+			color: var(--color-accent);
+			transition: transform var(--duration-medium) var(--ease-spring);
+		}
+
+		.content {
+			display: grid;
+			align-content: start;
+			gap: var(--space-2);
+			block-size: 100%;
+			padding: var(--space-3);
+			border: var(--border-width) solid var(--color-border);
+			border-radius: var(--radius-card);
+			background-color: var(--color-surface);
+			box-shadow: var(--shadow-card);
+			transition: box-shadow var(--duration-medium) var(--ease-out);
+		}
+
+		.title {
+			font-family: var(--font-heading-small);
+			font-size: var(--font-size-h3);
+		}
+
+		.text {
+			color: var(--color-text-muted);
+		}
+
+		@media (hover: hover) {
+			.card:hover .content {
+				box-shadow: var(--shadow-card-hover);
+			}
+		}
+
+		/* Nothing is tilted at rest, and nothing tilts for visitors who asked for less motion. */
+		@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+			.card:hover {
+				transform: translateY(var(--lift-hover)) rotate(var(--tilt-hover));
+			}
+
+			.card:hover .art {
+				transform: translateY(calc(-1 * var(--space-2))) rotate(12deg);
+			}
+		}
+	}
+</style>

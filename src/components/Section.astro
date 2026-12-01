@@ -1,0 +1,31 @@
+---
+interface Props {
+	id: string;
+	title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section class="section" id={id} aria-labelledby={`${id}-title`}>
+	<h2 class="title" id={`${id}-title`}>{title}</h2>
+	<slot />
+</section>
+
+<style>
+	@layer components {
+		.section {
+			display: grid;
+			gap: var(--space-4);
+		}
+
+		/* A caption box, like the narration boxes in a comic. */
+		.title {
+			justify-self: start;
+			padding: var(--space-1) var(--space-2);
+			background-color: var(--color-text);
+			color: var(--color-bg);
+			font-size: var(--font-size-h2);
+		}
+	}
+</style>
