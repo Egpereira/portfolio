@@ -1,5 +1,6 @@
 ---
-import { contact, type Language, ui } from "../i18n/ui";
+import { profile } from "../data/profile";
+import { type Language, ui } from "../i18n/ui";
 import ExternalLink from "./ExternalLink.astro";
 
 interface Props {
@@ -10,8 +11,8 @@ const { lang } = Astro.props;
 const t = ui[lang];
 const year = new Date().getFullYear();
 const profiles = [
-	{ href: t.linkedin, label: "LinkedIn" },
-	{ href: contact.github, label: "GitHub" },
+	{ href: profile.links.linkedin[lang], label: "LinkedIn" },
+	{ href: profile.links.github, label: "GitHub" },
 ];
 ---
 
@@ -21,7 +22,7 @@ const profiles = [
 		<!-- role="list": Safari drops list semantics from unstyled lists outside a nav. -->
 		<ul class="links" role="list">
 			<li>
-				<a class="link" href={`mailto:${contact.email}`}>{contact.email}</a>
+				<a class="link" href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
 			</li>
 			{
 				profiles.map((profile) => (

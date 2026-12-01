@@ -1,4 +1,4 @@
-/** Profile part of the master record (#20). */
+/** Profile part of the master record; experience is in src/content/experience/. */
 import type { Language } from "../i18n/ui";
 
 type Localized = Record<Language, string>;
@@ -18,4 +18,21 @@ export const profile = {
 		"pt-BR":
 			"Sou Eduardo, um engenheiro de software do Brasil. Me importo em resolver os problemas certos, bem como com a acessibilidade, a experiência do usuário e os detalhes que tornam um produto agradável de usar. Também ajudo outros engenheiros a se desenvolverem, por meio de mentoria, palestras e sessões de compartilhamento de conhecimento.",
 	} satisfies Localized,
+	/** The first is the one profile checks match against. */
+	targetRoles: ["Software Engineer"],
+	/** O*NET occupation the kit's market data is read for: Software Developers. */
+	onetCode: "15-1252.00",
+	location: {
+		en: "Brazil, open to remote",
+		"pt-BR": "Brasil, aberto a trabalho remoto",
+	} satisfies Localized,
+	links: {
+		site: "https://eduardopereira.dev",
+		email: "hello@eduardopereira.dev",
+		github: "https://github.com/Egpereira",
+		linkedin: {
+			en: "https://www.linkedin.com/in/egpereira",
+			"pt-BR": "https://www.linkedin.com/in/egpereira/?locale=pt-BR",
+		} satisfies Localized,
+	},
 };

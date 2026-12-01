@@ -5,7 +5,7 @@ Eduardo Pereira's personal site: a portfolio, an extended résumé and a persona
 ## Positioning
 
 **Target role**:
-A job title the site is positioned for, named in market-standard terms, with no fixed seniority. Currently Product Engineer, Design Engineer, Frontend Engineer and Software Engineer.
+A job title the site is positioned for, named in market-standard terms, with no fixed seniority. Currently Software Engineer; others are added as Eduardo's experience and skills are matched to them.
 _Avoid_: Track, position, job
 
 ## Showcase
