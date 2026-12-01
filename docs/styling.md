@@ -75,6 +75,7 @@ Links are underlined in the text colour. On hover the underline thickens and tur
 ## Icons and external links
 
 - Icons come from [Phosphor](https://phosphoricons.com/) (`@phosphor-icons/core`): the bold weight for interface icons. Import each SVG on its own (`…/assets/bold/<name>-bold.svg?raw`), so only the icons used are bundled.
+- The duotone weight is only for decorative art, such as the icons that peek out behind the About page's "Off the clock" cards. Those are listed in `src/components/interest-icons.ts`, and content names them by key.
 - Decorative icons get `aria-hidden="true"`, and their meaning is also given in text. They are sized in `em`, so they follow the text they sit next to.
 - Links to other sites use the `ExternalLink` component: it opens a new tab, shows the arrow-square-out icon, and adds a visually hidden "(external link, opens in a new tab)" in the page's language.
 

@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { interestIcons } from "./components/interest-icons";
 import { industries } from "./data/industries";
 import { skills } from "./data/skills";
 
@@ -52,4 +53,55 @@ const experience = defineCollection({
 		}),
 });
 
-export const collections = { experience };
+const section = z.object({
+	title: z.string(),
+	paragraphs: z.array(z.string()).min(1),
+});
+
+/** One file per language, named by its lower-case language code. */
+const about = defineCollection({
+	loader: glob({ pattern: "*.yaml", base: "./src/content/about" }),
+	schema: z.object({
+		title: z.string(),
+		lead: z.string(),
+		background: section,
+		accessibility: section.extend({
+			talksTitle: z.string(),
+			/** Shown under the heading, for example the language the talks were given in. */
+			talksNote: z.string().optional(),
+			/** Newest first, as are each talk's occasions. */
+			talks: z.array(
+				z.object({
+					title: z.string(),
+					occasions: z
+						.array(
+							z.object({
+								event: z.string(),
+								year: z.number().int(),
+								/** A recording of this occasion. */
+								href: z.url().optional(),
+							}),
+						)
+						.min(1),
+				}),
+			),
+		}),
+		mentoring: section,
+		offTheClock: z.object({
+			title: z.string(),
+			items: z
+				.array(
+					z.object({
+						title: z.string(),
+						icon: z.enum(
+							Object.keys(interestIcons) as [keyof typeof interestIcons],
+						),
+						text: z.string(),
+					}),
+				)
+				.min(1),
+		}),
+	}),
+});
+
+export const collections = { experience, about };

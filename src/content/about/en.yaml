@@ -1,0 +1,65 @@
+title: About
+lead: I'm a Staff Software Engineer at TELUS Digital, working mostly on the frontend. Accessibility runs through all of it, in the products I build, the talks I give and the engineers I mentor.
+
+background:
+  title: How I got here
+  paragraphs:
+    - I studied computer science at the Federal University of Rio Grande do Sul (UFRGS). Partway through, I joined the Apple Developer Academy, where I spent two years building apps for iOS, tvOS and watchOS in small agile teams.
+    - Since 2017 I've built web products at Poatek, act digital, Globo and now TELUS Digital, for media, insurance, telecommunications and hospitality clients. I started as an intern at Poatek, working on internal tools for clocking in and scheduling vacations, and on products for agriculture and real estate clients.
+    - Along the way I did a postgraduate degree in user experience at PUCRS. I've always thought a good frontend developer needs the basics of user experience and design, to work better with designers and deliver better results.
+
+accessibility:
+  title: Accessibility
+  paragraphs:
+    - Accessibility is what I'm best known for. I treat it as part of quality, not a checklist at the end. That means semantic HTML first, ARIA only where it's needed, and testing with a keyboard and a screen reader as well as automated tools.
+    - At TELUS Digital I created a nine-session web accessibility mentorship for the Brazil team, covering WCAG, semantic HTML, ARIA, accessible names and testing. It has run twice, for 26 people, with a Net Promoter Score of 87 the first time and 100 the second. I'm a Professional Member of the International Association of Accessibility Professionals (IAAP).
+  talksTitle: Talks
+  talksNote: All given in Portuguese.
+  talks:
+    - title: "Careers in tech, from junior to senior+: a panel"
+      occasions:
+        - event: DevFest Porto Alegre, by GDG Porto Alegre and GDG Caxias do Sul
+          year: 2026
+    - title: Your code is great, but that won't get you promoted
+      occasions:
+        - event: DevFest Porto Alegre, by GDG Porto Alegre and GDG Caxias do Sul
+          year: 2025
+    - title: Why web accessibility can be hard
+      occasions:
+        - event: Recorded for the CodandoTV channel on YouTube
+          year: 2025
+          href: https://www.youtube.com/watch?v=0c7S8LoSTuc
+        - event: Front Feelings meetup, by GDG Porto Alegre, twice in one night
+          year: 2025
+        - event: 4DevConnect meetup
+          year: 2024
+        - event: DevFest Pelotas, by GDG Porto Alegre and GDG Pelotas
+          year: 2024
+
+mentoring:
+  title: Helping others grow
+  paragraphs:
+    - In 2026 I became an Engineering Educational Leader for TELUS Digital's internship programme in Brazil. I defined the frontend learning path, co-designed a project in which interns from frontend, backend, mobile and design build a product together, and support the engineers who mentor them.
+    - I also coordinate TELUS Digital's internal mentorship program in Brazil, which runs two cycles a year. My first cycle, in the first half of 2026, had 16 tracks, from Kubernetes to financial literacy, with 24 mentors and 163 participants, who gave it a Net Promoter Score of 93. My accessibility mentorship is one of the tracks. Alongside that, I interview candidates and mentor interns one to one.
+
+offTheClock:
+  title: Off the clock
+  items:
+    - title: Anime and films
+      icon: film-slate
+      text: Movies, series and anime. One Piece is my favourite, and I'm in it for the long haul.
+    - title: Collecting
+      icon: package
+      text: Action figures and Funko Pops from far too many universes to fit on one shelf.
+    - title: Game night
+      icon: dice-five
+      text: Board games, party games and tabletop RPG campaigns with friends.
+    - title: Cooking
+      icon: bowl-steam
+      text: Food from other cultures, sushi above all, and a Brazilian-style strogonoff I'm proud of.
+    - title: Athena and Kai
+      icon: cat
+      text: My two cats, who review every pull request from the keyboard.
+    - title: Ink
+      icon: flower-tulip
+      text: About ten tattoos, among them comic characters, phrases in runes, a π and a lot of roses.
