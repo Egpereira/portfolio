@@ -14,7 +14,6 @@ export const ui = {
 		resume: "Résumé",
 		contact: "Contact",
 		getInTouch: "Get in touch",
-		linkedin: "https://www.linkedin.com/in/egpereira",
 	},
 	"pt-BR": {
 		skipToContent: "Pular para o conteúdo",
@@ -28,11 +27,5 @@ export const ui = {
 		resume: "Currículo",
 		contact: "Contato",
 		getInTouch: "Entre em contato",
-		linkedin: "https://www.linkedin.com/in/egpereira/?locale=pt-BR",
 	},
 } satisfies Record<Language, Record<string, string>>;
-
-export const contact = {
-	email: "hello@eduardopereira.dev",
-	github: "https://github.com/Egpereira",
-};

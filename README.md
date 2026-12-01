@@ -34,6 +34,19 @@ The site is a static build served by Cloudflare Workers ([ADR-0005](docs/adr/000
 
 The full workflow (issues, commits, pull requests, Releases) is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## The master record
+
+The site's profile, experience and Projects come from one typed source, the master record ([GLOSSARY.md](GLOSSARY.md)):
+
+| What | Where |
+| --- | --- |
+| Name, headline, intro, Target roles, location and links | `src/data/profile.ts` |
+| One file per role: title, organisation, dates and links to its Brag entries | `src/content/experience/*.yaml`, schema in `src/content.config.ts` |
+
+A role's `highlights` point at Brag entry headings as `brag/entries/<file>.md#<heading-slug>`. The build fails if one points at a missing file, an uncurated entry or a missing heading.
+
+`pnpm build` turns the record into `portfolio.json`, in the format the [ai-era-job-kit](https://github.com/Vets-Who-Code/ai-era-job-kit) scoring scripts read. The build moves it to the repository root, so it is never deployed, and git ignores it. **Never edit it by hand**: change the master record and rebuild. Pass `--portfolio portfolio.json` to the kit's scripts.
+
 ## Where things are explained
 
 | Document | What it covers |

@@ -39,3 +39,5 @@ status: curated
 ```
 
 The kit calls a Project an "artifact"; the field name stays as the kit expects. Only entries with `status: curated` are used.
+
+A role in the master record links an accomplishment as `brag/entries/<file>.md#<heading-slug>`, where the slug is the `###` heading in lower case with every run of other characters turned into `-`. The build checks that the link resolves.
