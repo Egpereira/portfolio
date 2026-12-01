@@ -1,0 +1,23 @@
+title: Staff Software Engineer
+org: TELUS Digital
+start: 2026-08
+end: present
+engagements:
+  - industry: insurance
+    summary:
+      en: Building an offer personalisation platform for a global insurance company.
+      pt-BR: Desenvolvimento de uma plataforma de personalização de ofertas para uma seguradora global.
+    skills:
+      - Angular
+      - TypeScript
+      - RxJS
+      - Storybook
+      - SCSS
+      - Bun
+      - Turborepo
+      - ESLint
+      - Prettier
+      - Husky
+      - Vitest
+      - Playwright
+      - axe-core

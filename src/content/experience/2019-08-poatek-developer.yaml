@@ -1,0 +1,11 @@
+title: Software Developer
+org: Poatek
+start: 2019-08
+end: 2019-12
+summary:
+  en: Developer on client projects in the education, agriculture and real estate industries.
+  pt-BR: Desenvolvedor em projetos para clientes dos setores de educação, agronegócio e imobiliário.
+skills:
+  - React
+  - Redux
+  - SCSS

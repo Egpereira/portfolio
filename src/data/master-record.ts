@@ -35,6 +35,7 @@ export async function buildPortfolioJson() {
 	const roles = await getCollection("experience");
 	const experience = roles
 		.map(({ data }) => data)
+		.filter((role) => !role.hidden)
 		.sort((a, b) => b.start.localeCompare(a.start));
 
 	for (const role of experience) {
@@ -61,7 +62,13 @@ export async function buildPortfolioJson() {
 			github: profile.links.github,
 			linkedin: profile.links.linkedin.en,
 		},
-		experience,
+		experience: experience.map(({ title, org, start, end, highlights }) => ({
+			title,
+			org,
+			start,
+			end,
+			highlights,
+		})),
 		artifacts: [],
 		brag: { entries: "brag/entries", inbox: "brag/inbox" },
 	};
