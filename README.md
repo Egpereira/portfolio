@@ -19,6 +19,12 @@ The dev server runs at http://localhost:4321. Stop it with `pnpm astro dev stop`
 
 The other scripts (build, type-check, lint, format) are listed in `package.json`. `pnpm lint` and `pnpm check` run the same checks as the git hooks and CI.
 
+Optionally, clone the Brag inbox into `brag/inbox/`. It's a private repo and the site builds without it; see [brag/README.md](brag/README.md).
+
+```sh
+gh repo clone Egpereira/brag-inbox brag/inbox
+```
+
 ## How it ships
 
 The site is a static build served by Cloudflare Workers ([ADR-0005](docs/adr/0005-cloudflare-workers-static-assets.md)). Cloudflare builds and deploys every push itself (Workers Builds), using `wrangler.jsonc`:
