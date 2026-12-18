@@ -10,6 +10,7 @@ const en = {
 		contact: "Contact",
 	},
 	pages: {
+		projects: "Projects",
 		about: "About",
 		resume: "Résumé",
 	},
@@ -24,6 +25,36 @@ const en = {
 	hero: {
 		getInTouch: "Get in touch",
 	},
+	projectsPage: {
+		lead: "Work I can show, each with what it set out to solve, the decisions behind it and evidence you can check.",
+		empty: "The first projects are on their way.",
+	},
+	projectCard: {
+		skills: "Skills",
+	},
+	projectPage: {
+		role: "Role",
+		period: "Period",
+		present: "present",
+		skills: "Skills",
+		evidence: "Evidence",
+		evidenceKinds: {
+			demo: "Demo",
+			repo: "Code",
+			diagram: "Diagram",
+			metrics: "Metrics",
+			tests: "Tests",
+		},
+		sections: {
+			problem: "The problem",
+			successCriteria: "What success looked like",
+			approach: "Approach",
+			tradeoffs: "Tradeoffs",
+			outcome: "Outcome",
+			change: "What I'd change",
+			ai: "How AI was involved",
+		},
+	},
 };
 
 const ptBR: typeof en = {
@@ -34,6 +65,7 @@ const ptBR: typeof en = {
 		contact: "Contato",
 	},
 	pages: {
+		projects: "Projetos",
 		about: "Sobre",
 		resume: "Currículo",
 	},
@@ -47,6 +79,36 @@ const ptBR: typeof en = {
 	},
 	hero: {
 		getInTouch: "Entre em contato",
+	},
+	projectsPage: {
+		lead: "Trabalhos que posso mostrar, cada um com o problema que buscava resolver, as decisões por trás dele e evidências que você pode conferir.",
+		empty: "Os primeiros projetos estão a caminho.",
+	},
+	projectCard: {
+		skills: "Habilidades",
+	},
+	projectPage: {
+		role: "Papel",
+		period: "Período",
+		present: "hoje",
+		skills: "Habilidades",
+		evidence: "Evidências",
+		evidenceKinds: {
+			demo: "Demo",
+			repo: "Código",
+			diagram: "Diagrama",
+			metrics: "Métricas",
+			tests: "Testes",
+		},
+		sections: {
+			problem: "O problema",
+			successCriteria: "Como seria o sucesso",
+			approach: "Abordagem",
+			tradeoffs: "Trade-offs",
+			outcome: "Resultado",
+			change: "O que eu mudaria",
+			ai: "Como a IA participou",
+		},
 	},
 };
 

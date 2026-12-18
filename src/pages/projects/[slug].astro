@@ -1,0 +1,29 @@
+---
+import type { GetStaticPaths } from "astro";
+import ProjectDeepDive from "../../components/ProjectDeepDive.astro";
+import { profile } from "../../data/profile";
+import { getProjects, type Project } from "../../data/projects";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export const getStaticPaths = (async () => {
+	const projects = await getProjects();
+	return projects.map((project) => ({
+		params: { slug: project.id },
+		props: { project },
+	}));
+}) satisfies GetStaticPaths;
+
+interface Props {
+	project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout
+	title={`${project.data.title["en"]}, ${profile.name}`}
+	lang="en"
+	alternate={`/projects/${project.id}/`}
+>
+	<ProjectDeepDive project={project} lang="en" />
+</BaseLayout>

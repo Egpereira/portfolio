@@ -12,6 +12,7 @@ const { lang, switchHref } = Astro.props;
 const t = ui[lang];
 const home = localizePath(lang, "/");
 const links = [
+	{ href: localizePath(lang, "/projects/"), label: t.pages.projects },
 	{ href: localizePath(lang, "/about/"), label: t.pages.about },
 	{ href: localizePath(lang, "/resume/"), label: t.pages.resume },
 ];

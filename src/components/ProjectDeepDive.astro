@@ -1,0 +1,131 @@
+---
+import { getDeepDive, type Project } from "../data/projects";
+import { localizePath } from "../i18n/routes";
+import { type Language, ui } from "../i18n/ui";
+import ContentBlocks from "./ContentBlocks.astro";
+import EvidenceList from "./EvidenceList.astro";
+import Section from "./Section.astro";
+import SkillTags from "./SkillTags.astro";
+
+interface Props {
+	project: Project;
+	lang: Language;
+}
+
+const { project, lang } = Astro.props;
+const t = ui[lang];
+const { title, outcome, impact, role, start, end, skills, evidence } =
+	project.data;
+const deepDive = await getDeepDive(project, lang);
+
+const sections = [
+	["problem", "problem"],
+	["success-criteria", "successCriteria"],
+	["approach", "approach"],
+	["tradeoffs", "tradeoffs"],
+	["outcome", "outcome"],
+	["change", "change"],
+	["ai", "ai"],
+] as const;
+
+const month = new Intl.DateTimeFormat(lang, {
+	month: "short",
+	year: "numeric",
+});
+const formatMonth = (value: string) =>
+	month.format(new Date(`${value}-01T12:00`));
+---
+
+<article class="project">
+	<header class="intro">
+		<a class="back" href={localizePath(lang, "/projects/")}>{t.pages.projects}</a>
+		<h1 class="title">{title[lang]}</h1>
+		<p class="outcome">{outcome[lang]}</p>
+		<p class="impact">{impact[lang]}</p>
+		<dl class="facts">
+			<div class="fact">
+				<dt class="term">{t.projectPage.role}</dt>
+				<dd>{role[lang]}</dd>
+			</div>
+			<div class="fact">
+				<dt class="term">{t.projectPage.period}</dt>
+				<dd>
+					<time datetime={start}>{formatMonth(start)}</time> –{" "}
+					{end === "present" ? t.projectPage.present : <time datetime={end}>{formatMonth(end)}</time>}
+				</dd>
+			</div>
+			<div class="fact">
+				<dt class="term">{t.projectPage.skills}</dt>
+				<dd><SkillTags skills={skills} label={t.projectPage.skills} /></dd>
+			</div>
+		</dl>
+	</header>
+
+	<Section id="evidence" title={t.projectPage.evidence}>
+		<EvidenceList evidence={evidence} lang={lang} />
+	</Section>
+
+	{
+		sections.map(([id, key]) => (
+			<Section id={id} title={t.projectPage.sections[key]}>
+				<ContentBlocks blocks={deepDive[key]} />
+			</Section>
+		))
+	}
+</article>
+
+<style>
+	@layer components {
+		.project {
+			display: grid;
+			gap: var(--space-8);
+		}
+
+		.intro {
+			display: grid;
+			gap: var(--space-3);
+			max-inline-size: var(--measure);
+		}
+
+		.back {
+			justify-self: start;
+			display: inline-flex;
+			align-items: center;
+			min-block-size: var(--target-min);
+			font-weight: var(--font-weight-strong);
+		}
+
+		.title {
+			font-size: var(--font-size-h1);
+		}
+
+		.outcome {
+			font-size: var(--font-size-lead);
+			font-weight: var(--font-weight-strong);
+		}
+
+		.impact {
+			font-size: var(--font-size-lead);
+		}
+
+		.facts {
+			display: grid;
+			gap: var(--space-2);
+			padding: var(--space-3);
+			border: var(--border-width) solid var(--color-border);
+			background-color: var(--color-surface);
+			box-shadow: var(--shadow-card);
+		}
+
+		.fact {
+			display: grid;
+			gap: var(--space-half);
+		}
+
+		.term {
+			color: var(--color-text-muted);
+			font-size: var(--font-size-small);
+			font-weight: var(--font-weight-strong);
+		}
+	}
+</style>

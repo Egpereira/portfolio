@@ -53,6 +53,60 @@ const experience = defineCollection({
 		}),
 });
 
+const evidenceKinds = ["demo", "repo", "diagram", "metrics", "tests"] as const;
+
+/** One file per Project, `<slug>.yaml`: the facts shared by both languages. */
+const projects = defineCollection({
+	loader: glob({ pattern: "*.yaml", base: "./src/content/projects" }),
+	schema: z.object({
+		title: localized,
+		/** The card's headline: what the Project achieved, in a few words. */
+		outcome: localized,
+		/** One sentence on who it helped and how. */
+		impact: localized,
+		role: localized,
+		start: yearMonth,
+		end: z.union([yearMonth, z.literal("present")]),
+		skills: z.array(z.enum(skills)).min(1),
+		evidence: z
+			.array(
+				z.object({
+					kind: z.enum(evidenceKinds),
+					label: localized,
+					/** A URL, or a path on this site. Leave it out for evidence that can't be linked, such as a private repo. */
+					href: z.string().optional(),
+				}),
+			)
+			.min(1)
+			.refine((items) => items.some((item) => item.href), {
+				message: "A Project needs at least one piece of evidence with a link.",
+			}),
+		/** Shown in `pnpm dev` only, so a Project can be written before it goes live. */
+		draft: z.boolean().default(false),
+	}),
+});
+
+/** A paragraph, or a bulleted list. */
+const block = z.union([
+	z.string(),
+	z.object({ list: z.array(z.string()).min(1) }),
+]);
+const blocks = z.array(block).min(1);
+
+/** A Project's deep dive in one language: `<slug>/en.yaml` and `<slug>/pt-br.yaml`. */
+const deepDives = defineCollection({
+	loader: glob({ pattern: "*/*.yaml", base: "./src/content/projects" }),
+	schema: z.object({
+		problem: blocks,
+		successCriteria: blocks,
+		approach: blocks,
+		tradeoffs: blocks,
+		outcome: blocks,
+		change: blocks,
+		ai: blocks,
+	}),
+});
+
 const section = z.object({
 	title: z.string(),
 	paragraphs: z.array(z.string()).min(1),
@@ -104,4 +158,4 @@ const about = defineCollection({
 	}),
 });
 
-export const collections = { experience, about };
+export const collections = { experience, about, projects, deepDives };
