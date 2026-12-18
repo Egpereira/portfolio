@@ -63,6 +63,9 @@
 		/* Motion */
 		--duration-120: 120ms;
 		--duration-260: 260ms;
+		--duration-400: 400ms;
+		--duration-450: 450ms;
+		--duration-550: 550ms;
 		--duration-600: 600ms;
 		--ease-snappy: cubic-bezier(0.3, 0.8, 0.3, 1);
 		--ease-bounce: linear(0, 0.4 12%, 1.12 32%, 0.96 52%, 1.02 72%, 1);

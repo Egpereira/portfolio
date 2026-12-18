@@ -14,10 +14,16 @@ const en = {
 		about: "About",
 		resume: "Résumé",
 	},
-	languageSwitcher: {
-		label: "Switch language",
+	languageMenu: {
+		label: "Language",
+		switchLanguage: "switch language",
 		code: "EN",
 		name: "English",
+		homePage: "home page",
+	},
+	themeToggle: {
+		activateDark: "Activate dark mode",
+		activateLight: "Activate light mode",
 	},
 	externalLink: {
 		hint: "external link, opens in a new tab",
@@ -69,10 +75,16 @@ const ptBR: typeof en = {
 		about: "Sobre",
 		resume: "Currículo",
 	},
-	languageSwitcher: {
-		label: "Trocar idioma",
+	languageMenu: {
+		label: "Idioma",
+		switchLanguage: "trocar idioma",
 		code: "PT-BR",
 		name: "Português Brasileiro",
+		homePage: "página inicial",
+	},
+	themeToggle: {
+		activateDark: "Ativar modo escuro",
+		activateLight: "Ativar modo claro",
 	},
 	externalLink: {
 		hint: "link externo, abre em uma nova aba",

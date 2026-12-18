@@ -1,0 +1,76 @@
+---
+import moonIcon from "@phosphor-icons/core/assets/bold/moon-bold.svg?raw";
+import sunIcon from "@phosphor-icons/core/assets/bold/sun-bold.svg?raw";
+import { type Language, ui } from "../i18n/ui";
+import HeaderControl from "./HeaderControl.astro";
+
+interface Props {
+	lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].themeToggle;
+---
+
+<!--
+	CSS shows the icon and label for the theme in use, so both are right from the first paint.
+	Hidden until its script runs: without JavaScript the choice couldn't be applied.
+-->
+<HeaderControl id="theme-toggle" hidden square>
+	<span class="icon to-dark" aria-hidden="true" set:html={moonIcon} />
+	<span class="icon to-light" aria-hidden="true" set:html={sunIcon} />
+	<span class="visually-hidden to-dark">{t.activateDark}</span>
+	<span class="visually-hidden to-light">{t.activateLight}</span>
+</HeaderControl>
+
+<script>
+	import { toggleTheme } from "../scripts/theme";
+
+	const toggle = document.getElementById("theme-toggle");
+	if (toggle) {
+		toggle.hidden = false;
+		toggle.addEventListener("click", () => toggleTheme(document.documentElement));
+	}
+</script>
+
+<style>
+	@layer components {
+		.icon {
+			display: inline-flex;
+			inline-size: 1.25em;
+			block-size: 1.25em;
+		}
+
+		.to-light {
+			display: none;
+		}
+
+		:global(:root[data-theme="dark"]) .to-dark {
+			display: none;
+		}
+
+		:global(:root[data-theme="dark"]) .to-light {
+			display: inline-flex;
+		}
+
+		@media (hover: hover) {
+			:global(#theme-toggle:hover) .icon.to-dark {
+				rotate: -20deg;
+			}
+
+			:global(#theme-toggle:hover) .icon.to-light {
+				rotate: 45deg;
+			}
+		}
+
+		@media (prefers-color-scheme: dark) {
+			:global(:root:not([data-theme="light"])) .to-dark {
+				display: none;
+			}
+
+			:global(:root:not([data-theme="light"])) .to-light {
+				display: inline-flex;
+			}
+		}
+	}
+</style>

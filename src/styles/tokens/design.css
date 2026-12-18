@@ -81,6 +81,16 @@
 		--duration-short: var(--duration-120);
 		--duration-medium: var(--duration-260);
 		--duration-long: var(--duration-600);
+
+		/* Header hovers: in quickly with a spring, out a little slower; icons turn slower still, as a sprung rotation reads as a jolt. */
+		--duration-hover-in: var(--duration-medium);
+		--duration-hover-out: var(--duration-400);
+		--duration-icon-in: var(--duration-450);
+		--duration-icon-out: var(--duration-550);
+
+		/* The accent bar under header nav links and controls. */
+		--bar-thickness: var(--border-width-strong);
+		--bar-thickness-pressed: calc(var(--border-width-strong) + var(--border-2));
 		--ease-out: var(--ease-snappy);
 		--ease-spring: var(--ease-bounce);
 	}

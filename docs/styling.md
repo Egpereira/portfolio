@@ -21,7 +21,7 @@ The `reset` layer is based on [Josh Comeau's custom CSS reset](https://www.joshw
   - **Semantic tokens** (`src/styles/tokens/design.css`) name a role and point at a primitive: `--color-text`, `--color-accent`, `--font-size-body`, `--radius-card`, `--duration-short` and so on.
 - Components use semantic tokens. The one exception is the spacing scale, which components use directly.
 - Spacing is on an 8px grid: `--space-N` is N × 8px (`--space-1` is 8px, `--space-3` is 24px). `--space-half` (4px) and `--space-quarter` (2px) are only for tightly related items, such as an icon and its label.
-- Colours are written with `light-dark()`, so each token carries its light and dark value and follows the visitor's `prefers-color-scheme`. To force a theme, set `--color-scheme` to `light` or `dark`; `base` applies it.
+- Colours are written with `light-dark()`, so each token carries its light and dark value and follows the visitor's `prefers-color-scheme`. To force a theme, set `--color-scheme` to `light` or `dark`; `base` applies it. The theme toggle does this by setting `data-theme` on the root element, which `tokens.preferences` turns into `--color-scheme`.
 - Every text and UI colour pair meets WCAG 2.2 AA in both themes: 4.5:1 for text, 3:1 for borders, focus rings and icons. Check new pairs before adding them.
 - The layers run `tokens.primitives`, then `tokens.design`, then `tokens.preferences`, which applies the visitor's accessibility preferences: the duration tokens become `0s` under `prefers-reduced-motion: reduce`, and `--pattern-page` becomes `none` under `prefers-contrast: more`.
 
@@ -70,7 +70,7 @@ Use logical properties, which follow the writing direction, instead of physical 
 
 ## Links
 
-Links are underlined in the text colour. On hover the underline thickens and turns the accent colour; this lives in `base.css`, so a component only needs its own rule when it changes the underline at rest, as the nav does by hiding it.
+Links are underlined in the text colour. On hover the underline thickens and turns the accent colour; this lives in `base.css`, so a component only needs its own rule when it changes the underline at rest. The header is the exception: its nav links and controls drop the underline for a green bar (`--bar-thickness`) that grows from the centre on hover, stays under the current page and under the language button while its menu is open, and thickens when pressed.
 
 ## Icons and external links
 
@@ -96,7 +96,8 @@ Focus indicators meet WCAG 2.2 SC 2.4.13 Focus Appearance (AAA), not just the AA
 
 ## Motion
 
-- Transitions and animations take their timing from the duration and easing tokens (`--duration-short`, `--duration-medium`, `--duration-long`, `--ease-out`, `--ease-spring`), so reduced motion is handled in one place.
+- Transitions and animations take their timing from the duration and easing tokens (`--duration-short`, `--duration-medium`, `--duration-long`, `--ease-out`, `--ease-spring`, and the header's `--duration-hover-*` and `--duration-icon-*`), so reduced motion is handled in one place.
+- Hover goes in quicker than it comes out: the base transition is the slower `--ease-out` one, used when hover ends, and `:hover` swaps in a shorter duration with `--ease-spring`. A press is instant (`transition-duration: 0s`), since a click is about as short as a transition. Rotating icons use the slower `--duration-icon-*` tokens, because a sprung rotation at button speed reads as a jolt.
 - Nothing sits rotated or skewed at rest, because angled content is harder to read. Tilt and lift are hover or focus effects only.
 - Micro-interactions are welcome where they fit and help, never required.
 
