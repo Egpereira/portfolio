@@ -63,7 +63,7 @@ A role's `highlights` point at Brag entry headings as `brag/entries/<file>.md#<h
 | Document | What it covers |
 | --- | --- |
 | [GLOSSARY.md](GLOSSARY.md) | The project's vocabulary: Project, Post, Translation, Release and the environments |
-| [docs/adr/](docs/adr/) | Decision records: why Astro, Cloudflare, React Aria and plain CSS |
+| [docs/adr/](docs/adr/) | Decision records: why Astro, Cloudflare, native HTML with React Aria where needed, and plain CSS |
 | [docs/styling.md](docs/styling.md) | How CSS and markup are written |
 | [brag/README.md](brag/README.md) | The brag database: raw notes kept private, curated entries published |
 | [docs/hosting.md](docs/hosting.md) | Cloudflare settings outside the repo, and how to share a draft with a reviewer |
