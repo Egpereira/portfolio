@@ -1,0 +1,39 @@
+problem:
+  - The listings in the agent's market were spread across many agency websites, each with its own search and filters. For every client, the agent had to remember their preferences and filter each website by hand.
+  - What had been sent to each client lived only in WhatsApp conversations, so it was hard to know whether a listing had already gone to someone, or how they had reacted to it.
+successCriteria:
+  - list:
+      - "One search across every website, with the filters the agent already uses: neighborhood, type, bedrooms, parking, price and area."
+      - New listings arrive every week without anyone running anything. Sold listings leave the search, and price cuts are marked.
+      - Sending a listing to a client is one step, as a message ready for WhatsApp.
+      - Each client's search and each listing's progress, from sent to offer, are tracked in one place.
+      - It costs close to nothing to run, and it gathers politely, with no more requests than one person browsing.
+      - The work can be shown publicly without exposing the agent's data.
+approach:
+  - It started with a conversation to understand the agent's workflow. From there I designed a first version, put it in the agent's hands, and refined the flow and the experience over several rounds of review with them.
+  - A weekly job gathers listings from different websites, with one adapter per site, into one Postgres database. A Next.js app on top of it holds the search, a board of clients by stage and a board of listings for each client, behind Google sign-in with a whitelist.
+  - Gathering is paced to one person browsing. Requests go one at a time to each site, over a second apart, with a cap per run, only to the paths each site's robots.txt allows, with a user agent that gives a contact address, and they stop at the first refusal.
+  - The hard part is knowing when a listing has sold. A listing that a complete weekly run no longer finds is archived as probably sold, and revived if it comes back. Almost any failure of a site's adapter looks exactly like listings disappearing, so most of that code is guards. A site is judged only when its run was complete, nothing is archived when more than 15% of a site's listings would be at once, and listings on a client's board are never deleted.
+  - A price cut below the agent's minimum price would look like a sale, so each site is searched 20% below that minimum, while new listings are only admitted above it.
+  - To show the work, every screen takes its data and actions through one typed contract. The signed-in app passes database queries and server actions; a public demo passes a store in the browser with made-up data. Lint rules stop the demo's code from importing the database or sign-in, so it cannot reach real data.
+  - Each decision of weight is written down as an architecture decision record, 12 so far.
+tradeoffs:
+  - list:
+      - "Archive on the first miss and revive on return: one flaky run can hide a listing for about a week, in exchange for sold listings leaving the search after a single run. Waiting for two misses was safer but slower, and never reviving would have hidden returning listings for good."
+      - "Its own adapters instead of a paid data service: free, with richer data such as photos and property type, but every redesign of a site means updating its adapter. The project started on a paid service, billed per result; a bug that assumed its price filter narrowed the results spent about US$68 on one neighborhood. The switch also made it impossible for a run to spend money."
+      - "Weekly runs on GitHub Actions: free and logged, but they come from datacenter addresses that some sites refuse. One site is gathered by hand from a home connection instead of disguising the requests."
+      - "Prisma Next, a release candidate, over the classic Prisma client: it is what Prisma recommends for new projects, at the cost of libraries built for the classic client not working with it."
+      - "The demo as routes of the production app rather than a separate deployment: nothing extra to run or keep in step, with the shared contract and lint rules keeping it away from real data."
+outcome:
+  - The agent has used it since September 2026. It now holds over 18,000 live listings, gathered from seven websites every week, and runs at near-zero cost on free tiers.
+  - Every pull request runs lint, the type-check, 186 unit tests and end-to-end tests in CI. Each site's parser is tested against a saved copy of a real page, so the tests need no network. The end-to-end tests drive the demo with Playwright, including a keyboard-only run with a keyboard drag on the board, and axe-core checks every screen against WCAG 2.2 A and AA.
+change:
+  - list:
+      - Test a paid service's filters on a capped run before building on them; the US$68 bug came from an assumption nobody had checked.
+      - Batch the weekly writes. Each listing is written with its own update, which takes most of a run's time.
+      - Recognise the same property when several agencies list it, so the agent sees it once.
+      - Suggest listings from each client's saved search, which the data already supports.
+ai:
+  - Almost none of the code was written by hand. AI coding agents wrote nearly all of it, and also drafted the requirements, issues and pull requests from my direction.
+  - My part was the product and the judgment. I worked out the agent's workflow, decided what to build and in what order, tested every change in the running app, and asked for changes wherever the behaviour, the code or the experience was not how it should be, drawing on years of frontend and accessibility work.
+  - The decision records, the tests and the CI checks are how that review holds up. The rules the coding agents work by are written down in the repository, and every pull request has to pass the same checks.

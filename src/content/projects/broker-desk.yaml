@@ -1,0 +1,38 @@
+title:
+  en: Broker Desk
+  pt-BR: Broker Desk
+outcome:
+  en: One search for listings from many websites
+  pt-BR: Uma busca para anúncios de vários sites
+impact:
+  en: Gives a real estate agent one place to search the listings it gathers from different websites every week, send them to clients and track how each client responds, at near-zero cost.
+  pt-BR: Dá a uma corretora de imóveis um só lugar para buscar os anúncios que reúne de vários sites toda semana, enviá-los aos clientes e acompanhar a reação de cada cliente, a custo quase zero.
+role:
+  en: Sole developer, from the first conversation with the agent to production
+  pt-BR: Único desenvolvedor, da primeira conversa com a corretora à produção
+start: 2026-08
+end: present
+skills:
+  - Next.js
+  - React
+  - TypeScript
+  - PostgreSQL
+  - Prisma
+  - GitHub Actions
+  - Vitest
+  - Playwright
+  - axe-core
+evidence:
+  - kind: demo
+    label:
+      en: Live demo, with made-up data that stays in your browser
+      pt-BR: Demo ao vivo, com dados fictícios que ficam no seu navegador
+    href: https://broker-desk-olive.vercel.app/demo
+  - kind: tests
+    label:
+      en: 186 unit tests, plus end-to-end, keyboard and axe-core accessibility tests, all run in CI on every pull request
+      pt-BR: 186 testes unitários, mais testes de ponta a ponta, de teclado e de acessibilidade com axe-core, todos rodando na CI a cada pull request
+  - kind: repo
+    label:
+      en: Private repository, with 12 architecture decision records; a code walkthrough is available on request
+      pt-BR: Repositório privado, com 12 registros de decisão de arquitetura; um tour pelo código está disponível sob pedido
