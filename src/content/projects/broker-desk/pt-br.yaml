@@ -1,0 +1,39 @@
+problem:
+  - Os anúncios do mercado da corretora estavam espalhados por vários sites de imobiliárias, cada um com sua própria busca e seus filtros. Para cada cliente, ela precisava lembrar das preferências da pessoa e filtrar cada site manualmente.
+  - O que tinha sido enviado a cada cliente ficava só nas conversas do WhatsApp, então era difícil saber se um anúncio já tinha ido para alguém, ou como a pessoa tinha reagido a ele.
+successCriteria:
+  - list:
+      - "Uma só busca em todos os sites, com os filtros que a corretora já usa: bairro, tipo, quartos, vagas, preço e área."
+      - Novos anúncios chegam toda semana sem ninguém precisar rodar nada. Os vendidos saem da busca, e as reduções de preço ficam marcadas.
+      - Enviar um anúncio a um cliente é um passo só, com uma mensagem pronta para o WhatsApp.
+      - A busca de cada cliente e o andamento de cada anúncio, do envio à proposta, ficam registrados em um só lugar.
+      - O custo para rodar é quase zero, e a coleta é educada, sem mais requisições do que uma pessoa navegando.
+      - O trabalho pode ser mostrado publicamente sem expor os dados da corretora.
+approach:
+  - Começou com uma conversa para entender o fluxo de trabalho da corretora. A partir dela, desenhei uma primeira versão, coloquei nas mãos dela e refinei o fluxo e a experiência ao longo de várias rodadas de revisão com ela.
+  - Uma rotina semanal reúne anúncios de vários sites, com um adaptador por site, em um único banco Postgres. Um app em Next.js sobre esse banco tem a busca, um quadro de clientes por etapa e um quadro de anúncios para cada cliente, atrás de login com Google e uma lista de acessos permitidos.
+  - A coleta segue o ritmo de uma pessoa navegando. As requisições vão uma de cada vez para cada site, com mais de um segundo entre elas e um limite por execução, só para os caminhos que o robots.txt de cada site permite, com um user agent que informa um contato, e param na primeira recusa.
+  - A parte difícil é saber quando um anúncio foi vendido. Um anúncio que uma execução semanal completa não encontra mais é arquivado como provável venda, e volta se reaparecer. Quase qualquer falha no adaptador de um site parece exatamente com anúncios sumindo, então a maior parte desse código são proteções. Um site só é avaliado quando sua execução foi completa, nada é arquivado quando mais de 15% dos anúncios de um site seriam arquivados de uma vez, e anúncios no quadro de um cliente nunca são apagados.
+  - Uma redução de preço abaixo do preço mínimo da corretora pareceria uma venda, então cada site é buscado 20% abaixo desse mínimo, enquanto anúncios novos só entram acima dele.
+  - Para mostrar o trabalho, cada tela recebe seus dados e ações por um único contrato tipado. O app com login passa consultas ao banco e server actions; uma demo pública passa um store no navegador com dados fictícios. Regras de lint impedem o código da demo de importar o banco ou o login, então ela não tem como chegar aos dados reais.
+  - Cada decisão importante está registrada em um registro de decisão de arquitetura, 12 até agora.
+tradeoffs:
+  - list:
+      - "Arquivar na primeira ausência e reativar no retorno: uma execução instável pode esconder um anúncio por cerca de uma semana, em troca de os vendidos saírem da busca depois de uma única execução. Esperar duas ausências era mais seguro, porém mais lento, e nunca reativar esconderia para sempre os anúncios que voltam."
+      - "Adaptadores próprios em vez de um serviço pago de dados: sem custo e com dados mais completos, como fotos e tipo de imóvel, mas cada redesign de um site exige atualizar seu adaptador. O projeto começou com um serviço pago, cobrado por resultado; um bug que supunha que o filtro de preço do serviço reduzia os resultados gastou cerca de US$68 em um bairro. A troca também tornou impossível uma execução gastar dinheiro."
+      - "Execuções semanais no GitHub Actions: gratuitas e com logs, mas partem de endereços de datacenter que alguns sites recusam. Um site é coletado manualmente a partir de uma conexão residencial, em vez de disfarçar as requisições."
+      - "Prisma Next, uma release candidate, em vez do cliente clássico do Prisma: é o que o Prisma recomenda para projetos novos, ao custo de bibliotecas feitas para o cliente clássico não funcionarem com ele."
+      - "A demo como rotas do app de produção, em vez de um deploy separado: nada a mais para rodar ou manter sincronizado, com o contrato compartilhado e as regras de lint mantendo a demo longe dos dados reais."
+outcome:
+  - A corretora usa o app desde setembro de 2026. Hoje ele tem mais de 18 mil anúncios ativos, reunidos de sete sites toda semana, e roda a custo quase zero em planos gratuitos.
+  - Cada pull request roda lint, a checagem de tipos, 186 testes unitários e testes de ponta a ponta na CI. O parser de cada site é testado contra uma cópia salva de uma página real, então os testes não precisam de rede. Os testes de ponta a ponta usam a demo com Playwright, incluindo um fluxo só com teclado, com arrastar e soltar pelo teclado no quadro, e o axe-core verifica cada tela contra as WCAG 2.2 A e AA.
+change:
+  - list:
+      - Testar os filtros de um serviço pago em uma execução limitada antes de construir em cima deles; o bug dos US$68 veio de uma suposição que ninguém tinha verificado.
+      - Agrupar as gravações semanais. Cada anúncio é gravado com uma atualização própria, o que ocupa a maior parte do tempo de uma execução.
+      - Reconhecer o mesmo imóvel quando várias imobiliárias o anunciam, para que a corretora o veja uma vez só.
+      - Sugerir anúncios a partir da busca salva de cada cliente, o que os dados já permitem.
+ai:
+  - Quase nenhuma linha de código foi escrita à mão. Agentes de IA escreveram quase todo o código, e também redigiram os requisitos, as issues e os pull requests a partir das minhas orientações.
+  - Minha parte foi o produto e o julgamento. Entendi o fluxo de trabalho da corretora, decidi o que construir e em que ordem, testei cada mudança no app rodando e pedi ajustes sempre que o comportamento, o código ou a experiência não estavam como deveriam, com base em anos de trabalho com frontend e acessibilidade.
+  - Os registros de decisão, os testes e as checagens da CI são o que sustenta essa revisão. As regras que os agentes de IA seguem estão escritas no repositório, e todo pull request precisa passar pelas mesmas checagens.
