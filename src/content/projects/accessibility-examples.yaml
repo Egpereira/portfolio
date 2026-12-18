@@ -1,0 +1,42 @@
+title:
+  en: Accessibility Examples
+  pt-BR: Accessibility Examples
+outcome:
+  en: Accessibility taught on real pages
+  pt-BR: Acessibilidade ensinada em páginas reais
+impact:
+  en: Gives mentees and talk audiences working pages to try with a keyboard, a screen reader or zoom, some broken on purpose, so they can find a barrier themselves instead of reading about it.
+  pt-BR: Dá a mentorados e ao público das palestras páginas funcionais para testar com teclado, leitor de tela ou zoom, algumas quebradas de propósito, para que encontrem uma barreira por conta própria em vez de só ler sobre ela.
+role:
+  en: Sole author, from the first talk example to the open-source site
+  pt-BR: Único autor, do primeiro exemplo de palestra ao site open source
+start: 2024-09
+end: present
+skills:
+  - Astro
+  - React
+  - TypeScript
+  - HTML
+  - Tailwind CSS
+  - WCAG
+  - Vitest
+  - React Testing Library
+  - Playwright
+  - axe-core
+  - Biome
+  - GitHub Actions
+evidence:
+  - kind: demo
+    label:
+      en: Live site, in English and Brazilian Portuguese
+      pt-BR: Site no ar, em inglês e português brasileiro
+    href: https://accessibility-examples.netlify.app
+  - kind: repo
+    label:
+      en: Public repository, under the MIT License
+      pt-BR: Repositório público, sob a licença MIT
+    href: https://github.com/Egpereira/accessibility-examples
+  - kind: tests
+    label:
+      en: 130 unit tests and 55 browser tests, with axe-core on every page in both languages and themes, all run in CI on every pull request
+      pt-BR: 130 testes unitários e 55 testes no navegador, com axe-core em todas as páginas nos dois idiomas e temas, todos rodando na CI a cada pull request

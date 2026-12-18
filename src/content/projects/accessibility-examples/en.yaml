@@ -1,0 +1,35 @@
+problem:
+  - Accessibility is hard to teach from the guidelines alone. WCAG says what must be true, not what a barrier is like to meet, and most engineers have never used a page with only a keyboard or a screen reader.
+  - For a talk in 2024, and then for a nine-session accessibility mentorship at TELUS Digital in 2025, I needed examples people could try themselves, in Portuguese for the mentees and in English for anyone else, including examples that fail on purpose, so a barrier is something they find rather than something I describe.
+successCriteria:
+  - list:
+      - Each example is a working page to use with a keyboard, a screen reader or zoom, not a screenshot.
+      - Each one ends with steps for testing it and the WCAG success criteria it relates to.
+      - The examples that are broken on purpose are clearly marked, so nobody copies the wrong part.
+      - Every page is in English and Brazilian Portuguese.
+      - The site passes the accessibility checks it teaches, except for the barriers it shows on purpose.
+      - It is open to anyone learning or teaching accessibility, with a license and a README that explain how to use it.
+approach:
+  - It started in September 2024 with one example, for the talk "Why web accessibility can be hard". Two recipe pages are built from the same brief, and both score 100 in Lighthouse, but only one of them works with a keyboard and a screen reader. The audience is asked which one is broken, and the answer is the point of the talk.
+  - The mentorship's curriculum gave the rest, grouped in the order the sessions cover them. Semantic HTML pairs a real link with one faked from other elements. Hiding content shows the CSS, HTML and ARIA ways to hide something, and who each one hides it from. Accessible names shows where a name comes from and which source wins. A testing demo has eight common barriers and shows which of them automated tools catch.
+  - In December 2026 I turned the collection into a maintained open-source project. It gained an MIT license, one template per page with its text in a dictionary per language, so the example markup exists once, Portuguese versions of the examples that were still English-only, light and dark themes, shared components with one focus ring and reduced motion, a README and a contributing guide, and releases from a production branch, with a staging site and a preview for every pull request.
+  - The hard part is testing a site where some pages have to fail. The axe-core tests visit every page in both languages and both themes and expect an exact list of violations for each page, by rule and number of elements. Most pages must have none; each broken example must have exactly the barriers it teaches. A new barrier fails the test, and so does fixing an intentional one by mistake. The linter works the same way, with each broken element carrying a suppression that names its reason.
+  - Unit tests check each example the way assistive technology finds it, by role and accessible name. The keyboard tests in Playwright reach every control by pressing Tab, as a keyboard user would, rather than clicking it.
+tradeoffs:
+  - list:
+      - 'Exact violation counts instead of "no new violations": stricter, and an axe-core update that counts differently breaks the test, but a looser check would let a fix to a broken example go unnoticed, or a real barrier hide among the intentional ones.'
+      - "Real pages instead of slides or code snippets: more to build and keep current, but mentees test with their own screen reader, and the examples outlive the sessions."
+      - "A static Astro site, with React only where an example needs its own logic: the pages ship as plain HTML, which is closest to what most examples teach, and there is no server to run."
+      - "One template per page with a dictionary per language, instead of a copy of each page: the example markup can't drift between the two languages, at the cost of every text change going through a dictionary instead of the page."
+      - "Testing both themes doubles the axe-core runs, and it found a barrier that only exists in dark mode: a link whose colour passes contrast against the page but not against the text around it."
+outcome:
+  - The examples have supported both editions of the mentorship, for 26 people, with a Net Promoter Score of 87 the first time and 100 the second. The recipe comparison is the core of the talk, given at three events and recorded for the CodandoTV channel on YouTube.
+  - The site is live in English and Brazilian Portuguese with nine examples. Every pull request runs lint, the type-check, 130 unit tests and 55 browser tests in CI, and Renovate keeps the dependencies current.
+change:
+  - list:
+      - Quick prototyping is good for getting results out into the world soon, but updating the structure, cleaning up the codebase and adding quality gates are better done sooner rather than later, so the project grows more consistently over time.
+      - Expand the available examples and their supporting texts.
+ai:
+  - I built the site and its examples by hand, from the first recipe pages in 2024 through the examples for the mentorship. AI coding agents came in only for the latest changes, in the December 2026 cleanup, where they did most of the implementation, such as the move to one template per page, the translations, the tests and the CI, working from issues I directed.
+  - In those changes, my part was the teaching and the judgment. I decided what each example shows, which parts must stay broken and how, reviewed every changed page in the browser, and asked for changes wherever a page or its explanation was not right.
+  - The rules the agents work by are written down in the repository, including one skill for adding an example and another for reviewing a page's accessibility before it ships. The exact axe-core tests also stop an agent from "fixing" an example that is broken on purpose.
