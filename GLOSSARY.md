@@ -73,7 +73,7 @@ _Avoid_: Dev, development
 ## Career record
 
 **Brag inbox**:
-The private, never-published holding area for raw notes about work done, including exports from the company Notion.
+The private, never-published holding area for raw notes about work done, including exports from the company Notion and commit pulls. It is its own private repo, cloned into `brag/inbox/`, which this repo git-ignores.
 _Avoid_: Raw data, brag/raw
 
 **Brag entry**:
