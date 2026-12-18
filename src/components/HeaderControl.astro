@@ -1,0 +1,90 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"button"> & {
+	/** For a control holding only an icon. */
+	square?: boolean;
+};
+
+const { square = false, class: className, ...attributes } = Astro.props;
+---
+
+<button type="button" class:list={["control", { square }, className]} {...attributes}>
+	<slot />
+</button>
+
+<style>
+	@layer components {
+		.control {
+			position: relative;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: var(--space-half);
+			min-block-size: var(--target-min);
+			padding-inline: var(--space-1);
+			border: none;
+			background-color: transparent;
+			color: var(--color-text);
+			font: inherit;
+			cursor: pointer;
+		}
+
+		.control[hidden] {
+			display: none;
+		}
+
+		.square {
+			min-inline-size: var(--target-min);
+			padding-inline: 0;
+		}
+
+		/* Leaving hover is the base transition; :hover swaps in the quicker, sprung one. */
+		.control::after {
+			content: "";
+			position: absolute;
+			inset-inline: var(--space-1);
+			inset-block-end: var(--space-half);
+			block-size: var(--bar-thickness);
+			background-color: var(--color-accent);
+			scale: 0 1;
+			transition:
+				scale var(--duration-hover-out) var(--ease-out),
+				block-size var(--duration-hover-out) var(--ease-out);
+		}
+
+		.control:has(+ :global(:popover-open))::after {
+			scale: 1 1;
+		}
+
+		.control > :global(.icon) {
+			transition:
+				rotate var(--duration-icon-out) var(--ease-out),
+				translate var(--duration-icon-out) var(--ease-out);
+		}
+
+		@media (hover: hover) {
+			.control:hover > :global(.icon) {
+				transition-duration: var(--duration-icon-in);
+				transition-timing-function: var(--ease-spring);
+			}
+
+			.control:hover::after {
+				scale: 1 1;
+				transition-duration: var(--duration-hover-in);
+				transition-timing-function: var(--ease-spring);
+			}
+		}
+
+		/* Instant: a click is about as short as a transition, so an animated press gets cut off. */
+		.control:active::after {
+			scale: 1 1;
+			block-size: var(--bar-thickness-pressed);
+			transition-duration: 0s;
+		}
+
+		.control:active > :global(.icon) {
+			transition-duration: 0s;
+		}
+	}
+</style>

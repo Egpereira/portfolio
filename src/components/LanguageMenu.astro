@@ -1,0 +1,163 @@
+---
+import caretDownIcon from "@phosphor-icons/core/assets/bold/caret-down-bold.svg?raw";
+import checkIcon from "@phosphor-icons/core/assets/bold/check-bold.svg?raw";
+import translateIcon from "@phosphor-icons/core/assets/bold/translate-bold.svg?raw";
+import { localizePath } from "../i18n/routes";
+import { type Language, languages, ui } from "../i18n/ui";
+import HeaderControl from "./HeaderControl.astro";
+
+interface Props {
+	lang: Language;
+	/* The page's path in the other language, or null when it has none. */
+	alternate: string | null;
+}
+
+const { lang, alternate } = Astro.props;
+const t = ui[lang].languageMenu;
+const options = languages.map((option) => {
+	const isCurrent = option === lang;
+	return {
+		lang: option,
+		name: ui[option].languageMenu.name,
+		note:
+			isCurrent || alternate !== null
+				? undefined
+				: ui[option].languageMenu.homePage,
+		href: isCurrent
+			? Astro.url.pathname
+			: localizePath(option, alternate ?? "/"),
+		isCurrent,
+	};
+});
+---
+
+<!--
+	A popover of links rather than a <select>: each option navigates, and a select that loads a
+	page on change would do so while keyboard users are still arrowing through the options.
+-->
+<nav id="language-nav" aria-label={t.label}>
+	<HeaderControl id="language-button" popovertarget="language-menu">
+		<span class="icon translate" aria-hidden="true" set:html={translateIcon} />
+		<span>{t.code}<span class="visually-hidden">, {t.switchLanguage}</span></span>
+		<span class="icon caret" aria-hidden="true" set:html={caretDownIcon} />
+	</HeaderControl>
+	<ul id="language-menu" class="menu" popover>
+		{
+			options.map((option) => (
+				<li>
+					<a
+						class="option"
+						href={option.href}
+						lang={option.lang}
+						hreflang={option.lang}
+						aria-current={option.isCurrent ? "page" : undefined}
+					>
+						<span
+							class:list={["icon", { unchecked: !option.isCurrent }]}
+							aria-hidden="true"
+							set:html={checkIcon}
+						/>
+						<span>
+							{option.name}
+							{option.note && <span class="note">({option.note})</span>}
+						</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</nav>
+
+<script>
+	// Escape and clicks outside already close the popover; tabbing out of it doesn't, and it
+	// would stay open over the content that now has focus.
+	const nav = document.getElementById("language-nav");
+	const menu = document.getElementById("language-menu");
+	nav?.addEventListener("focusout", (event) => {
+		const next = event.relatedTarget;
+		if (next instanceof Node && !nav.contains(next)) menu?.hidePopover();
+	});
+</script>
+
+<style>
+	@layer components {
+		.icon {
+			display: inline-flex;
+			inline-size: 1.25em;
+			block-size: 1.25em;
+		}
+
+		.caret {
+			inline-size: 0.875em;
+			block-size: 0.875em;
+		}
+
+		:global(#language-button) {
+			anchor-name: --language-button;
+		}
+
+		:global(#language-button:has(+ :popover-open)) .caret {
+			rotate: 180deg;
+		}
+
+		@media (hover: hover) {
+			:global(#language-button:hover) .translate {
+				rotate: -8deg;
+			}
+
+			:global(#language-button:hover) .caret {
+				translate: 0 0.125em;
+			}
+		}
+
+		.menu {
+			inset: auto;
+			position-anchor: --language-button;
+			position-area: block-end span-inline-start;
+			margin: var(--space-half) 0 0;
+			padding: var(--space-half);
+			border: var(--border-width) solid var(--color-border);
+			background-color: var(--color-surface);
+			box-shadow: var(--shadow-card);
+			color: var(--color-text);
+			list-style: none;
+		}
+
+		/* Without anchor positioning, the menu opens below the header's end edge. */
+		@supports not (position-area: block-end) {
+			.menu {
+				inset: var(--space-8) var(--gutter) auto auto;
+			}
+		}
+
+		.option {
+			display: flex;
+			align-items: center;
+			gap: var(--space-1);
+			min-block-size: var(--target-min);
+			padding-inline: var(--space-1) var(--space-2);
+			color: var(--color-text);
+			text-decoration: none;
+			white-space: nowrap;
+		}
+
+		@media (hover: hover) {
+			.option:hover {
+				background-color: var(--color-tint);
+			}
+		}
+
+		.option[aria-current="page"] {
+			font-weight: var(--font-weight-strong);
+		}
+
+		.unchecked {
+			visibility: hidden;
+		}
+
+		.note {
+			margin-inline-start: var(--space-half);
+			font-size: var(--font-size-small);
+		}
+	}
+</style>

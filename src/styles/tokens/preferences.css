@@ -1,10 +1,22 @@
 @layer tokens.preferences {
+	/* The theme toggle's choice, set on the root element before the first paint. */
+	:root[data-theme="light"] {
+		--color-scheme: light;
+	}
+
+	:root[data-theme="dark"] {
+		--color-scheme: dark;
+	}
+
 	/* Components animate only through the duration tokens, so this covers them all. */
 	@media (prefers-reduced-motion: reduce) {
 		:root {
 			--duration-short: 0s;
 			--duration-medium: 0s;
 			--duration-long: 0s;
+			--duration-hover-out: 0s;
+			--duration-icon-in: 0s;
+			--duration-icon-out: 0s;
 		}
 	}
 

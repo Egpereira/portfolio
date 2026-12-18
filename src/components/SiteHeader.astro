@@ -1,14 +1,16 @@
 ---
 import { localizePath } from "../i18n/routes";
 import { type Language, ui } from "../i18n/ui";
-import LanguageSwitcher from "./LanguageSwitcher.astro";
+import LanguageMenu from "./LanguageMenu.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 
 interface Props {
 	lang: Language;
-	switchHref: string;
+	/* The page's path in the other language, or null when it has none. */
+	alternate: string | null;
 }
 
-const { lang, switchHref } = Astro.props;
+const { lang, alternate } = Astro.props;
 const t = ui[lang];
 const home = localizePath(lang, "/");
 const links = [
@@ -41,7 +43,8 @@ const current = (href: string) => (href === path ? "page" : undefined);
 			</ul>
 		</nav>
 		<div class="tools">
-			<LanguageSwitcher lang={lang} href={switchHref} />
+			<ThemeToggle lang={lang} />
+			<LanguageMenu lang={lang} alternate={alternate} />
 		</div>
 	</div>
 </header>
@@ -68,11 +71,24 @@ const current = (href: string) => (href === path ? "page" : undefined);
 			grid-area: primary;
 		}
 
+		/* The negative end margin lines the last control's icon up with the content edge. */
 		.tools {
 			grid-area: tools;
 			justify-self: end;
 			display: flex;
 			align-items: center;
+			gap: var(--space-half);
+			margin-inline-end: calc(-1 * var(--space-1));
+		}
+
+		@container site-header (width >= 44rem) {
+			.tools::before {
+				content: "";
+				inline-size: var(--border-2);
+				block-size: 1.25em;
+				margin-inline-end: var(--space-1);
+				background-color: var(--color-border);
+			}
 		}
 
 		@container site-header (width >= 44rem) {
@@ -111,18 +127,46 @@ const current = (href: string) => (href === path ? "page" : undefined);
 		}
 
 		.link {
+			position: relative;
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
 			min-block-size: var(--target-min);
 			min-inline-size: var(--target-min);
 			color: var(--color-text);
-			text-decoration-color: transparent;
+			text-decoration: none;
 		}
 
-		.link:hover,
-		.link[aria-current="page"] {
-			text-decoration-color: var(--color-accent);
+		/* The same bar as HeaderControl's, so every item in the header answers hover alike. */
+		.link::after {
+			content: "";
+			position: absolute;
+			inset-inline: 0;
+			inset-block-end: var(--space-half);
+			block-size: var(--bar-thickness);
+			background-color: var(--color-accent);
+			scale: 0 1;
+			transition:
+				scale var(--duration-hover-out) var(--ease-out),
+				block-size var(--duration-hover-out) var(--ease-out);
+		}
+
+		.link[aria-current="page"]::after {
+			scale: 1 1;
+		}
+
+		@media (hover: hover) {
+			.link:hover::after {
+				scale: 1 1;
+				transition-duration: var(--duration-hover-in);
+				transition-timing-function: var(--ease-spring);
+			}
+		}
+
+		.link:active::after {
+			scale: 1 1;
+			block-size: var(--bar-thickness-pressed);
+			transition-duration: 0s;
 		}
 
 		.link[aria-current="page"] {
