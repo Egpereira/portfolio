@@ -1,0 +1,54 @@
+---
+import { getProjects } from "../data/projects";
+import { type Language, ui } from "../i18n/ui";
+import ProjectCards from "./ProjectCards.astro";
+
+interface Props {
+	lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const projects = await getProjects();
+---
+
+<div class="projects">
+	<header class="intro">
+		<h1 class="title">{t.pages.projects}</h1>
+		<p class="lead">{t.projectsPage.lead}</p>
+	</header>
+	{
+		projects.length > 0 ? (
+			<ProjectCards projects={projects} lang={lang} />
+		) : (
+			<p class="empty">{t.projectsPage.empty}</p>
+		)
+	}
+</div>
+
+<style>
+	@layer components {
+		.projects {
+			display: grid;
+			gap: var(--space-6);
+		}
+
+		.intro {
+			display: grid;
+			gap: var(--space-3);
+			max-inline-size: var(--measure);
+		}
+
+		.title {
+			font-size: var(--font-size-h1);
+		}
+
+		.lead {
+			font-size: var(--font-size-lead);
+		}
+
+		.empty {
+			color: var(--color-text-muted);
+		}
+	}
+</style>

@@ -1,0 +1,60 @@
+---
+import type { Project } from "../data/projects";
+import { type Language, ui } from "../i18n/ui";
+import ExternalLink from "./ExternalLink.astro";
+
+interface Props {
+	evidence: Project["data"]["evidence"];
+	lang: Language;
+}
+
+const { evidence, lang } = Astro.props;
+const kinds = ui[lang].projectPage.evidenceKinds;
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+---
+
+<ul class="list" role="list">
+	{
+		evidence.map(({ kind, label, href }) => (
+			<li class="item">
+				<span class="kind">{kinds[kind]}</span>
+				{href ? (
+					isExternal(href) ? (
+						<ExternalLink href={href} lang={lang}>
+							{label[lang]}
+						</ExternalLink>
+					) : (
+						<a href={href}>{label[lang]}</a>
+					)
+				) : (
+					<span>{label[lang]}</span>
+				)}
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	@layer components {
+		.list {
+			display: grid;
+			gap: var(--space-2);
+			max-inline-size: var(--measure);
+			padding: 0;
+			list-style: none;
+		}
+
+		.item {
+			display: grid;
+			gap: var(--space-quarter);
+			padding-inline-start: var(--space-2);
+			border-inline-start: var(--border-width) solid var(--color-accent);
+		}
+
+		.kind {
+			color: var(--color-text-muted);
+			font-size: var(--font-size-small);
+			font-weight: var(--font-weight-strong);
+		}
+	}
+</style>

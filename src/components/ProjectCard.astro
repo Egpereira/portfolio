@@ -1,0 +1,95 @@
+---
+import type { Project } from "../data/projects";
+import { localizePath } from "../i18n/routes";
+import { type Language, ui } from "../i18n/ui";
+import SkillTags from "./SkillTags.astro";
+
+interface Props {
+	project: Project;
+	lang: Language;
+	/** The title's heading level, so it fits under the page's own headings. */
+	level?: 2 | 3;
+}
+
+const { project, lang, level = 2 } = Astro.props;
+const { title, outcome, impact, skills } = project.data;
+const Heading = `h${level}` as const;
+const href = localizePath(lang, `/projects/${project.id}/`);
+---
+
+<li class="card">
+	<Heading class="title"><a class="link" href={href}>{title[lang]}</a></Heading>
+	<p class="outcome">{outcome[lang]}</p>
+	<p class="impact">{impact[lang]}</p>
+	<SkillTags skills={skills} label={ui[lang].projectCard.skills} />
+</li>
+
+<style>
+	@layer components {
+		/* The title's link covers the whole card, so the card shows its focus ring instead. */
+		.card {
+			position: relative;
+			display: grid;
+			align-content: start;
+			gap: var(--space-2);
+			padding: var(--space-3);
+			border: var(--border-width) solid var(--color-border);
+			border-radius: var(--radius-card);
+			background-color: var(--color-surface);
+			box-shadow: var(--shadow-card);
+			transition:
+				transform var(--duration-medium) var(--ease-spring),
+				box-shadow var(--duration-medium) var(--ease-out);
+		}
+
+		.card:has(.link:focus-visible) {
+			outline: var(--focus-width) solid var(--color-focus);
+			outline-offset: var(--focus-offset-card);
+		}
+
+		.title {
+			font-family: var(--font-heading-small);
+			font-size: var(--font-size-h3);
+		}
+
+		.link {
+			color: var(--color-text);
+		}
+
+		.link::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+		}
+
+		.link:focus-visible {
+			outline: none;
+		}
+
+		.outcome {
+			font-weight: var(--font-weight-strong);
+		}
+
+		.impact {
+			color: var(--color-text-muted);
+		}
+
+		@media (hover: hover) {
+			.card:hover {
+				box-shadow: var(--shadow-card-hover);
+			}
+
+			.card:hover .link {
+				text-decoration-color: var(--color-accent);
+				text-decoration-thickness: var(--underline-thickness-hover);
+			}
+		}
+
+		/* Nothing is tilted at rest, and nothing tilts for visitors who asked for less motion. */
+		@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+			.card:hover {
+				transform: translateY(var(--lift-hover)) rotate(var(--tilt-hover));
+			}
+		}
+	}
+</style>

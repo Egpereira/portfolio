@@ -47,12 +47,16 @@ The site's profile, experience and Projects come from one typed source, the mast
 | What | Where |
 | --- | --- |
 | Name, headline, intro, Target roles, location and links | `src/data/profile.ts` |
-| One file per role: title, organisation, dates, a short summary in both languages, skills, Engagements, links to its Brag entries, and `hidden: true` to keep a role off the site |
-| Skill names and Client industries a role may use | `src/data/skills.ts`, `src/data/industries.ts` | `src/content/experience/*.yaml`, schema in `src/content.config.ts` |
+| One file per role: title, organisation, dates, a short summary in both languages, skills, Engagements, links to its Brag entries, and `hidden: true` to keep a role off the site | `src/content/experience/*.yaml` |
+| One file per Project: title, outcome, one-sentence impact and role in both languages, dates, skills, evidence, and `draft: true` to show it only in `pnpm dev` | `src/content/projects/<slug>.yaml` |
+| A Project's deep dive, one file per language: the problem, success criteria, approach, tradeoffs, outcome, what I'd change, and how AI was involved | `src/content/projects/<slug>/en.yaml`, `pt-br.yaml` |
+| Skill names a role or Project may use, and Client industries | `src/data/skills.ts`, `src/data/industries.ts` |
 
-A role's `highlights` point at Brag entry headings as `brag/entries/<file>.md#<heading-slug>`. The build fails if one points at a missing file, an uncurated entry or a missing heading, and also on a skill or industry missing from those lists or an end date before its start. To use a new skill or industry, add it to its list first.
+The schemas are in `src/content.config.ts`.
 
-`pnpm build` turns the record into `portfolio.json`, in the format the [ai-era-job-kit](https://github.com/Vets-Who-Code/ai-era-job-kit) scoring scripts read. The build moves it to the repository root, so it is never deployed, and git ignores it. **Never edit it by hand**: change the master record and rebuild. Pass `--portfolio portfolio.json` to the kit's scripts.
+A role's `highlights` point at Brag entry headings as `brag/entries/<file>.md#<heading-slug>`. The build fails if one points at a missing file, an uncurated entry or a missing heading, and also on a skill or industry missing from those lists or an end date before its start. To use a new skill or industry, add it to its list first. A Project needs at least one piece of evidence with a link and a deep dive in both languages, or the build fails.
+
+`pnpm build` turns the record into `portfolio.json`, in the format the [ai-era-job-kit](https://github.com/Vets-Who-Code/ai-era-job-kit) scoring scripts read, with Projects as its `artifacts`. The build moves it to the repository root, so it is never deployed, and git ignores it. **Never edit it by hand**: change the master record and rebuild. Pass `--portfolio portfolio.json` to the kit's scripts.
 
 ## Where things are explained
 
