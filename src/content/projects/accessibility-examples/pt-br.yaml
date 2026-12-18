@@ -1,0 +1,35 @@
+problem:
+  - Acessibilidade é difícil de ensinar só com as diretrizes. As WCAG dizem o que precisa ser verdade, não como é encontrar uma barreira, e a maioria das pessoas desenvolvedoras nunca usou uma página só com o teclado ou com um leitor de tela.
+  - Para uma palestra em 2024, e depois para uma mentoria de acessibilidade de nove encontros na TELUS Digital em 2025, eu precisava de exemplos que as pessoas pudessem testar por conta própria, em português para os mentorados e em inglês para qualquer outra pessoa, incluindo exemplos que falham de propósito, para que uma barreira seja algo que elas encontram, e não algo que eu descrevo.
+successCriteria:
+  - list:
+      - Cada exemplo é uma página funcional para usar com teclado, leitor de tela ou zoom, não uma captura de tela.
+      - Cada um termina com passos para testá-lo e com os critérios de sucesso das WCAG relacionados a ele.
+      - Os exemplos quebrados de propósito são claramente sinalizados, para que ninguém copie a parte errada.
+      - Todas as páginas estão em inglês e em português brasileiro.
+      - O site passa nas verificações de acessibilidade que ensina, exceto pelas barreiras que mostra de propósito.
+      - Ele é aberto a qualquer pessoa que esteja aprendendo ou ensinando acessibilidade, com uma licença e um README que explicam como usá-lo.
+approach:
+  - Começou em setembro de 2024 com um exemplo só, para a palestra "Por que acessibilidade na web pode ser difícil?". Duas páginas de receita são feitas a partir do mesmo briefing, e as duas tiram 100 no Lighthouse, mas só uma funciona com teclado e leitor de tela. O público precisa dizer qual delas está quebrada, e a resposta é o ponto da palestra.
+  - O currículo da mentoria deu o resto, agrupado na ordem em que os encontros abordam cada tema. HTML semântico compara um link de verdade com um imitado por outros elementos. Ocultação de conteúdo mostra as formas de esconder algo com CSS, HTML e ARIA, e de quem cada uma esconde. Nomes acessíveis mostra de onde vem o nome de um elemento e qual fonte prevalece. Uma demo de testes tem oito barreiras comuns e mostra quais delas as ferramentas automáticas encontram.
+  - Em dezembro de 2026, transformei a coleção em um projeto open source mantido. Ela ganhou uma licença MIT, um template por página com o texto em um dicionário por idioma, para que o markup de cada exemplo exista uma vez só, versões em português dos exemplos que ainda estavam só em inglês, temas claro e escuro, componentes compartilhados com um único indicador de foco e movimento reduzido, um README e um guia de contribuição, e releases a partir de uma branch de produção, com um site de staging e uma prévia para cada pull request.
+  - A parte difícil é testar um site em que algumas páginas precisam falhar. Os testes com axe-core visitam todas as páginas nos dois idiomas e nos dois temas e esperam uma lista exata de violações para cada página, por regra e número de elementos. A maioria das páginas não pode ter nenhuma; cada exemplo quebrado precisa ter exatamente as barreiras que ensina. Uma barreira nova faz o teste falhar, e corrigir uma intencional por engano também. O linter funciona do mesmo jeito, com cada elemento quebrado levando uma supressão que explica o motivo.
+  - Os testes unitários verificam cada exemplo do jeito que as tecnologias assistivas o encontram, por papel e nome acessível. Os testes de teclado no Playwright chegam a cada controle pressionando Tab, como faria uma pessoa usando o teclado, em vez de clicar nele.
+tradeoffs:
+  - list:
+      - 'Contagem exata de violações em vez de "nenhuma violação nova": mais rígido, e uma atualização do axe-core que conta de outro jeito quebra o teste, mas uma verificação mais solta deixaria passar a correção de um exemplo quebrado, ou esconderia uma barreira real entre as intencionais.'
+      - "Páginas reais em vez de slides ou trechos de código: mais trabalho para construir e manter atualizado, mas os mentorados testam com o próprio leitor de tela, e os exemplos continuam disponíveis depois dos encontros."
+      - "Um site estático em Astro, com React só onde um exemplo precisa de lógica própria: as páginas são entregues como HTML puro, o mais próximo do que a maioria dos exemplos ensina, e não há servidor para manter."
+      - "Um template por página com um dicionário por idioma, em vez de uma cópia de cada página: o markup dos exemplos não tem como divergir entre os dois idiomas, ao custo de toda mudança de texto passar por um dicionário em vez da página."
+      - "Testar os dois temas dobra as execuções do axe-core, e encontrou uma barreira que só existe no modo escuro: um link cuja cor tem contraste suficiente com a página, mas não com o texto ao redor."
+outcome:
+  - Os exemplos acompanharam as duas edições da mentoria, para 26 pessoas, com um Net Promoter Score de 87 na primeira vez e 100 na segunda. A comparação das receitas é o centro da palestra, apresentada em três eventos e gravada para o canal CodandoTV no YouTube.
+  - O site está no ar em inglês e em português brasileiro, com nove exemplos. Cada pull request roda lint, a checagem de tipos, 130 testes unitários e 55 testes no navegador na CI, e o Renovate mantém as dependências atualizadas.
+change:
+  - list:
+      - Prototipar rápido é bom para ter resultados logo e colocá-los no mundo, mas atualizar a estrutura, limpar o código e adicionar verificações de qualidade é melhor feito antes do que depois, para que o projeto cresça de forma mais consistente ao longo do tempo.
+      - Ampliar os exemplos disponíveis e os textos que os acompanham.
+ai:
+  - Construí o site e seus exemplos à mão, das primeiras páginas de receita em 2024 aos exemplos da mentoria. Agentes de IA entraram só nas mudanças mais recentes, na limpeza de dezembro de 2026, em que fizeram a maior parte da implementação, como a mudança para um template por página, as traduções, os testes e a CI, a partir de issues que eu direcionei.
+  - Nessas mudanças, minha parte foi o ensino e o julgamento. Decidi o que cada exemplo mostra, quais partes precisam continuar quebradas e de que forma, revisei no navegador cada página alterada e pedi ajustes sempre que uma página ou sua explicação não estava certa.
+  - As regras que os agentes seguem estão escritas no repositório, incluindo uma skill para adicionar um exemplo e outra para revisar a acessibilidade de uma página antes de ela ir ao ar. Os testes exatos com axe-core também impedem um agente de "corrigir" um exemplo quebrado de propósito.

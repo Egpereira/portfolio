@@ -7,6 +7,7 @@ export const skills = [
 	"Agile",
 	"Angular",
 	"Apollo",
+	"Astro",
 	"axe-core",
 	"Biome",
 	"Bun",
@@ -46,6 +47,7 @@ export const skills = [
 	"TypeScript",
 	"Vitest",
 	"watchOS",
+	"WCAG",
 	"Zod",
 ] as const;
 
