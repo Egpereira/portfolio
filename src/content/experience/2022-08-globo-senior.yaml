@@ -3,8 +3,8 @@ org: Globo
 start: 2022-08
 end: 2024-09
 summary:
-  en: Full-stack developer on the Globoplay streaming team, responsible for the web single-page app and the backend behind Globo's video products (Globoplay, Canais Globo, Premiere and Combate).
-  pt-BR: Desenvolvedor full-stack no time de streaming do Globoplay, responsável pela aplicação web (SPA) e pelo backend dos produtos de vídeo da Globo (Globoplay, Canais Globo, Premiere e Combate).
+  en: Full-stack developer on the Globoplay streaming team, responsible for the web single-page app and the backend behind Globo's video products (Globoplay, Canais Globo, Premiere and Combate). Built the Events slider end to end for the 2024 Olympics and Rock in Rio, was the only developer in the UX team's accessibility assessment and shipped fixes that took the home page's Lighthouse accessibility score to 100, and was part of the chapter's leadership group.
+  pt-BR: Desenvolvedor full-stack no time de streaming do Globoplay, responsável pela aplicação web (SPA) e pelo backend dos produtos de vídeo da Globo (Globoplay, Canais Globo, Premiere e Combate). Construí de ponta a ponta o slider de eventos usado nas Olimpíadas de 2024 e no Rock in Rio, fui o único desenvolvedor na avaliação de acessibilidade feita com o time de UX e implementei melhorias que levaram a nota de acessibilidade da home no Lighthouse a 100, e participei do grupo de liderança do chapter.
 skills:
   - JavaScript
   - React
@@ -17,3 +17,11 @@ skills:
   - Express
   - GraphQL
   - Apollo
+highlights:
+  - brag/entries/2024-09-30.md#built-the-events-slider-end-to-end-used-for-the-2024-olympics-and-rock-in-rio
+  - brag/entries/2024-09-30.md#built-the-football-match-slider-for-the-2022-world-cup
+  - brag/entries/2024-09-30.md#assessed-globoplay-s-accessibility-with-the-ux-team-and-took-the-home-page-to-a-100-lighthouse-accessibility-score
+  - brag/entries/2024-09-30.md#built-globoplay-s-premium-highlight-and-next-best-offer-highlight
+  - brag/entries/2024-09-30.md#joined-the-leadership-group-of-the-chapter-behind-globoplay-s-web-app-and-the-backend-of-globo-s-video-products
+  - brag/entries/2024-09-30.md#interviewed-about-20-mid-level-and-senior-full-stack-candidates-as-one-of-the-team-s-most-regular-interviewers
+  - brag/entries/2024-09-30.md#improved-the-chapter-s-release-process-onboarding-and-debugging-tools

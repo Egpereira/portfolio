@@ -3,8 +3,8 @@ org: act digital
 start: 2020-01
 end: 2021-05
 summary:
-  en: Web and backend developer allocated to Globo, on the Globoplay streaming service.
-  pt-BR: Desenvolvedor web e backend alocado na Globo, no serviço de streaming Globoplay.
+  en: Web and backend developer allocated to Globo, on the Globoplay streaming service. Helped expand its live TV from one channel to the 18 Canais Globo pay TV channels.
+  pt-BR: Desenvolvedor web e backend alocado na Globo, no serviço de streaming Globoplay. Ajudei a expandir a TV ao vivo de um canal para os 18 canais pagos dos Canais Globo.
 skills:
   - JavaScript
   - React
@@ -17,3 +17,8 @@ skills:
   - Express
   - GraphQL
   - Apollo
+highlights:
+  - brag/entries/2021-05-31.md#helped-expand-globoplay-s-live-tv-from-one-channel-to-the-18-canais-globo-pay-tv-channels
+  - brag/entries/2021-05-31.md#built-the-live-channel-pages-routes-categories-and-seo-metadata
+  - brag/entries/2021-05-31.md#built-the-pay-tv-access-and-sales-flows-for-live-channels
+  - brag/entries/2021-05-31.md#added-the-editorial-fields-and-back-office-forms-behind-live-channels

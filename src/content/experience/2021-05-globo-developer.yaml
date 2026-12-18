@@ -3,8 +3,8 @@ org: Globo
 start: 2021-05
 end: 2022-08
 summary:
-  en: Web and backend developer on the Globoplay streaming service.
-  pt-BR: Desenvolvedor web e backend no serviço de streaming Globoplay.
+  en: Web and backend developer on Globoplay, Globo's streaming service, used by over 20 million people a month. Rebuilt the content sliders used across the web app, ran A/B tests (the Ranked Titles slider won and is still live) and prepared the web app for Globoplay International.
+  pt-BR: Desenvolvedor web e backend no Globoplay, o serviço de streaming da Globo, usado por mais de 20 milhões de pessoas por mês. Reconstruí os sliders de conteúdo usados em toda a aplicação web, conduzi testes A/B (o slider de títulos ranqueados venceu e segue no ar) e preparei a aplicação web para o Globoplay Internacional.
 skills:
   - JavaScript
   - React
@@ -17,3 +17,9 @@ skills:
   - Express
   - GraphQL
   - Apollo
+highlights:
+  - brag/entries/2022-08-31.md#rebuilt-the-content-sliders-used-across-globoplay-s-web-app
+  - brag/entries/2022-08-31.md#built-the-ranked-titles-slider-as-an-a-b-test-and-it-is-still-in-globoplay
+  - brag/entries/2022-08-31.md#ran-a-b-experiments-on-globoplay-s-sliders-and-live-pages
+  - brag/entries/2022-08-31.md#made-globoplay-s-web-app-ready-for-globoplay-international-in-the-united-states-and-europe
+  - brag/entries/2022-08-31.md#refactored-the-live-broadcast-thumbnail-into-simpler-components
