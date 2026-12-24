@@ -1,6 +1,9 @@
 ---
 import "../styles/global.css";
 import "../styles/tokens/design.css";
+import archivo from "@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url";
+import dela from "@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2?url";
+import atkinson from "@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SkipLink from "../components/SkipLink.astro";
@@ -30,6 +33,12 @@ const english = lang === "en" ? self : counterpart;
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!-- The Latin files of the three fonts, fetched before the CSS that names them is read. -->
+		{
+			[atkinson, dela, archivo].map((href) => (
+				<link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+			))
+		}
 		<title>{title}</title>
 		<!-- Runs before the first paint, so a saved theme never flashes the other one. The key is the one src/scripts/theme.ts saves. -->
 		<script is:inline>

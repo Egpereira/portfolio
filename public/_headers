@@ -4,3 +4,9 @@
 # every Preview) stays out of search engines. Production is not matched.
 https://:name.preview.eduardopereira.dev/*
   X-Robots-Tag: noindex, nofollow
+
+# Build output in /_astro/ is named by its content hash, so a changed file gets a new
+# name. Caching it for a year lets the browser reuse fonts and CSS between pages without
+# asking the server first, which is what made titles flash in their fallback font.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
