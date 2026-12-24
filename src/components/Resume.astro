@@ -43,7 +43,7 @@ const years = (values: string[]) => {
 
 <article class="resume">
 	<ResumeHeader lang={lang}>
-		<ButtonLink href={t.pdfFile}>{t.downloadPdf}</ButtonLink>
+		<ButtonLink href={t.pdfFile} newTab={lang}>{t.downloadPdf}</ButtonLink>
 	</ResumeHeader>
 
 	<Section id="summary" title={t.sections.summary}>
