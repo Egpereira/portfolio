@@ -43,6 +43,9 @@ const en = {
 	hero: {
 		getInTouch: "Get in touch",
 	},
+	home: {
+		talksLink: "Where I gave each talk",
+	},
 	projectsPage: {
 		lead: "Work I can show, each with what it set out to solve, the decisions behind it and evidence you can check.",
 		empty: "The first projects are on their way.",
@@ -141,6 +144,9 @@ const ptBR: typeof en = {
 	},
 	hero: {
 		getInTouch: "Entre em contato",
+	},
+	home: {
+		talksLink: "Onde apresentei cada palestra",
 	},
 	projectsPage: {
 		lead: "Trabalhos que posso mostrar, cada um com o problema que buscava resolver, as decisões por trás dele e evidências que você pode conferir.",
