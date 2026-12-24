@@ -50,6 +50,7 @@ The site's profile, experience and Projects come from one typed source, the mast
 | One file per role: title, organisation, dates, a short summary in both languages, skills, Engagements, links to its Brag entries, and `hidden: true` to keep a role off the site | `src/content/experience/*.yaml` |
 | One file per Project: title, outcome, one-sentence impact and role in both languages, dates, skills, evidence, and `draft: true` to show it only in `pnpm dev` | `src/content/projects/<slug>.yaml` |
 | A Project's deep dive, one file per language: the problem, success criteria, approach, tradeoffs, outcome, lessons and next steps, and how AI was involved | `src/content/projects/<slug>/en.yaml`, `pt-br.yaml` |
+| Every course, certification and membership, listed on the About page | `src/data/credentials.ts` |
 | Skill names a role or Project may use, and Client industries | `src/data/skills.ts`, `src/data/industries.ts` |
 
 The schemas are in `src/content.config.ts`.

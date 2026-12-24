@@ -38,6 +38,10 @@ const en = {
 	projectCard: {
 		skills: "Skills",
 	},
+	credentialList: {
+		title: "Certifications and courses",
+		rest: (count: number) => `The other ${count} certifications and courses`,
+	},
 	projectPage: {
 		role: "Role",
 		period: "Period",
@@ -98,6 +102,10 @@ const ptBR: typeof en = {
 	},
 	projectCard: {
 		skills: "Habilidades",
+	},
+	credentialList: {
+		title: "Certificações e cursos",
+		rest: (count: number) => `As outras ${count} certificações e cursos`,
 	},
 	projectPage: {
 		role: "Papel",
