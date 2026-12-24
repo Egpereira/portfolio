@@ -14,9 +14,9 @@ const t = ui[lang].themeToggle;
 
 <!--
 	CSS shows the icon and label for the theme in use, so both are right from the first paint.
-	Hidden until its script runs: without JavaScript the choice couldn't be applied.
+	Hidden without JavaScript, which the choice needs; BaseLayout marks the page before it paints.
 -->
-<HeaderControl id="theme-toggle" hidden square>
+<HeaderControl id="theme-toggle" square>
 	<span class="icon to-dark" aria-hidden="true" set:html={moonIcon} />
 	<span class="icon to-light" aria-hidden="true" set:html={sunIcon} />
 	<span class="visually-hidden to-dark">{t.activateDark}</span>
@@ -28,13 +28,16 @@ const t = ui[lang].themeToggle;
 
 	const toggle = document.getElementById("theme-toggle");
 	if (toggle) {
-		toggle.hidden = false;
 		toggle.addEventListener("click", () => toggleTheme(document.documentElement));
 	}
 </script>
 
 <style>
 	@layer components {
+		:global(:root:not([data-js]) #theme-toggle) {
+			display: none;
+		}
+
 		.icon {
 			display: inline-flex;
 			inline-size: 1.25em;
