@@ -5,7 +5,7 @@ How the site is hosted on Cloudflare, and every setting that lives in the Cloudf
 ## What lives in the repository
 
 - [`wrangler.jsonc`](../wrangler.jsonc): the Worker (`portfolio`), which serves Astro's `dist/` folder. It switches off the `workers.dev` addresses and enables previews.
-- [`public/_headers`](../public/_headers): sends `X-Robots-Tag: noindex, nofollow` on every `*.preview.eduardopereira.dev` address, so the Development environment and Previews stay out of search engines. Production is not matched.
+- [`public/_headers`](../public/_headers): sends `X-Robots-Tag: noindex, nofollow` on every `*.preview.eduardopereira.dev` address, so the Development environment and Previews stay out of search engines. Production is not matched. It also caches everything in `/_astro/` for a year (`immutable`): those files are named by their content hash, and without this, Cloudflare's default `max-age=0, must-revalidate` made the browser check each font again on every page, so titles flashed in their fallback font.
 
 ## Worker: build settings
 
