@@ -7,18 +7,34 @@ import atkinson from "@fontsource-variable/atkinson-hyperlegible-next/files/atki
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SkipLink from "../components/SkipLink.astro";
+import { profile } from "../data/profile";
 import { localizePath, otherLanguage } from "../i18n/routes";
 import type { Language } from "../i18n/ui";
+import { cardPath, icons } from "../integrations/social-images";
 
 interface Props {
 	title: string;
+	/** For search results and link previews: one or two sentences, under about 160 characters. */
+	description: string;
+	/** The big text on the page's Open Graph image. Defaults to the title. */
+	heading?: string;
+	/** Structured data for search engines, such as Home's Person. */
+	jsonLd?: Record<string, unknown>;
 	lang: Language;
 	/* The page's path in the other language, or null when it has none. */
 	alternate: string | null;
 	pattern?: "full" | "fade";
 }
 
-const { title, lang, alternate, pattern = "fade" } = Astro.props;
+const {
+	title,
+	description,
+	heading = title,
+	jsonLd,
+	lang,
+	alternate,
+	pattern = "fade",
+} = Astro.props;
 const other = otherLanguage(lang);
 const site = Astro.site ?? Astro.url;
 const self = new URL(Astro.url.pathname, site).href;
@@ -27,9 +43,17 @@ const counterpart =
 		? null
 		: new URL(localizePath(other, alternate), site).href;
 const english = lang === "en" ? self : counterpart;
+const card = new URL(cardPath(Astro.url.pathname), site).href;
+const byline = `${profile.name} · ${profile.role[lang]}`;
 ---
 
-<html lang={lang} data-pattern={pattern}>
+<!-- data-card-*: what src/integrations/social-images.ts writes on this page's Open Graph image. -->
+<html
+	lang={lang}
+	data-pattern={pattern}
+	data-card-title={heading}
+	data-card-byline={byline}
+>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -40,6 +64,23 @@ const english = lang === "en" ? self : counterpart;
 			))
 		}
 		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={self} />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={profile.name} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={self} />
+		<meta property="og:locale" content={lang === "en" ? "en_US" : "pt_BR"} />
+		<meta property="og:image" content={card} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={`${heading}. ${byline}.`} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" type="image/png" sizes="32x32" href={`/${Object.keys(icons)[0]}`} />
+		<link rel="icon" type="image/png" sizes="192x192" href={`/${Object.keys(icons)[1]}`} />
+		<link rel="apple-touch-icon" href={`/${Object.keys(icons)[2]}`} />
+		{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 		<!-- Runs before the first paint, so a saved theme never flashes the other one. The key is the one src/scripts/theme.ts saves. data-js lets CSS show controls that need JavaScript from the first paint, instead of waiting for their own scripts. -->
 		<script is:inline>
 			document.documentElement.dataset.js = "";

@@ -1,11 +1,16 @@
 ---
 import Hero from "../../components/Hero.astro";
 import { profile } from "../../data/profile";
+import { personJsonLd } from "../../data/structured-data";
+import { ui } from "../../i18n/ui";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
 	title={`${profile.name}, ${profile.role["pt-BR"]}`}
+	description={ui["pt-BR"].descriptions.home}
+	heading={profile.headline["pt-BR"]}
+	jsonLd={personJsonLd("pt-BR")}
 	lang="pt-BR"
 	alternate="/"
 	pattern="full"

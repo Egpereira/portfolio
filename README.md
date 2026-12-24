@@ -40,6 +40,18 @@ The site is a static build served by Cloudflare Workers ([ADR-0005](docs/adr/000
 
 The full workflow (issues, commits, pull requests, Releases) is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Besides the pages, `pnpm build` generates what search engines, link previews and AI tools read:
+
+| What | From |
+| --- | --- |
+| A meta description, canonical URL and Open Graph tags on every page; JSON-LD `Person` on Home | `BaseLayout`'s `description`, `heading` and `jsonLd`, with the descriptions in `src/i18n/ui.ts` |
+| `/sitemap-index.xml`, with each page's other language | `@astrojs/sitemap` in `astro.config.mjs` |
+| `/robots.txt`, open to every crawler, AI search included | `public/robots.txt` |
+| `/llms.txt`, the site in Markdown for AI tools | `src/pages/llms.txt.ts`, from the master record |
+| An Open Graph image per page at `/og/<path>/card.png`, and the icons in `/icons/` | `src/integrations/social-images.ts`, which screenshots the template `src/pages/card.astro` with Playwright and then deletes it |
+
+The images and icons only exist after a build; `pnpm dev` doesn't serve them.
+
 ## The master record
 
 The site's profile, experience and Projects come from one typed source, the master record ([GLOSSARY.md](GLOSSARY.md)):
