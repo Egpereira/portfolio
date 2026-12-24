@@ -9,7 +9,7 @@ export const profile = {
 	} satisfies Localized,
 	headline: {
 		en: "I build software people can use. All of them.",
-		"pt-BR": "Desenvolvo softwares que as pessoas possam usar. Todas elas.",
+		"pt-BR": "Desenvolvo software que as pessoas possam usar. Todas elas.",
 	} satisfies Localized,
 	intro: {
 		en: "I'm Eduardo, a software engineer from Brazil. I care about solving the right problems, as well as accessibility, user experience, and the details that make a product enjoyable to use. I also help other engineers grow through mentoring, talks, and knowledge-sharing sessions.",
