@@ -17,7 +17,7 @@ pnpm dev                                  # starts the dev server in the backgro
 
 The dev server runs at http://localhost:4321. Stop it with `pnpm astro dev stop`.
 
-The other scripts (build, type-check, lint, format) are listed in `package.json`. `pnpm build` also prints the Résumé to a PDF in each language with Playwright. On macOS and Windows, install its Chromium once with `pnpm exec playwright install chromium`; on Linux, including CI and Cloudflare, the build uses `@sparticuz/chromium`, which brings its own system libraries. `pnpm lint` and `pnpm check` run the same checks as the git hooks and CI.
+The other scripts (build, type-check, lint, format) are listed in `package.json`. `pnpm build` also prints the Résumé to a PDF in each language with Playwright. On macOS and Windows, install its Chromium once with `pnpm exec playwright install chromium`; on Linux, including CI and Cloudflare, the build uses `@sparticuz/chromium`, which brings its own system libraries. During `pnpm dev`, the same addresses (`/eduardo-pereira-resume.pdf`, `/pt-br/eduardo-pereira-curriculo.pdf`) print the current page on each request, so the PDFs are always up to date. `pnpm lint` and `pnpm check` run the same checks as the git hooks and CI.
 
 Optionally, clone the Brag inbox into `brag/inbox/`. It's a private repo and the site builds without it; see [brag/README.md](brag/README.md).
 
