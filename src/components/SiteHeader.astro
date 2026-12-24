@@ -35,7 +35,8 @@ const current = (href: string) => (href === path ? "page" : undefined);
 					links.map((link) => (
 						<li>
 							<a class="link" href={link.href} aria-current={current(link.href)}>
-								{link.label}
+								<span class="label">{link.label}</span>
+								<span class="reserve" aria-hidden="true">{link.label}</span>
 							</a>
 						</li>
 					))
@@ -128,9 +129,8 @@ const current = (href: string) => (href === path ? "page" : undefined);
 
 		.link {
 			position: relative;
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
+			display: inline-grid;
+			place-items: center;
 			min-block-size: var(--target-min);
 			min-inline-size: var(--target-min);
 			color: var(--color-text);
@@ -170,6 +170,18 @@ const current = (href: string) => (href === path ? "page" : undefined);
 		}
 
 		.link[aria-current="page"] {
+			font-weight: var(--font-weight-strong);
+		}
+
+		/* A hidden bold copy under each label keeps the link as wide as it is when current,
+		   so the bold of the current page doesn't push its neighbours. */
+		.label,
+		.reserve {
+			grid-area: 1 / 1;
+		}
+
+		.reserve {
+			visibility: hidden;
 			font-weight: var(--font-weight-strong);
 		}
 
