@@ -48,7 +48,7 @@ const { title, lead, background, accessibility, mentoring, offTheClock } =
 	<CredentialList lang={lang} />
 
 	<Section id="off-the-clock" title={offTheClock.title}>
-		<ul class="cards" role="list">
+		<ul class="cards" role="list" aria-labelledby="off-the-clock-title">
 			{
 				offTheClock.items.map((item) => (
 					<InterestCard title={item.title} icon={item.icon}>

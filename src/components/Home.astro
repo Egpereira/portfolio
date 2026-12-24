@@ -27,14 +27,19 @@ const { talksTitle, talksNote, talks } = about.data.accessibility;
 	{
 		projects.length > 0 && (
 			<Section id="projects" title={t.pages.projects}>
-				<ProjectCards projects={projects} lang={lang} level={3} />
+				<ProjectCards
+					projects={projects}
+					lang={lang}
+					level={3}
+					labelledby="projects-title"
+				/>
 			</Section>
 		)
 	}
 
 	<Section id="talks" title={talksTitle}>
 		{talksNote && <p class="note">{talksNote}</p>}
-		<ul class="talks" role="list">
+		<ul class="talks" role="list" aria-labelledby="talks-title">
 			{talks.map((talk) => <li class="talk">{talk.title}</li>)}
 		</ul>
 		<p>

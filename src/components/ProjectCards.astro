@@ -7,12 +7,14 @@ interface Props {
 	projects: Project[];
 	lang: Language;
 	level?: 2 | 3;
+	/** The id of the heading that names the list. */
+	labelledby: string;
 }
 
-const { projects, lang, level = 2 } = Astro.props;
+const { projects, lang, level = 2, labelledby } = Astro.props;
 ---
 
-<ul class="cards" role="list">
+<ul class="cards" role="list" aria-labelledby={labelledby}>
 	{projects.map((project) => <ProjectCard project={project} lang={lang} level={level} />)}
 </ul>
 

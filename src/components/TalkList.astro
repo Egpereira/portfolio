@@ -18,7 +18,7 @@ const { lang, title, note, talks } = Astro.props;
 <div class="talks">
 	<h3 class="heading" id="talks">{title}</h3>
 	{note && <p class="note">{note}</p>}
-	<ul class="list" role="list">
+	<ul class="list" role="list" aria-labelledby="talks">
 		{
 			talks.map((talk) => (
 				<li class="talk">
