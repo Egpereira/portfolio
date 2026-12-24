@@ -19,6 +19,7 @@ export const skillGroups: { label: Localized; skills: Skill[] }[] = [
 			"TypeScript",
 			"JavaScript",
 			"HTML",
+			"CSS",
 			"SCSS",
 			"React",
 			"Next.js",

@@ -13,6 +13,7 @@ export const skills = [
 	"Bun",
 	"Challenge-Based Learning",
 	"Contentful",
+	"CSS",
 	"Docker",
 	"ESLint",
 	"Express",
