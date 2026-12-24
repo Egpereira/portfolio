@@ -172,5 +172,11 @@ const current = (href: string) => (href === path ? "page" : undefined);
 		.link[aria-current="page"] {
 			font-weight: var(--font-weight-strong);
 		}
+
+		@media print {
+			.header {
+				display: none;
+			}
+		}
 	}
 </style>

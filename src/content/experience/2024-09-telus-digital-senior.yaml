@@ -61,3 +61,14 @@ highlights:
   - brag/entries/2026-12-18.md#ran-the-brazil-group-mentorship-program-for-two-cycles
   - brag/entries/2026-12-18.md#led-the-front-end-learning-path-of-the-brazil-internship-program
   - brag/entries/2026-12-18.md#became-a-trained-interviewer-and-recalibrated-the-internship-interview-questions
+resume:
+  - en: "Built the accessibility of a customer-support chat now live on a telecommunications brand's website (Next.js, React Aria Components): screen-reader announcements, focus trapping and accessible states. The team delivered 217 of 228 tickets on the committed date, with 1,001 automated tests."
+    pt-BR: "Construí a acessibilidade de um chat de atendimento que está no ar no site de uma marca de telecomunicações (Next.js, React Aria Components): anúncios para leitores de tela, foco preso no widget e estados acessíveis. O time entregou 217 de 228 tickets na data combinada, com 1.001 testes automatizados."
+  - en: "Built the chat's message centre, ticketing form and contact-centre integration, in English and French with live language switching; the company's other brands later reused what the team learned."
+    pt-BR: "Construí a central de mensagens, o formulário de chamados e a integração com a plataforma de atendimento do chat, em inglês e francês com troca de idioma em tempo real; as outras marcas da empresa depois reaproveitaram o que o time aprendeu."
+  - en: "Proposed and built the dynamic page structure that lets content editors build a hospitality client's resort pages from a CMS (Angular, Nx, Contentful); co-led the front end and gave most of the client demos, and the team delivered 100% of its first contract's scope."
+    pt-BR: "Propus e construí a estrutura de páginas dinâmicas que permite aos editores montar as páginas de resorts de um cliente de hotelaria a partir de um CMS (Angular, Nx, Contentful); co-liderei o front-end e conduzi a maior parte das demos para o cliente, e o time entregou 100% do escopo do primeiro contrato."
+  - en: "Created and taught a nine-session web accessibility mentorship, run twice for 26 people, with an NPS of 87 and then 100."
+    pt-BR: "Criei e ministrei uma mentoria de acessibilidade web de nove encontros, realizada duas vezes para 26 pessoas, com NPS 87 e depois 100."
+  - en: "Became a trained interviewer for intern to staff roles, with 19 interviews in 2025, and recalibrated the internship interview questions with a colleague."
+    pt-BR: "Me tornei entrevistador treinado para vagas de estágio a staff, com 19 entrevistas em 2025, e recalibrei as perguntas das entrevistas de estágio com uma colega."

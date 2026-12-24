@@ -79,6 +79,12 @@ const english = lang === "en" ? self : counterpart;
 			padding-block: var(--space-6) var(--space-10);
 		}
 
+		@media print {
+			.main {
+				padding-block: 0;
+			}
+		}
+
 		.main > :global(*) {
 			grid-column: content;
 		}

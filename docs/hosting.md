@@ -20,7 +20,7 @@ In **Workers & Pages → portfolio → Settings → Build**, connected to the `E
 | Preview builds | enabled (every other branch) |
 | Build variable | `WRANGLER_SEND_METRICS` = `false` |
 
-Node.js comes from `.nvmrc` and pnpm from `packageManager` in `package.json`. Cloudflare reports each build as a **Workers Builds** check on the commit.
+Node.js comes from `.nvmrc` and pnpm from `packageManager` in `package.json`. The build prints the Résumé PDFs into `dist/` with Playwright and `@sparticuz/chromium`, a headless Chromium that brings the system libraries the build image lacks. Cloudflare reports each build as a **Workers Builds** check on the commit.
 
 ## Worker: domains
 

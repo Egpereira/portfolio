@@ -20,6 +20,22 @@
 		}
 	}
 
+	/* Printed pages are always light, whatever the theme, and plain. */
+	@media print {
+		:root,
+		:root[data-theme] {
+			--color-scheme: light;
+			--pattern-page: none;
+			--font-size-small: var(--print-text-sm);
+			--font-size-body: var(--print-text-md);
+			--font-size-lead: var(--print-text-lg);
+			--font-size-h3: var(--print-text-lg);
+			--font-size-h2: var(--print-text-xl);
+			--font-size-h1: var(--print-text-2xl);
+			--line-height-body: var(--leading-print);
+		}
+	}
+
 	@media (prefers-contrast: more) {
 		:root {
 			--pattern-page: none;

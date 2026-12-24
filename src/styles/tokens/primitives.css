@@ -34,10 +34,18 @@
 		--text-2xl: 2.25rem;
 		--text-3xl: 3rem;
 		--text-display: clamp(2rem, 1.25rem + 3vw, 3.5rem);
+
+		/* Print type scale, in points: paper is read closer than a screen. */
+		--print-text-sm: 8.5pt;
+		--print-text-md: 10pt;
+		--print-text-lg: 11pt;
+		--print-text-xl: 14pt;
+		--print-text-2xl: 22pt;
 		--weight-regular: 400;
 		--weight-bold: 700;
 		--leading-tight: 1.1;
 		--leading-relaxed: 1.7;
+		--leading-print: 1.35;
 		--tracking-normal: 0;
 		--tracking-wide: 0.1em;
 		--space-quarter: 0.125rem;

@@ -1,0 +1,105 @@
+---
+import { profile } from "../data/profile";
+import type { Language } from "../i18n/ui";
+import ExternalLink from "./ExternalLink.astro";
+
+interface Props {
+	lang: Language;
+}
+
+const { lang } = Astro.props;
+const bare = (url: string) =>
+	url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
+const { location } = profile;
+const linkedin = profile.links.linkedin[lang];
+const contacts = [
+	{ href: `mailto:${profile.links.email}`, text: profile.links.email },
+	{ href: profile.links.site, text: bare(profile.links.site) },
+	{ href: linkedin, text: bare(profile.links.linkedin.en), external: true },
+	{
+		href: profile.links.github,
+		text: bare(profile.links.github),
+		external: true,
+	},
+];
+---
+
+<header class="header">
+	<h1 class="name">{profile.name}</h1>
+	<p class="role">
+		{profile.role[lang]} · {location.country[lang]} ({location.timezone}), {location.availability[lang]}
+	</p>
+	<!-- Addresses are shown in full, not as link text, so they survive printing. -->
+	<ul class="contacts" role="list">
+		{
+			contacts.map((contact) => (
+				<li>
+					{contact.external ? (
+						<ExternalLink href={contact.href} lang={lang}>{contact.text}</ExternalLink>
+					) : (
+						<a href={contact.href}>{contact.text}</a>
+					)}
+				</li>
+			))
+		}
+	</ul>
+	<div class="actions"><slot /></div>
+</header>
+
+<style>
+	@layer components {
+		.header {
+			display: grid;
+			gap: var(--space-2);
+		}
+
+		.name {
+			font-size: var(--font-size-h1);
+		}
+
+		.role {
+			font-size: var(--font-size-lead);
+		}
+
+		.contacts {
+			display: flex;
+			flex-wrap: wrap;
+			gap: var(--space-1) var(--space-3);
+			padding: 0;
+			list-style: none;
+		}
+
+		.actions {
+			margin-block-start: var(--space-1);
+		}
+
+		/* With room, the download sits beside the name, where a page's main action is expected. */
+		@container page (width >= 48rem) {
+			.header {
+				grid-template-columns: minmax(0, 1fr) auto;
+				column-gap: var(--space-4);
+			}
+
+			.header > :not(.actions) {
+				grid-column: 1;
+			}
+
+			.actions {
+				grid-row: 1;
+				grid-column: 2;
+				align-self: center;
+				margin-block-start: 0;
+			}
+		}
+
+		@media print {
+			.header {
+				margin-block-end: var(--space-4);
+			}
+
+			.actions {
+				display: none;
+			}
+		}
+	}
+</style>

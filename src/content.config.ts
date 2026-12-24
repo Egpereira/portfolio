@@ -33,6 +33,8 @@ const experience = defineCollection({
 					}),
 				)
 				.default([]),
+			/** The Résumé's bullets for the role, strongest first. A role without them is listed in one line, from its summary. */
+			resume: z.array(localized).default([]),
 			/** Kept in the record, but left off the site and out of portfolio.json. */
 			hidden: z.boolean().default(false),
 			/** Brag entry headings, as `brag/entries/<file>.md#<heading-slug>`. */

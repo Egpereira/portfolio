@@ -30,3 +30,12 @@ highlights:
   - brag/entries/2026-12-18.md#ran-the-brazil-group-mentorship-program-for-two-cycles
   - brag/entries/2026-12-18.md#led-the-front-end-learning-path-of-the-brazil-internship-program
   - brag/entries/2026-12-18.md#became-a-trained-interviewer-and-recalibrated-the-internship-interview-questions
+resume:
+  - en: "Owned login, account recovery and session handling for an insurance client's offer personalisation platform in Angular, replacing a planned in-place re-authentication with a simpler, safer flow; the client asked to extend the allocation."
+    pt-BR: "Fui responsável pelo login, pela recuperação de conta e pelo controle de sessão da plataforma de personalização de ofertas de uma seguradora, em Angular, substituindo uma reautenticação planejada por um fluxo mais simples e seguro; o cliente pediu para estender minha alocação."
+  - en: "Built account settings from scratch and accessible busy, disabled, loading and error states across the app, so no request can be submitted twice."
+    pt-BR: "Construí do zero as configurações de conta e estados acessíveis de espera, desabilitado, carregamento e erro em todo o app, para que nenhuma requisição seja enviada duas vezes."
+  - en: "Run the Brazil group mentorship program since 2026: grew it from 8 to 10 mentorships per cycle in 2025 to 16 and then 26, with 24 and then 33 mentors and about 400 registrations, and more than doubled the mentees' feedback response rate, to 58%."
+    pt-BR: "Organizo o programa de mentoria em grupo do Brasil desde 2026: ele passou de 8 a 10 mentorias por ciclo em 2025 para 16 e depois 26, com 24 e depois 33 mentores e cerca de 400 inscrições, e a taxa de resposta dos mentorados às pesquisas de feedback mais que dobrou, chegando a 58%."
+  - en: "Lead the front-end learning path of the internship program; started a mentoring platform the interns built, with 11 mentors and 6 mentees registered so far."
+    pt-BR: "Lidero a trilha de front-end do programa de estágio; idealizei uma plataforma de mentoria construída pelos estagiários, com 11 mentores e 6 mentorados cadastrados até agora."

@@ -57,7 +57,7 @@ export async function buildPortfolioJson() {
 			target_roles: profile.targetRoles,
 			onet_code: profile.onetCode,
 			summary: profile.intro.en,
-			location: profile.location.en,
+			location: `${profile.location.country.en}, ${profile.location.availability.en}`,
 			email: profile.links.email,
 		},
 		links: {

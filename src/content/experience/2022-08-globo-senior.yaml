@@ -25,3 +25,12 @@ highlights:
   - brag/entries/2024-09-30.md#joined-the-leadership-group-of-the-chapter-behind-globoplay-s-web-app-and-the-backend-of-globo-s-video-products
   - brag/entries/2024-09-30.md#interviewed-more-than-20-mid-level-and-senior-full-stack-candidates-as-one-of-the-team-s-most-regular-interviewers
   - brag/entries/2024-09-30.md#improved-the-chapter-s-release-process-onboarding-and-debugging-tools
+resume:
+  - en: "Built the Events slider end to end (API, back office, GraphQL gateway and React UI), used for the 2024 Olympics, with a medal table, and Rock in Rio."
+    pt-BR: "Construí de ponta a ponta o slider de eventos (API, back-office, gateway GraphQL e interface em React), usado nas Olimpíadas de 2024, com quadro de medalhas, e no Rock in Rio."
+  - en: "Was the only developer in the UX team's accessibility assessment and shipped the fixes that took the home page's Lighthouse accessibility score to 100."
+    pt-BR: "Fui o único desenvolvedor na avaliação de acessibilidade do time de UX e implementei as correções que levaram a nota de acessibilidade da home no Lighthouse a 100."
+  - en: "Built the Premium Highlight and the Next Best Offer highlight, which asks a recommendation algorithm for the plan most likely to suit each viewer."
+    pt-BR: "Construí o Destaque Premium e o destaque Next Best Offer, que consulta um algoritmo de recomendação para oferecer o plano mais adequado a cada pessoa."
+  - en: "Interviewed more than 20 mid-level and senior full-stack candidates, and joined the leadership group of the chapter behind the web app and the video products' backend."
+    pt-BR: "Entrevistei mais de 20 candidatos full-stack plenos e seniores e participei do grupo de liderança do chapter responsável pela aplicação web e pelo backend dos produtos de vídeo."

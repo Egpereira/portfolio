@@ -22,3 +22,8 @@ highlights:
   - brag/entries/2021-05-31.md#built-the-live-channel-pages-routes-categories-and-seo-metadata
   - brag/entries/2021-05-31.md#built-the-pay-tv-access-and-sales-flows-for-live-channels
   - brag/entries/2021-05-31.md#added-the-editorial-fields-and-back-office-forms-behind-live-channels
+resume:
+  - en: "Helped expand Globoplay's live TV from one channel to the 18 Canais Globo pay TV channels, across the React web app and the services behind it."
+    pt-BR: "Ajudei a expandir a TV ao vivo do Globoplay de um canal para os 18 canais pagos dos Canais Globo, na aplicação web em React e nos serviços por trás dela."
+  - en: "Built the live channel pages' routes, categories and SEO metadata, and the access and sales flows for viewers without access to a channel."
+    pt-BR: "Construí as rotas, as categorias e os metadados de SEO das páginas de canais ao vivo, e os fluxos de acesso e venda para quem não tinha acesso ao canal."
