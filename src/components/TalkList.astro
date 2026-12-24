@@ -23,7 +23,7 @@ const { lang, title, note, talks } = Astro.props;
 			talks.map((talk) => (
 				<li class="talk">
 					<span class="name">{talk.title}</span>
-					<ul class="occasions" role="list">
+					<ul class="occasions">
 						{talk.occasions.map((occasion) => (
 							<li>
 								{occasion.href ? (
@@ -79,9 +79,8 @@ const { lang, title, note, talks } = Astro.props;
 		}
 
 		.occasions {
-			display: grid;
-			padding: 0;
-			list-style: none;
+			padding-inline-start: var(--space-3);
+			list-style: disc;
 		}
 	}
 </style>
