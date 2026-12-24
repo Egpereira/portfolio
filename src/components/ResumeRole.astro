@@ -1,0 +1,72 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatMonth } from "../i18n/dates";
+import { type Language, ui } from "../i18n/ui";
+
+interface Props {
+	role: CollectionEntry<"experience">["data"];
+	lang: Language;
+}
+
+const { role, lang } = Astro.props;
+const t = ui[lang].resumePage;
+---
+
+<article class="role">
+	<h3 class="title">{role.title}, {role.org}</h3>
+	<p class="period">
+		<time datetime={role.start}>{formatMonth(lang, role.start)}</time> –{" "}
+		{role.end === "present" ? t.present : <time datetime={role.end}>{formatMonth(lang, role.end)}</time>}
+	</p>
+	<ul class="bullets">
+		{role.resume.map((bullet) => <li class="bullet">{bullet[lang]}</li>)}
+	</ul>
+</article>
+
+<style>
+	@layer components {
+		.role {
+			display: grid;
+			gap: var(--space-1);
+			max-inline-size: var(--measure);
+		}
+
+		.title {
+			font-size: var(--font-size-h3);
+		}
+
+		.period {
+			color: var(--color-text-muted);
+			font-size: var(--font-size-small);
+		}
+
+		.bullets {
+			display: grid;
+			gap: var(--space-1);
+			padding-inline-start: var(--space-3);
+		}
+
+		@media print {
+			.role {
+				display: block;
+			}
+
+			.role + .role {
+				margin-block-start: var(--space-3);
+			}
+
+			.title {
+				break-after: avoid;
+			}
+
+			.period {
+				margin-block-end: var(--space-1);
+				break-after: avoid;
+			}
+
+			.bullet {
+				break-inside: avoid;
+			}
+		}
+	}
+</style>

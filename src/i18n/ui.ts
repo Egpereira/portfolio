@@ -38,6 +38,28 @@ const en = {
 	projectCard: {
 		skills: "Skills",
 	},
+	resumePage: {
+		downloadPdf: "Download PDF",
+		pdfFile: "/eduardo-pereira-resume.pdf",
+		contact: "Contact",
+		present: "present",
+		industries: "Industries",
+		sections: {
+			summary: "Summary",
+			experience: "Experience",
+			earlier: "Earlier experience",
+			projects: "Projects",
+			skills: "Skills",
+			education: "Education and certifications",
+			languages: "Languages",
+			talks: "Talks",
+		},
+		talkOccasions: (count: number) =>
+			count === 1 ? "" : `, given ${count} times`,
+		allCredentials: "Every course and certification is listed on",
+		allCredentialsLink: "the About page",
+		allCredentialsPrint: "Every course and certification is listed at",
+	},
 	credentialList: {
 		title: "Certifications and courses",
 		rest: (count: number) => `The other ${count} certifications and courses`,
@@ -102,6 +124,28 @@ const ptBR: typeof en = {
 	},
 	projectCard: {
 		skills: "Habilidades",
+	},
+	resumePage: {
+		downloadPdf: "Baixar PDF",
+		pdfFile: "/pt-br/eduardo-pereira-curriculo.pdf",
+		contact: "Contato",
+		present: "hoje",
+		industries: "Setores",
+		sections: {
+			summary: "Resumo",
+			experience: "Experiência",
+			earlier: "Experiência anterior",
+			projects: "Projetos",
+			skills: "Habilidades",
+			education: "Formação e certificações",
+			languages: "Idiomas",
+			talks: "Palestras",
+		},
+		talkOccasions: (count: number) =>
+			count === 1 ? "" : `, apresentada ${count} vezes`,
+		allCredentials: "Todos os cursos e certificações estão na",
+		allCredentialsLink: "página Sobre",
+		allCredentialsPrint: "Todos os cursos e certificações estão em",
 	},
 	credentialList: {
 		title: "Certificações e cursos",

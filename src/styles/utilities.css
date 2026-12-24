@@ -8,6 +8,13 @@
 		white-space: nowrap;
 	}
 
+	/* Nothing reads it on paper, and it would land in a PDF's extracted text. */
+	@media print {
+		.visually-hidden {
+			display: none;
+		}
+	}
+
 	.full-bleed {
 		grid-column: full;
 	}

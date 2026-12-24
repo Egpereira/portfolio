@@ -1,0 +1,188 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import { profile } from "../data/profile";
+import { getProjects } from "../data/projects";
+import {
+	certifications,
+	education,
+	industriesServed,
+	skillGroups,
+	spokenLanguages,
+} from "../data/resume";
+import { localizePath } from "../i18n/routes";
+import { type Language, ui } from "../i18n/ui";
+import ButtonLink from "./ButtonLink.astro";
+import ResumeHeader from "./ResumeHeader.astro";
+import ResumeRole from "./ResumeRole.astro";
+import Section from "./Section.astro";
+
+interface Props {
+	lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].resumePage;
+const roles = (await getCollection("experience"))
+	.map(({ data }) => data)
+	.filter((role) => !role.hidden)
+	.sort((a, b) => b.start.localeCompare(a.start));
+const recent = roles.filter((role) => role.resume.length > 0);
+const earlier = roles.filter((role) => role.resume.length === 0);
+const projects = await getProjects();
+const about = await getEntry("about", lang.toLowerCase());
+const talks = about?.data.accessibility.talks ?? [];
+// Links are absolute so they still work in the PDF, which is printed from a local build.
+const onSite = (path: string) =>
+	new URL(localizePath(lang, path), profile.links.site).href;
+const year = (value: string) => value.slice(0, 4);
+const years = (values: string[]) => {
+	const sorted = [...new Set(values)].sort();
+	return sorted.length > 1 ? `${sorted[0]}–${sorted.at(-1)}` : sorted[0];
+};
+---
+
+<article class="resume">
+	<ResumeHeader lang={lang}>
+		<ButtonLink href={t.pdfFile}>{t.downloadPdf}</ButtonLink>
+	</ResumeHeader>
+
+	<Section id="summary" title={t.sections.summary}>
+		<div class="prose">
+			<p>{profile.intro[lang]}</p>
+			<p><strong>{t.industries}:</strong> {industriesServed[lang]}.</p>
+		</div>
+	</Section>
+
+	<Section id="experience" title={t.sections.experience}>
+		{recent.map((role) => <ResumeRole role={role} lang={lang} />)}
+	</Section>
+
+	<Section id="earlier" title={t.sections.earlier}>
+		<ul class="list">
+			{
+				earlier.map((role) => (
+					<li>
+						<strong>{role.title}, {role.org}</strong> ({years([year(role.start), year(role.end)])}): {role.summary?.[lang]}
+					</li>
+				))
+			}
+		</ul>
+	</Section>
+
+	<Section id="projects" title={t.sections.projects}>
+		<ul class="list">
+			{
+				projects.map(({ id, data }) => (
+					<li>
+						<a href={onSite(`/projects/${id}/`)}><strong>{data.title[lang]}</strong></a>: {data.impact[lang]}
+					</li>
+				))
+			}
+		</ul>
+	</Section>
+
+	<Section id="skills" title={t.sections.skills}>
+		<ul class="list">
+			{
+				skillGroups.map((group) => (
+					<li>
+						<strong>{group.label[lang]}:</strong> {group.skills.join(", ")}
+					</li>
+				))
+			}
+		</ul>
+	</Section>
+
+	<Section id="education" title={t.sections.education}>
+		<ul class="list">
+			{
+				education.map((item) => (
+					<li>
+						<strong>{item.degree[lang]}</strong>, {item.school} ({years([year(item.start), year(item.end)])})
+					</li>
+				))
+			}
+			{
+				certifications.map((item) => (
+					<li>
+						<strong>{item.name[lang]}</strong>, {item.issuer} ({item.year})
+					</li>
+				))
+			}
+		</ul>
+		<p class="more">
+			{t.allCredentials} <a href={onSite("/about/#certifications")}>{t.allCredentialsLink}</a>.
+		</p>
+		<p class="more-print">
+			{t.allCredentialsPrint} <a href={onSite("/about/#certifications")}>{onSite("/about/").replace(/^https:\/\//, "").replace(/\/$/, "")}</a>.
+		</p>
+	</Section>
+
+	<Section id="languages" title={t.sections.languages}>
+		<p>
+			{spokenLanguages.map((language) => `${language.name[lang]} (${language.level[lang]})`).join(" · ")}
+		</p>
+	</Section>
+
+	<Section id="talks" title={t.sections.talks}>
+		<ul class="list">
+			{
+				talks.map((talk) => (
+					<li>
+						<cite class="talk">{talk.title}</cite> ({years(talk.occasions.map((o) => String(o.year)))}){t.talkOccasions(talk.occasions.length)}
+					</li>
+				))
+			}
+		</ul>
+	</Section>
+</article>
+
+<style>
+	@layer components {
+		.resume {
+			display: grid;
+			gap: var(--space-6);
+		}
+
+		.prose,
+		.list {
+			display: grid;
+			gap: var(--space-1);
+			max-inline-size: var(--measure);
+		}
+
+		.list {
+			padding-inline-start: var(--space-3);
+		}
+
+		.more,
+		.more-print {
+			max-inline-size: var(--measure);
+		}
+
+		/* On paper the link can't be followed, so the print version shows the address instead. */
+		@media screen {
+			.more-print {
+				display: none;
+			}
+		}
+
+		.talk {
+			font-style: normal;
+		}
+
+		@media print {
+			.resume {
+				display: block;
+			}
+
+			.more {
+				display: none;
+			}
+
+			.more-print {
+				margin-block-start: var(--space-1);
+			}
+		}
+	}
+</style>

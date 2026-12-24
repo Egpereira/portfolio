@@ -21,9 +21,14 @@ export const profile = {
 	/** O*NET occupation the kit's market data is read for: Software Developers. */
 	onetCode: "15-1252.00",
 	location: {
-		en: "Brazil, open to remote",
-		"pt-BR": "Brasil, disponível para trabalho remoto",
-	} satisfies Localized,
+		country: { en: "Brazil", "pt-BR": "Brasil" } satisfies Localized,
+		/** Shown on the Résumé, so people abroad can plan calls. */
+		timezone: "GMT-3",
+		availability: {
+			en: "open to remote",
+			"pt-BR": "disponível para trabalho remoto",
+		} satisfies Localized,
+	},
 	links: {
 		site: "https://eduardopereira.dev",
 		email: "hello@eduardopereira.dev",

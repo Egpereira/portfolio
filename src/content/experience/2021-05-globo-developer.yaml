@@ -23,3 +23,10 @@ highlights:
   - brag/entries/2022-08-31.md#ran-a-b-experiments-on-globoplay-s-sliders-and-live-pages
   - brag/entries/2022-08-31.md#made-globoplay-s-web-app-ready-for-globoplay-international-in-the-united-states-and-europe
   - brag/entries/2022-08-31.md#refactored-the-live-broadcast-thumbnail-into-simpler-components
+resume:
+  - en: "Rebuilt the content sliders used across Globoplay's web app, a service used by over 20 million people a month, fixing keyboard navigation, visible focus, labels and layout shift."
+    pt-BR: "Reconstruí os sliders de conteúdo usados em toda a aplicação web do Globoplay, serviço usado por mais de 20 milhões de pessoas por mês, corrigindo navegação por teclado, foco visível, rótulos e mudanças de layout no carregamento."
+  - en: "Built the Ranked Titles (Top 10) slider as an A/B test; it won and is still in the product."
+    pt-BR: "Construí o slider de títulos ranqueados (Top 10) como teste A/B; ele venceu e segue no produto."
+  - en: "Prepared the web app for Globoplay International in the United States and Europe, with remote feature flags per tenant."
+    pt-BR: "Preparei a aplicação web para o Globoplay Internacional nos Estados Unidos e na Europa, com feature flags remotas por tenant."

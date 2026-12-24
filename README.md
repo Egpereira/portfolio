@@ -17,7 +17,7 @@ pnpm dev                                  # starts the dev server in the backgro
 
 The dev server runs at http://localhost:4321. Stop it with `pnpm astro dev stop`.
 
-The other scripts (build, type-check, lint, format) are listed in `package.json`. `pnpm lint` and `pnpm check` run the same checks as the git hooks and CI.
+The other scripts (build, type-check, lint, format) are listed in `package.json`. `pnpm build` also prints the Résumé to a PDF in each language with Playwright. On macOS and Windows, install its Chromium once with `pnpm exec playwright install chromium`; on Linux, including CI and Cloudflare, the build uses `@sparticuz/chromium`, which brings its own system libraries. `pnpm lint` and `pnpm check` run the same checks as the git hooks and CI.
 
 Optionally, clone the Brag inbox into `brag/inbox/`. It's a private repo and the site builds without it; see [brag/README.md](brag/README.md).
 
@@ -46,11 +46,12 @@ The site's profile, experience and Projects come from one typed source, the mast
 
 | What | Where |
 | --- | --- |
-| Name, headline, intro, Target roles, location and links | `src/data/profile.ts` |
-| One file per role: title, organisation, dates, a short summary in both languages, skills, Engagements, links to its Brag entries, and `hidden: true` to keep a role off the site | `src/content/experience/*.yaml` |
+| Name, headline, intro, Target roles, location (country, time zone and availability) and links | `src/data/profile.ts` |
+| One file per role: title, organisation, dates, a short summary in both languages, skills, Engagements, links to its Brag entries, the Résumé's bullets in both languages (`resume`; a role without them gets one line under Earlier experience), and `hidden: true` to keep a role off the site | `src/content/experience/*.yaml` |
+| What only the Résumé shows: industries served, skill groups, education, the certifications it names and spoken languages | `src/data/resume.ts` |
+| Every course, certification and membership, listed on the About page | `src/data/credentials.ts` |
 | One file per Project: title, outcome, one-sentence impact and role in both languages, dates, skills, evidence, and `draft: true` to show it only in `pnpm dev` | `src/content/projects/<slug>.yaml` |
 | A Project's deep dive, one file per language: the problem, success criteria, approach, tradeoffs, outcome, lessons and next steps, and how AI was involved | `src/content/projects/<slug>/en.yaml`, `pt-br.yaml` |
-| Every course, certification and membership, listed on the About page | `src/data/credentials.ts` |
 | Skill names a role or Project may use, and Client industries | `src/data/skills.ts`, `src/data/industries.ts` |
 
 The schemas are in `src/content.config.ts`.

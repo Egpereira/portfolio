@@ -127,6 +127,16 @@ Font sizes, spacing (margin, padding, gap, inset) and colours always use a token
 - **Lists without markers outside a `nav` get `role="list"`.** Safari drops list semantics from a `ul` or `ol` styled with `list-style: none`, so VoiceOver stops announcing it as a list and how many items it has. Lists inside a `nav` keep their semantics and don't need it.
 - This rule is about choosing between generic elements, `<div>` and `<span>`. Changing the display of a meaningful element is fine when the design needs it, such as a link styled as a block or a list laid out with `flex` or `grid`.
 
+## Print
+
+Printing is for the Résumé, which the build also prints to PDF; other pages print plainly.
+
+- `tokens.preferences` switches to light colours, drops the background pattern and swaps the type scale for a smaller one in points (`--print-text-*`, `--leading-print`) under `@media print`, so components keep using the same semantic tokens.
+- The site header and footer, and the Résumé's download button, are hidden. Visually hidden text is removed too, since nothing reads it on paper and it would end up in the PDF's text.
+- Browsers drop backgrounds when printing, so anything that relies on a background for contrast, such as the section caption boxes, gets a plain print style.
+- Keep headings with what follows (`break-after: avoid`) and keep short blocks such as a bullet in one piece (`break-inside: avoid`), but let long blocks such as a whole role break across pages.
+- Links in the Résumé are absolute, so they still work in the PDF.
+
 ## What is checked automatically
 
 Stylelint, run by the git hooks and in CI, fails on element selectors in components, empty rules and hard-coded font sizes, spacing or colours. Unused classes and the choice of elements are checked in review.

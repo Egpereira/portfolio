@@ -27,5 +27,25 @@ const { id, title } = Astro.props;
 			color: var(--color-bg);
 			font-size: var(--font-size-h2);
 		}
+
+		/* Browsers drop backgrounds when printing, which would leave the caption's light text on white.
+		   Grid gaps and break rules don't survive page breaks, so print uses block flow and margins. */
+		@media print {
+			.section {
+				display: block;
+			}
+
+			.section + .section {
+				margin-block-start: var(--space-4);
+			}
+
+			.title {
+				margin-block-end: var(--space-2);
+				break-after: avoid;
+				padding: 0;
+				background-color: transparent;
+				color: var(--color-text);
+			}
+		}
 	}
 </style>
