@@ -18,6 +18,7 @@ gh repo clone Egpereira/brag-inbox brag/inbox
 The inbox carries its own tools, described in its README:
 
 - `brag-pull`, a script and Claude Code skill run from any repo you worked on. It writes your commits to `pulls/<project>/<repo>-<date>.md` and summarises them into deliveries.
+- `brag-curate`, a Claude Code skill run from this repo. It turns a period's notes into entries in `entries/`, asks Eduardo every open question, then marks them curated and links them from the roles, following the rules below.
 - One `pulls/<project>/summary.md` per project. Its front matter records the employer, the client, the Client industry and `public_name`: whether Eduardo has confirmed the client's name can be published.
 
 ## Moving a note from the inbox to an entry
@@ -29,7 +30,7 @@ Everything in `entries/` is public the moment it is committed, so an entry is wr
 - **People**: colleagues are named only with their permission. No city (location is "Brazil") and no family details.
 - **Numbers**: only ones that can be defended, with where they came from.
 
-The ai-era-job-kit plugin can help: its `brag-curator` agent drafts entries from the newest inbox file, and `friday_setup.py --promote` moves a curated file into `entries/` after its safety checks. Both write inside the inbox clone, so commit what they add or remove there as well.
+The ai-era-job-kit plugin can also help, with inbox files in its own weekly format: its `brag-curator` agent drafts entries from the newest inbox file, and `friday_setup.py --promote` moves a curated file into `entries/` after its safety checks. Both write inside the inbox clone, so commit what they add or remove there as well.
 
 ## Entry format
 
