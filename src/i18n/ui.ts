@@ -28,6 +28,9 @@ const en = {
 	externalLink: {
 		hint: "external link, opens in a new tab",
 	},
+	buttonLink: {
+		newTab: "opens in a new tab",
+	},
 	hero: {
 		getInTouch: "Get in touch",
 	},
@@ -114,6 +117,9 @@ const ptBR: typeof en = {
 	},
 	externalLink: {
 		hint: "link externo, abre em uma nova aba",
+	},
+	buttonLink: {
+		newTab: "abre em uma nova aba",
 	},
 	hero: {
 		getInTouch: "Entre em contato",

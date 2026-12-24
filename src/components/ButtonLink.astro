@@ -1,13 +1,30 @@
 ---
+import arrowSquareOut from "@phosphor-icons/core/assets/bold/arrow-square-out-bold.svg?raw";
+import { type Language, ui } from "../i18n/ui";
+
 interface Props {
 	href: string;
 	variant?: "primary" | "secondary";
+	/** Opens the link in a new tab, and says so; the language picks the wording. */
+	newTab?: Language;
 }
 
-const { href, variant = "primary" } = Astro.props;
+const { href, variant = "primary", newTab } = Astro.props;
 ---
 
-<a class:list={["button", variant]} href={href}><slot /></a>
+{
+	newTab ? (
+		<a class:list={["button", variant]} href={href} target="_blank" rel="noopener">
+			<slot />
+			<span class="visually-hidden"> ({ui[newTab].buttonLink.newTab})</span>
+			<span class="icon" aria-hidden="true" set:html={arrowSquareOut} />
+		</a>
+	) : (
+		<a class:list={["button", variant]} href={href}>
+			<slot />
+		</a>
+	)
+}
 
 <style>
 	@layer components {
@@ -15,6 +32,7 @@ const { href, variant = "primary" } = Astro.props;
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
+			gap: var(--space-half);
 			min-block-size: var(--target-min);
 			padding-inline: var(--space-3);
 			border: var(--border-width) solid var(--color-shadow);
@@ -43,6 +61,13 @@ const { href, variant = "primary" } = Astro.props;
 			translate: var(--press-depth) var(--press-depth);
 			box-shadow: var(--shadow-button-pressed);
 			transition-duration: 0s;
+		}
+
+		.icon {
+			display: inline-flex;
+			flex-shrink: 0;
+			inline-size: 1em;
+			block-size: 1em;
 		}
 
 		.primary {
