@@ -1,5 +1,6 @@
 ---
 import { getDeepDive, type Project } from "../data/projects";
+import { formatMonth } from "../i18n/dates";
 import { localizePath } from "../i18n/routes";
 import { type Language, ui } from "../i18n/ui";
 import ContentBlocks from "./ContentBlocks.astro";
@@ -27,13 +28,6 @@ const sections = [
 	["change", "change"],
 	["ai", "ai"],
 ] as const;
-
-const month = new Intl.DateTimeFormat(lang, {
-	month: "short",
-	year: "numeric",
-});
-const formatMonth = (value: string) =>
-	month.format(new Date(`${value}-01T12:00`));
 ---
 
 <article class="project">
@@ -50,8 +44,8 @@ const formatMonth = (value: string) =>
 			<div class="fact">
 				<dt class="term">{t.projectPage.period}</dt>
 				<dd>
-					<time datetime={start}>{formatMonth(start)}</time> –{" "}
-					{end === "present" ? t.projectPage.present : <time datetime={end}>{formatMonth(end)}</time>}
+					<time datetime={start}>{formatMonth(lang, start)}</time> –{" "}
+					{end === "present" ? t.projectPage.present : <time datetime={end}>{formatMonth(lang, end)}</time>}
 				</dd>
 			</div>
 			<div class="fact">
