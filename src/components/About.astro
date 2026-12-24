@@ -1,6 +1,7 @@
 ---
 import { getEntry } from "astro:content";
 import type { Language } from "../i18n/ui";
+import CredentialList from "./CredentialList.astro";
 import InterestCard from "./InterestCard.astro";
 import Section from "./Section.astro";
 import TalkList from "./TalkList.astro";
@@ -43,6 +44,8 @@ const { title, lead, background, accessibility, mentoring, offTheClock } =
 	<Section id="mentoring" title={mentoring.title}>
 		<div class="prose">{mentoring.paragraphs.map((text) => <p>{text}</p>)}</div>
 	</Section>
+
+	<CredentialList lang={lang} />
 
 	<Section id="off-the-clock" title={offTheClock.title}>
 		<ul class="cards" role="list">
