@@ -14,6 +14,15 @@ const en = {
 		about: "About",
 		resume: "Résumé",
 	},
+	descriptions: {
+		home: "Staff Software Engineer in Brazil who builds accessible web products, mentors engineers and gives talks on web accessibility.",
+		projects:
+			"Projects by Eduardo Pereira, each with the problem it set out to solve, the decisions behind it and evidence you can check.",
+		about:
+			"How Eduardo Pereira got here: accessibility work, mentoring, talks, certifications and life off the clock.",
+		resume:
+			"Résumé of Eduardo Pereira, Staff Software Engineer: experience at TELUS Digital and Globo, skills, education and a PDF to download.",
+	},
 	languageMenu: {
 		label: "Language",
 		switchLanguage: "switch language",
@@ -103,6 +112,15 @@ const ptBR: typeof en = {
 		projects: "Projetos",
 		about: "Sobre",
 		resume: "Currículo",
+	},
+	descriptions: {
+		home: "Staff Software Engineer no Brasil que desenvolve produtos web acessíveis, mentora engenheiros e dá palestras sobre acessibilidade web.",
+		projects:
+			"Projetos de Eduardo Pereira, cada um com o problema que buscava resolver, as decisões por trás dele e evidências que você pode conferir.",
+		about:
+			"Como Eduardo Pereira chegou até aqui: acessibilidade, mentoria, palestras, certificações e a vida fora do trabalho.",
+		resume:
+			"Currículo de Eduardo Pereira, Staff Software Engineer: experiência na TELUS Digital e na Globo, habilidades, formação e um PDF para baixar.",
 	},
 	languageMenu: {
 		label: "Idioma",

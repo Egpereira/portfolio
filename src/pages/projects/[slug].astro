@@ -22,6 +22,8 @@ const { project } = Astro.props;
 
 <BaseLayout
 	title={`${project.data.title["en"]}, ${profile.name}`}
+	description={project.data.impact["en"]}
+	heading={project.data.title["en"]}
 	lang="en"
 	alternate={`/projects/${project.id}/`}
 >

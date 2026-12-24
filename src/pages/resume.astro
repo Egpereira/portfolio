@@ -5,6 +5,8 @@ import { ui } from "../i18n/ui";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title={`${ui.en.pages.resume}, ${profile.name}`} lang="en" alternate="/resume/">
+<BaseLayout title={`${ui.en.pages.resume}, ${profile.name}`}
+	description={ui.en.descriptions.resume}
+	heading={ui.en.pages.resume} lang="en" alternate="/resume/">
 	<Resume lang="en" />
 </BaseLayout>
