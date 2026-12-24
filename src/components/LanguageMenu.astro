@@ -141,6 +141,10 @@ const options = languages.map((option) => {
 			white-space: nowrap;
 		}
 
+		.option:focus-visible {
+			outline-offset: calc(-1 * var(--focus-offset));
+		}
+
 		@media (hover: hover) {
 			.option:hover {
 				background-color: var(--color-tint);
