@@ -2,6 +2,9 @@ title: Senior Software Engineer
 org: TELUS Digital
 start: 2024-09
 end: 2026-08
+summary:
+  en: Front-end engineer on client engagements in telecommunications and hospitality, and the accessibility lead people turned to across the Brazil team. Proposed the CMS-driven page structure of a resort platform, built the accessibility of a customer-support chat now live on a telecommunications brand's website, created and taught a nine-session web accessibility mentorship, and ran the Brazil group mentorship program.
+  pt-BR: Engenheiro front-end em projetos de clientes de telecomunicações e hotelaria, e a referência em acessibilidade do time no Brasil. Propus a estrutura de páginas dinâmicas a partir do CMS na plataforma de um grupo de resorts, construí a acessibilidade de um chat de atendimento que está no ar no site de uma marca de telecomunicações, criei e ministrei uma mentoria de acessibilidade web de nove encontros e organizei o programa de mentoria em grupo do Brasil.
 engagements:
   - industry: telecommunications
     summary:
@@ -24,8 +27,8 @@ engagements:
       - Docker
   - industry: hospitality
     summary:
-      en: Evolved an Nx monorepo for a resort website built with Angular and integrated Contentful as a headless CMS, making deployments more flexible and cutting time-to-content for the editorial teams.
-      pt-BR: Evoluí um monorepo Nx do site de um grupo de resorts, feito em Angular, e integrei o Contentful como CMS headless, tornando os deploys mais flexíveis e reduzindo o tempo de publicação de conteúdo dos times editoriais.
+      en: Co-led the front end of a resort platform built with Angular in an Nx monorepo, and proposed the dynamic page structure that lets content editors build pages from Contentful, a headless CMS.
+      pt-BR: Co-liderei o front-end da plataforma de um grupo de resorts, feita em Angular num monorepo Nx, e propus a estrutura de páginas dinâmicas que permite aos editores montar páginas a partir do Contentful, um CMS headless.
     skills:
       - Angular
       - Nx
@@ -39,9 +42,22 @@ engagements:
       - RxJS
   - industry: telecommunications
     summary:
-      en: Expanded one brand of a design system that supports a platform unifying customer interaction data across websites, call centres and retail stores.
-      pt-BR: Expandi uma das marcas de um design system que dá suporte a uma plataforma que unifica dados de interação com clientes em sites, call centers e lojas físicas.
+      en: Updated the typography of the component library in a design system for a platform that unifies customer interaction data across websites, call centres and retail stores.
+      pt-BR: Atualizei a tipografia da biblioteca de componentes de um design system de uma plataforma que unifica dados de interação com clientes em sites, call centers e lojas físicas.
     skills:
       - React
       - JavaScript
       - Storybook
+highlights:
+  - brag/entries/2026-12-18.md#built-the-accessibility-of-a-customer-support-chat-embedded-in-a-telecommunications-brand-s-website
+  - brag/entries/2026-12-18.md#built-the-chat-s-message-centre-ticketing-form-and-contact-centre-integration
+  - brag/entries/2026-12-18.md#proposed-and-built-the-dynamic-page-structure-that-lets-content-editors-build-pages-from-cms-content
+  - brag/entries/2026-12-18.md#decoupled-the-shared-components-from-the-cms-and-extended-the-pattern-before-the-client-asked
+  - brag/entries/2026-12-18.md#co-led-the-front-end-and-gave-most-of-the-team-s-demos-to-the-client
+  - brag/entries/2026-12-18.md#raised-the-platform-s-accessibility-and-taught-the-client-s-teams-to-test-for-it
+  - brag/entries/2026-12-18.md#updated-the-typography-of-a-telecommunications-design-system-s-component-library
+  - brag/entries/2026-12-18.md#created-and-taught-a-nine-session-web-accessibility-mentorship-run-twice
+  - brag/entries/2026-12-18.md#helped-design-testing-and-sales-teams-build-accessibility-in
+  - brag/entries/2026-12-18.md#ran-the-brazil-group-mentorship-program-for-two-cycles
+  - brag/entries/2026-12-18.md#led-the-front-end-learning-path-of-the-brazil-internship-program
+  - brag/entries/2026-12-18.md#became-a-trained-interviewer-and-recalibrated-the-internship-interview-questions

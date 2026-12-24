@@ -2,11 +2,14 @@ title: Staff Software Engineer
 org: TELUS Digital
 start: 2026-08
 end: present
+summary:
+  en: Front-end engineer on an insurance client's offer personalisation platform, where he owned login, session handling and the app's loading and error states, and organiser of the Brazil group mentorship program and front-end lead of its internship program.
+  pt-BR: Engenheiro front-end na plataforma de personalização de ofertas de uma seguradora, onde fui responsável pelo login, pelo controle de sessão e pelos estados de carregamento e erro do app, organizador do programa de mentoria em grupo do Brasil e líder de front-end do programa de estágio.
 engagements:
   - industry: insurance
     summary:
-      en: Building an offer personalisation platform for a global insurance company.
-      pt-BR: Desenvolvimento de uma plataforma de personalização de ofertas para uma seguradora global.
+      en: Built login, session handling, account settings and accessible loading and error states for a global insurance company's offer personalisation platform.
+      pt-BR: Desenvolvi o login, o controle de sessão, as configurações de conta e estados acessíveis de carregamento e erro da plataforma de personalização de ofertas de uma seguradora global.
     skills:
       - Angular
       - TypeScript
@@ -21,3 +24,9 @@ engagements:
       - Vitest
       - Playwright
       - axe-core
+highlights:
+  - brag/entries/2026-12-18.md#built-login-account-recovery-and-session-handling-for-an-insurance-offer-platform
+  - brag/entries/2026-12-18.md#built-account-settings-and-accessible-loading-busy-and-error-states-across-the-app
+  - brag/entries/2026-12-18.md#ran-the-brazil-group-mentorship-program-for-two-cycles
+  - brag/entries/2026-12-18.md#led-the-front-end-learning-path-of-the-brazil-internship-program
+  - brag/entries/2026-12-18.md#became-a-trained-interviewer-and-recalibrated-the-internship-interview-questions
