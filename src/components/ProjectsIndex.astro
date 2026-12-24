@@ -14,12 +14,12 @@ const projects = await getProjects();
 
 <div class="projects">
 	<header class="intro">
-		<h1 class="title">{t.pages.projects}</h1>
+		<h1 class="title" id="projects-title">{t.pages.projects}</h1>
 		<p class="lead">{t.projectsPage.lead}</p>
 	</header>
 	{
 		projects.length > 0 ? (
-			<ProjectCards projects={projects} lang={lang} />
+			<ProjectCards projects={projects} lang={lang} labelledby="projects-title" />
 		) : (
 			<p class="empty">{t.projectsPage.empty}</p>
 		)
