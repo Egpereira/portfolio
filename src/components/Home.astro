@@ -1,0 +1,71 @@
+---
+import { getEntry } from "astro:content";
+import { getProjects } from "../data/projects";
+import { localizePath } from "../i18n/routes";
+import { type Language, ui } from "../i18n/ui";
+import Hero from "./Hero.astro";
+import ProjectCards from "./ProjectCards.astro";
+import Section from "./Section.astro";
+
+interface Props {
+	lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const projects = await getProjects();
+const about = await getEntry("about", lang.toLowerCase());
+if (!about) {
+	throw new Error(`No About content for ${lang} in src/content/about/.`);
+}
+const { talksTitle, talksNote, talks } = about.data.accessibility;
+---
+
+<div class="home">
+	<Hero lang={lang} />
+
+	{
+		projects.length > 0 && (
+			<Section id="projects" title={t.pages.projects}>
+				<ProjectCards projects={projects} lang={lang} level={3} />
+			</Section>
+		)
+	}
+
+	<Section id="talks" title={talksTitle}>
+		{talksNote && <p class="note">{talksNote}</p>}
+		<ul class="talks" role="list">
+			{talks.map((talk) => <li class="talk">{talk.title}</li>)}
+		</ul>
+		<p>
+			<a href={`${localizePath(lang, "/about/")}#talks`}>{t.home.talksLink}</a>
+		</p>
+	</Section>
+</div>
+
+<style>
+	@layer components {
+		.home {
+			display: grid;
+			gap: var(--space-8);
+		}
+
+		.note {
+			color: var(--color-text-muted);
+		}
+
+		.talks {
+			display: grid;
+			gap: var(--space-2);
+			max-inline-size: var(--measure);
+			padding: 0;
+			list-style: none;
+		}
+
+		.talk {
+			padding-inline-start: var(--space-2);
+			border-inline-start: var(--border-width) solid var(--color-accent);
+			font-weight: var(--font-weight-strong);
+		}
+	}
+</style>
