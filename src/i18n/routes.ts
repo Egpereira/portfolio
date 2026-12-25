@@ -7,3 +7,7 @@ export const otherLanguage = (lang: Language): Language =>
 
 export const localizePath = (lang: Language, path: string): string =>
 	`${prefixes[lang]}${path}`;
+
+/** The not-found page is served at whatever address was missing, so it has no address of its own. */
+export const isNotFoundPath = (pathname: string): boolean =>
+	/\/404\/?$/.test(pathname);
