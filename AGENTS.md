@@ -17,7 +17,7 @@ Scripts are in `package.json`; [README.md](README.md) explains setup. What isn't
 
 - **Node version**: run commands on the version in `.nvmrc`. A shell may default to an older Node, where `pnpm` resolves to the wrong install; check `node -v` first.
 - **Dev server**: `pnpm dev` starts it in the background and returns. Use `pnpm astro dev status` to see it and `pnpm astro dev stop` to stop it; leave none running when you finish.
-- **Before calling work done**: `pnpm lint`, `pnpm check` and `pnpm build` all pass. The git hooks run the first two on push, but run them yourself first so failures surface while you still have context.
+- **Before calling work done**: `pnpm lint`, `pnpm check`, `pnpm test` and `pnpm build` all pass. The git hooks run the first three on push, but run them yourself first so failures surface while you still have context.
 
 ## Interactive components and accessibility
 

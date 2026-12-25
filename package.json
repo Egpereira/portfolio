@@ -17,6 +17,7 @@
 		"lint:css": "stylelint \"**/*.{css,astro}\" --allow-empty-input",
 		"lint:fix": "biome check --write . && stylelint \"**/*.{css,astro}\" --allow-empty-input --fix",
 		"format": "biome format --write .",
+		"test": "vitest run",
 		"prepare": "lefthook install"
 	},
 	"dependencies": {
@@ -38,6 +39,7 @@
 		"@sparticuz/chromium": "^158.0.1",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
+		"happy-dom": "^21.0.4",
 		"lefthook": "^2.2.4",
 		"node-html-parser": "^9.0.23",
 		"playwright": "^1.66.1",
@@ -46,6 +48,7 @@
 		"stylelint-config-standard": "^41.1.0",
 		"stylelint-declaration-strict-value": "^1.13.0",
 		"typescript": "^6.0.3",
+		"vitest": "^5.1.2",
 		"wrangler": "^4.168.0"
 	}
 }
