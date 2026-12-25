@@ -22,3 +22,7 @@ node_modules/
 
 # Raw career notes: never committed. See brag/README.md.
 brag/inbox/
+
+# Test output
+test-results/
+playwright-report/

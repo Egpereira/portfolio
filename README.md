@@ -24,6 +24,9 @@ The other scripts (build, type-check, lint, format) are listed in `package.json`
 | Command | What it checks | When it runs |
 | --- | --- | --- |
 | `pnpm test` | Unit tests (Vitest) for the logic in `src/`, in `*.test.ts` files next to the code | on push and in CI |
+| `pnpm test:e2e` | Journeys through the built site in Chromium, Firefox and WebKit (navigation, language menu, theme toggle, disclosure, 404), and axe on every page in both themes; see `playwright.config.ts` and `tests/e2e/` | in CI |
+
+Run `pnpm build` before it: they serve `dist/` with `wrangler dev`, the way Cloudflare does. Install its browsers once with `pnpm exec playwright install chromium firefox webkit`. Browsers can be dropped from `playwright.config.ts` if CI gets too slow.
 
 Optionally, clone the Brag inbox into `brag/inbox/`. It's a private repo and the site builds without it; see [brag/README.md](brag/README.md).
 
