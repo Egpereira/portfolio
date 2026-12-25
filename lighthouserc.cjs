@@ -15,10 +15,9 @@ module.exports = {
 		collect: {
 			startServerCommand: `WRANGLER_SEND_METRICS=false pnpm exec wrangler dev --port ${port}`,
 			startServerReadyPattern: "Ready on",
-			url: paths.flatMap((path) => [
-				`http://localhost:${port}${path}`,
-				`http://localhost:${port}/pt-br${path}`,
-			]),
+			// English only: both languages share templates and assets, and axe and the build
+			// checks already cover the Portuguese pages.
+			url: paths.map((path) => `http://localhost:${port}${path}`),
 			numberOfRuns: 3,
 			chromePath: chromium.executablePath(),
 			settings: {
