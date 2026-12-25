@@ -60,6 +60,10 @@ The public contact address is `hello@eduardopereira.dev`. **Email Routing** (on 
 - **Receive only**: replies are sent from the personal inbox's own address. Sending as `hello@` would need a separate sending service.
 - **Activity log**: **Email Routing → Activity log** shows whether a message was forwarded or rejected.
 
+## Web Analytics
+
+Cloudflare Web Analytics measures real visitors' Core Web Vitals ([ADR-0008](adr/0008-goatcounter-and-cloudflare-web-analytics.md)). In **Analytics & Logs → Web Analytics**, the `eduardopereira.dev` site is set to **Enable with JS Snippet installation**, and `src/scripts/analytics.ts` loads the snippet on Production only, with the site token from that page. The automatic option (**Enable**) never added the snippet, since the site is served as Worker static assets, and it would cover previews if it did. Visits and events are in GoatCounter, outside Cloudflare.
+
 ## GitHub side
 
 The board automation's `PROJECT_TOKEN` secret is described in [CONTRIBUTING.md](../CONTRIBUTING.md) (Status on the board), since it belongs to GitHub, not Cloudflare.

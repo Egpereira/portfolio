@@ -112,6 +112,11 @@ const byline = `${profile.name} · ${profile.role[lang]}`;
 			<slot />
 		</main>
 		<SiteFooter lang={lang} />
+		<script>
+			import { startAnalytics } from "../scripts/analytics";
+
+			startAnalytics();
+		</script>
 	</body>
 </html>
 
