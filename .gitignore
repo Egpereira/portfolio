@@ -26,3 +26,4 @@ brag/inbox/
 # Test output
 test-results/
 playwright-report/
+.lighthouseci/
