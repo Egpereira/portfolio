@@ -1,0 +1,16 @@
+---
+import NotFound from "../../components/NotFound.astro";
+import { profile } from "../../data/profile";
+import { ui } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	title={`${ui["pt-BR"].notFoundPage.pageTitle}, ${profile.name}`}
+	heading={ui["pt-BR"].notFoundPage.pageTitle}
+	description={ui["pt-BR"].descriptions.notFound}
+	lang="pt-BR"
+	alternate={null}
+>
+	<NotFound lang="pt-BR" />
+</BaseLayout>

@@ -52,6 +52,8 @@ Besides the pages, `pnpm build` generates what search engines, link previews and
 
 The images and icons only exist after a build; `pnpm dev` doesn't serve them.
 
+A missing address gets the not-found page in its language, with a 404 status: Cloudflare serves the nearest `404.html` (`not_found_handling` in `wrangler.jsonc`), and the build renames the Portuguese page to `pt-br/404.html` so it is found. To try it, build and run `pnpm exec wrangler dev`.
+
 ## The master record
 
 The site's profile, experience and Projects come from one typed source, the master record ([GLOSSARY.md](GLOSSARY.md)):

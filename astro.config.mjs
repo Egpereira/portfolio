@@ -1,5 +1,5 @@
 // @ts-check
-import { rename } from "node:fs/promises";
+import { rename, rmdir } from "node:fs/promises";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
@@ -16,6 +16,20 @@ export default defineConfig({
 			i18n: { defaultLocale: "en", locales: { en: "en", "pt-br": "pt-BR" } },
 		}),
 		resumePdf(),
+		{
+			// Astro writes only the root 404 page as 404.html. Cloudflare serves the nearest
+			// 404.html to a missing path, so the Portuguese one needs that name too.
+			name: "not-found-pages",
+			hooks: {
+				"astro:build:done": async ({ dir }) => {
+					await rename(
+						new URL("pt-br/404/index.html", dir),
+						new URL("pt-br/404.html", dir),
+					);
+					await rmdir(new URL("pt-br/404/", dir));
+				},
+			},
+		},
 		socialImages(),
 		{
 			// src/pages/portfolio.json.ts renders it; moving it out of dist keeps it off the site.

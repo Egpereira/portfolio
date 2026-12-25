@@ -22,6 +22,8 @@ const en = {
 			"How Eduardo Pereira got here: accessibility work, mentoring, talks, certifications and life off the clock.",
 		resume:
 			"Résumé of Eduardo Pereira, Staff Software Engineer: experience at TELUS Digital and Globo, skills, education and a PDF to download.",
+		notFound:
+			"This page doesn't exist. Try Eduardo Pereira's home page, Projects, About or Résumé instead.",
 	},
 	languageMenu: {
 		label: "Language",
@@ -45,6 +47,14 @@ const en = {
 	},
 	home: {
 		talksLink: "Where I gave each talk",
+	},
+	notFoundPage: {
+		pageTitle: "Page not found",
+		title: "Athena and Kai looked everywhere, but couldn't find this page.",
+		lead: "The link may be old or mistyped. Try the home page or the Projects instead.",
+		home: "Home",
+		imageAlt:
+			"Illustration of Athena, a tortoiseshell cat, sitting behind a laptop covered in stickers (WCAG, CSS is awesome, React, JS) and staring at the camera, while Kai, a black cat, watches from the sofa behind.",
 	},
 	projectsPage: {
 		lead: "Work I can show, each with what it set out to solve, the decisions behind it and evidence you can check.",
@@ -124,6 +134,8 @@ const ptBR: typeof en = {
 			"Como Eduardo Pereira chegou até aqui: acessibilidade, mentoria, palestras, certificações e a vida fora do trabalho.",
 		resume:
 			"Currículo de Eduardo Pereira, Staff Software Engineer: experiência na TELUS Digital e na Globo, habilidades, formação e um PDF para baixar.",
+		notFound:
+			"Esta página não existe. Tente a página inicial, os projetos, a página Sobre ou o currículo de Eduardo Pereira.",
 	},
 	languageMenu: {
 		label: "Idioma",
@@ -147,6 +159,15 @@ const ptBR: typeof en = {
 	},
 	home: {
 		talksLink: "Onde apresentei cada palestra",
+	},
+	notFoundPage: {
+		pageTitle: "Página não encontrada",
+		title:
+			"Athena e Kai procuraram em todo lugar, mas não encontraram esta página.",
+		lead: "O link pode estar desatualizado ou com erro de digitação. Tente a página inicial ou os projetos.",
+		home: "Página inicial",
+		imageAlt:
+			"Ilustração da Athena, uma gata escaminha, sentada atrás de um notebook cheio de adesivos (WCAG, CSS is awesome, React, JS) e encarando a câmera, enquanto a Kai, uma gata preta, observa do sofá atrás.",
 	},
 	projectsPage: {
 		lead: "Trabalhos que posso mostrar, cada um com o problema que buscava resolver, as decisões por trás dele e evidências que você pode conferir.",
