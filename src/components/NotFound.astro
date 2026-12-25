@@ -1,0 +1,92 @@
+---
+import { Image } from "astro:assets";
+import athenaAndKai from "../assets/athena-and-kai.png";
+import { localizePath } from "../i18n/routes";
+import { type Language, ui } from "../i18n/ui";
+import ButtonLink from "./ButtonLink.astro";
+
+interface Props {
+	lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].notFoundPage;
+const { pages } = ui[lang];
+---
+
+<div class="not-found">
+	<div class="text">
+		<h1 class="heading">
+			<span class="code">404</span>
+			<span class="title">{t.title}</span>
+		</h1>
+		<p class="lead">{t.lead}</p>
+		<div class="actions">
+			<ButtonLink href={localizePath(lang, "/")}>{t.home}</ButtonLink>
+			<ButtonLink href={localizePath(lang, "/projects/")} variant="secondary">
+				{pages.projects}
+			</ButtonLink>
+		</div>
+	</div>
+	<Image
+		class="art"
+		src={athenaAndKai}
+		alt={t.imageAlt}
+		widths={[480, 800, athenaAndKai.width]}
+		sizes="(width >= 60rem) 55vw, min(100vw, 36rem)"
+		loading="eager"
+	/>
+</div>
+
+<style>
+	@layer components {
+		.not-found {
+			display: grid;
+			gap: var(--space-5);
+			align-items: center;
+		}
+
+		@container page (width >= 60rem) {
+			.not-found {
+				grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+			}
+		}
+
+		.text {
+			display: grid;
+			gap: var(--space-3);
+		}
+
+		.heading {
+			display: grid;
+			gap: var(--space-2);
+		}
+
+		.code {
+			font-size: var(--font-size-display);
+			line-height: 1;
+		}
+
+		.title {
+			font-family: var(--font-heading-small);
+			font-size: var(--font-size-h3);
+		}
+
+		.lead {
+			max-inline-size: var(--measure);
+		}
+
+		.actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: var(--space-2);
+			padding-block-start: var(--space-1);
+		}
+
+		.art {
+			inline-size: 100%;
+			max-inline-size: 36rem;
+			block-size: auto;
+		}
+	}
+</style>
