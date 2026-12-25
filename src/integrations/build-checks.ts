@@ -17,6 +17,13 @@ const placeholderPhrases = /coming soon|em breve|\blorem\b/gi;
 const placeholderMarkers = /\b(TODO|TBD|FIXME)\b/g;
 const otherLanguage = "/pt-br";
 
+/** The placeholder words and markers in `text`, as written there. */
+export function findPlaceholders(text: string): string[] {
+	return [placeholderPhrases, placeholderMarkers].flatMap((pattern) =>
+		[...text.matchAll(pattern)].map((match) => match[0]),
+	);
+}
+
 async function htmlFiles(dir: string): Promise<string[]> {
 	const entries = await readdir(dir, { recursive: true, withFileTypes: true });
 	return entries
@@ -112,12 +119,7 @@ function checkPlaceholders(page: Page) {
 				),
 			),
 	];
-	const found = new Set<string>();
-	for (const text of texts) {
-		for (const pattern of [placeholderPhrases, placeholderMarkers]) {
-			for (const match of text.matchAll(pattern)) found.add(match[0]);
-		}
-	}
+	const found = new Set(texts.flatMap(findPlaceholders));
 	return [...found].map((word) => `has placeholder text: "${word}"`);
 }
 
