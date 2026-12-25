@@ -2,7 +2,7 @@
 import caretDownIcon from "@phosphor-icons/core/assets/bold/caret-down-bold.svg?raw";
 import checkIcon from "@phosphor-icons/core/assets/bold/check-bold.svg?raw";
 import translateIcon from "@phosphor-icons/core/assets/bold/translate-bold.svg?raw";
-import { localizePath } from "../i18n/routes";
+import { isNotFoundPath, localizePath } from "../i18n/routes";
 import { type Language, languages, ui } from "../i18n/ui";
 import HeaderControl from "./HeaderControl.astro";
 
@@ -24,7 +24,9 @@ const options = languages.map((option) => {
 				? undefined
 				: ui[option].languageMenu.homePage,
 		href: isCurrent
-			? Astro.url.pathname
+			? isNotFoundPath(Astro.url.pathname)
+				? ""
+				: Astro.url.pathname
 			: localizePath(option, alternate ?? "/"),
 		isCurrent,
 	};
