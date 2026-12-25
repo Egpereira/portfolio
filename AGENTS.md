@@ -17,13 +17,13 @@ Scripts are in `package.json`; [README.md](README.md) explains setup. What isn't
 
 - **Node version**: run commands on the version in `.nvmrc`. A shell may default to an older Node, where `pnpm` resolves to the wrong install; check `node -v` first.
 - **Dev server**: `pnpm dev` starts it in the background and returns. Use `pnpm astro dev status` to see it and `pnpm astro dev stop` to stop it; leave none running when you finish.
-- **Before calling work done**: `pnpm lint`, `pnpm check`, `pnpm test` and `pnpm build` all pass. The git hooks run the first three on push, but run them yourself first so failures surface while you still have context.
+- **Before calling work done**: `pnpm lint`, `pnpm check`, `pnpm test` and `pnpm build` all pass, and after changing pages or interactive components, `pnpm test:e2e` too. The git hooks run the first three on push, but run them yourself first so failures surface while you still have context.
 
 ## Interactive components and accessibility
 
 Interactive components follow [ADR-0007](docs/adr/0007-native-html-first-react-aria-where-it-falls-short.md): native HTML first, React Aria Components only where native elements fall short, with interaction rules and acceptance criteria from Magoo. The `magoo` MCP server (configured in `.mcp.json`) is a read-only copy of the Magoo library:
 
 - `search_components` finds a component by name or category; `get_component` returns its full guidance.
-- `get_acceptance_criteria` returns its Gherkin scenarios. Use them as the acceptance criteria and as the basis for its Playwright tests.
+- `get_acceptance_criteria` returns its Gherkin scenarios. Use them as the acceptance criteria and as the basis for its Playwright tests in `tests/e2e/`, citing the Magoo version.
 
 Magoo's content is in Brazilian Portuguese. Translate what you use into English for issues, code comments and test names. Before building or changing an interactive component, look it up in Magoo and say which version of the guidance you used.
