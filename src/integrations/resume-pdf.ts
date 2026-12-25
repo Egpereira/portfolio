@@ -20,6 +20,7 @@ async function printResume(browser: Browser, origin: string, lang: Language) {
 			format: lang === "en" ? "Letter" : "A4",
 			margin: { top: "12mm", bottom: "12mm", left: "14mm", right: "14mm" },
 			printBackground: false,
+			tagged: true,
 		});
 	} finally {
 		await page.close();
