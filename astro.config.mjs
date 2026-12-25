@@ -3,6 +3,7 @@ import { rename, rmdir } from "node:fs/promises";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
+import { buildChecks } from "./src/integrations/build-checks";
 import { resumePdf } from "./src/integrations/resume-pdf";
 import { socialImages } from "./src/integrations/social-images";
 
@@ -43,6 +44,7 @@ export default defineConfig({
 				},
 			},
 		},
+		buildChecks(),
 	],
 	i18n: {
 		defaultLocale: "en",
