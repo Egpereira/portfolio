@@ -84,6 +84,7 @@ tokens:
     --font-size-h3: Card and sub-section titles
     --font-size-lead: A page's opening paragraph
     --font-size-body: Running text; never below 1rem
+    --font-size-footer: The footer's links and copyright
     --font-size-small: Captions, metadata and footnotes only
     --border-width: Ink borders on cards, buttons and menus
     --border-width-thin: Borders on small details, such as tags
