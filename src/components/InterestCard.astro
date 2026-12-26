@@ -26,7 +26,7 @@ const Heading = `h${level}` as const;
 		.card {
 			position: relative;
 			isolation: isolate;
-			transition: transform var(--duration-medium) var(--ease-spring);
+			transition: transform var(--duration-long) var(--ease-out);
 		}
 
 		.art {
@@ -39,7 +39,7 @@ const Heading = `h${level}` as const;
 			border: var(--border-width) solid var(--color-border);
 			background-color: var(--color-tint);
 			color: var(--color-accent);
-			transition: transform var(--duration-medium) var(--ease-spring);
+			transition: transform var(--duration-long) var(--ease-out);
 		}
 
 		.content {
@@ -52,7 +52,7 @@ const Heading = `h${level}` as const;
 			border-radius: var(--radius-card);
 			background-color: var(--color-surface);
 			box-shadow: var(--shadow-card);
-			transition: box-shadow var(--duration-medium) var(--ease-out);
+			transition: box-shadow var(--duration-long) var(--ease-out);
 		}
 
 		.title {
@@ -65,8 +65,15 @@ const Heading = `h${level}` as const;
 		}
 
 		@media (hover: hover) {
+			.card:hover,
+			.card:hover .art {
+				transition-duration: var(--duration-medium);
+				transition-timing-function: var(--ease-spring);
+			}
+
 			.card:hover .content {
 				box-shadow: var(--shadow-card-hover);
+				transition-duration: var(--duration-medium);
 			}
 		}
 

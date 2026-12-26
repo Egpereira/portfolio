@@ -38,8 +38,8 @@ const href = localizePath(lang, `/projects/${project.id}/`);
 			background-color: var(--color-surface);
 			box-shadow: var(--shadow-card);
 			transition:
-				transform var(--duration-medium) var(--ease-spring),
-				box-shadow var(--duration-medium) var(--ease-out);
+				transform var(--duration-long) var(--ease-out),
+				box-shadow var(--duration-long) var(--ease-out);
 		}
 
 		.card:has(.link:focus-visible) {
@@ -77,6 +77,9 @@ const href = localizePath(lang, `/projects/${project.id}/`);
 		@media (hover: hover) {
 			.card:hover {
 				box-shadow: var(--shadow-card-hover);
+				transition:
+					transform var(--duration-medium) var(--ease-spring),
+					box-shadow var(--duration-medium) var(--ease-out);
 			}
 
 			.card:hover .link {
