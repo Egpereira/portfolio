@@ -8,7 +8,7 @@ interface Props {
 	project: Project;
 	lang: Language;
 	/** The title's heading level, so it fits under the page's own headings. */
-	level?: 2 | 3;
+	level?: 2 | 3 | 4;
 }
 
 const { project, lang, level = 2 } = Astro.props;

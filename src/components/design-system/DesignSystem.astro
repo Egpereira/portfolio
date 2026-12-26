@@ -1,0 +1,377 @@
+---
+import { getEntry } from "astro:content";
+import {
+	type DocumentedComponent,
+	documentedComponents,
+} from "../../content.config";
+import {
+	fontFamilies,
+	motionTokens,
+	shapeTokens,
+	spacingScale,
+	typeScale,
+} from "../../data/design-tokens";
+import { magooAuthor, magooHome } from "../../data/magoo";
+import { profile } from "../../data/profile";
+import { getProjects } from "../../data/projects";
+import { localizePath } from "../../i18n/routes";
+import { type Language, ui } from "../../i18n/ui";
+import ButtonLink from "../ButtonLink.astro";
+import Disclosure from "../Disclosure.astro";
+import EvidenceList from "../EvidenceList.astro";
+import ExternalLink from "../ExternalLink.astro";
+import InterestCard from "../InterestCard.astro";
+import ProjectCard from "../ProjectCard.astro";
+import Section from "../Section.astro";
+import SkillTags from "../SkillTags.astro";
+import ColourTable from "./ColourTable.astro";
+import ComponentDoc from "./ComponentDoc.astro";
+import ContrastTable from "./ContrastTable.astro";
+import MagooLinks from "./MagooLinks.astro";
+import TokenGroup from "./TokenGroup.astro";
+import TokenTable, { type Sample } from "./TokenTable.astro";
+
+interface Props {
+	lang: Language;
+}
+
+const { lang } = Astro.props;
+const file = `src/content/design-system/${lang.toLowerCase()}.yaml`;
+const entry = await getEntry("designSystem", lang.toLowerCase());
+if (!entry) throw new Error(`No design system content: add ${file}.`);
+const { labels, examples, tokens, components, magoo } = entry.data;
+const t = ui[lang];
+
+const [project] = await getProjects();
+const about = await getEntry("about", lang.toLowerCase());
+const [interest] = about?.data.offTheClock.items ?? [];
+if (!project || !interest) {
+	throw new Error(
+		"The design system page shows a real Project and interest: it needs at least one of each.",
+	);
+}
+
+const describeIn =
+	(record: Record<string, string>, kind: string) => (key: string) => {
+		const text = record[key];
+		if (!text)
+			throw new Error(`${file} doesn't say what the ${kind} ${key} is for.`);
+		return text;
+	};
+const describeToken = describeIn(tokens.uses, "token");
+const describePair = describeIn(tokens.pairs, "colour pair");
+
+const groups = ["colour", "type", "spacing", "shape", "motion"] as const;
+const componentIds = Object.keys(documentedComponents) as DocumentedComponent[];
+const shapeSample = (name: string): Sample | undefined =>
+	name.startsWith("--border-")
+		? { kind: "border" }
+		: name.startsWith("--shadow-")
+			? { kind: "shadow" }
+			: undefined;
+const doc = (id: DocumentedComponent) => ({
+	id,
+	doc: components.items[id],
+	labels,
+	lang,
+});
+const tableProps = { labels, sampleText: labels.sampleText };
+---
+
+<div class="design-system">
+	<header class="intro">
+		<h1 class="title">{entry.data.title}</h1>
+		<p class="lead">{entry.data.lead}</p>
+		{entry.data.intro.map((text) => <p>{text}</p>)}
+		<p>
+			{magoo.before}{" "}
+			<ExternalLink href={magooHome[lang]} lang={lang}>Magoo</ExternalLink>{magoo.by}{" "}
+			<ExternalLink href={magooAuthor.url} lang={lang}>
+				{magoo.authorLanguage ? `${magooAuthor.name} (${magoo.authorLanguage})` : magooAuthor.name}
+			</ExternalLink>.
+		</p>
+		<p>
+			{labels.code}{" "}
+			<ExternalLink href={`${profile.links.github}/portfolio`} lang={lang}>GitHub</ExternalLink>.
+		</p>
+	</header>
+
+	<nav class="toc" aria-labelledby="toc-title">
+		<h2 class="toc-title" id="toc-title">{labels.onThisPage}</h2>
+		<ul class="toc-groups">
+			<li class="toc-group">
+				<a class="toc-heading" id="toc-tokens" href="#tokens">{tokens.title}</a>
+				<ul class="toc-links" aria-labelledby="toc-tokens">
+					{groups.map((group) => <li class="toc-item"><a href={`#${group}`}>{tokens[group].title}</a></li>)}
+				</ul>
+			</li>
+			<li class="toc-group">
+				<a class="toc-heading" id="toc-components" href="#components">{components.title}</a>
+				<ul class="toc-links components" aria-labelledby="toc-components">
+					{
+						componentIds.map((id) => (
+							<li class="toc-item"><a href={`#component-${id}`}>{components.items[id].name}</a></li>
+						))
+					}
+				</ul>
+			</li>
+		</ul>
+	</nav>
+
+	<Section id="tokens" title={tokens.title}>
+		<div class="prose">{tokens.intro.map((text) => <p>{text}</p>)}</div>
+
+		<TokenGroup
+			id="colour"
+			{...tokens.colour}
+			lang={lang}
+			foundations={{ label: labels.foundations, pages: ["colorContrast"] }}
+		>
+			<ColourTable
+				id="colour-table"
+				caption={labels.colourTable}
+				labels={labels}
+				useFor={describeToken}
+			/>
+			<p class="prose">{tokens.colour.contrastIntro}</p>
+			<ContrastTable
+				id="contrast-table"
+				caption={tokens.colour.contrastTitle}
+				labels={labels}
+				useFor={describePair}
+				lang={lang}
+			/>
+		</TokenGroup>
+
+		<TokenGroup id="type" {...tokens.type} lang={lang}>
+			<TokenTable
+				id="family-table"
+				caption={labels.families}
+				{...tableProps}
+				rows={fontFamilies.map((name) => ({
+					name,
+					use: describeToken(name),
+					sample: { kind: "family" },
+				}))}
+			/>
+			<TokenTable
+				id="size-table"
+				caption={labels.sizes}
+				{...tableProps}
+				rows={typeScale.map(({ name, family }) => ({
+					name,
+					use: describeToken(name),
+					sample: { kind: "size", family },
+				}))}
+			/>
+		</TokenGroup>
+
+		<TokenGroup id="spacing" {...tokens.spacing} lang={lang}>
+			<TokenTable
+				id="spacing-table"
+				caption={labels.spacingTable}
+				{...tableProps}
+				rows={spacingScale.map((name) => ({ name, sample: { kind: "space" } }))}
+			/>
+		</TokenGroup>
+
+		<TokenGroup
+			id="shape"
+			{...tokens.shape}
+			lang={lang}
+			foundations={{ label: labels.foundations, pages: ["visibleFocus", "targetAreas"] }}
+		>
+			<TokenTable
+				id="shape-table"
+				caption={labels.shapeTable}
+				{...tableProps}
+				rows={shapeTokens.map((name) => {
+					const sample = shapeSample(name);
+					const row = { name, use: describeToken(name) };
+					return sample ? { ...row, sample } : row;
+				})}
+			/>
+		</TokenGroup>
+
+		<TokenGroup
+			id="motion"
+			{...tokens.motion}
+			lang={lang}
+			foundations={{ label: labels.foundations, pages: ["motionPreferences"] }}
+		>
+			<TokenTable
+				id="motion-table"
+				caption={labels.motionTable}
+				{...tableProps}
+				rows={motionTokens.map((name) => ({ name, use: describeToken(name) }))}
+			/>
+		</TokenGroup>
+	</Section>
+
+	<Section id="components" title={components.title}>
+		<div class="prose">
+			{components.intro.map((text) => <p>{text}</p>)}
+			<MagooLinks
+				label={labels.foundations}
+				pages={["statesFeedback"]}
+				lang={lang}
+			/>
+		</div>
+
+		<ComponentDoc {...doc("button-link")}>
+			<div class="row">
+				<ButtonLink href={`mailto:${profile.links.email}`}>{examples.getInTouch}</ButtonLink>
+				<ButtonLink href={localizePath(lang, "/projects/")} variant="secondary">
+					{examples.seeProjects}
+				</ButtonLink>
+				<ButtonLink href={t.resumePage.pdfFile} variant="secondary" newTab={lang}>
+					{examples.downloadPdf}
+				</ButtonLink>
+			</div>
+		</ComponentDoc>
+
+		<ComponentDoc {...doc("link")}>
+			<p><a href={localizePath(lang, "/about/")}>{examples.internalLink}</a></p>
+			<p>
+				<ExternalLink href={`${profile.links.github}/portfolio`} lang={lang}>
+					{examples.externalLink}
+				</ExternalLink>
+			</p>
+		</ComponentDoc>
+
+		<ComponentDoc {...doc("skip-link")} />
+		<ComponentDoc {...doc("caption-box")} />
+		<ComponentDoc {...doc("theme-toggle")} />
+		<ComponentDoc {...doc("language-menu")} />
+
+		<ComponentDoc {...doc("disclosure")}>
+			<Disclosure summary={examples.disclosureSummary}>
+				<p class="prose">{examples.disclosureText}</p>
+			</Disclosure>
+		</ComponentDoc>
+
+		<ComponentDoc {...doc("project-card")}>
+			<ul class="cards" role="list">
+				<ProjectCard project={project} lang={lang} level={4} />
+			</ul>
+		</ComponentDoc>
+
+		<ComponentDoc {...doc("interest-card")}>
+			<ul class="cards interests" role="list">
+				<InterestCard title={interest.title} icon={interest.icon} level={4}>
+					{interest.text}
+				</InterestCard>
+			</ul>
+		</ComponentDoc>
+
+		<ComponentDoc {...doc("skill-tags")}>
+			<SkillTags skills={project.data.skills} label={t.projectCard.skills} />
+		</ComponentDoc>
+
+		<ComponentDoc {...doc("evidence-list")}>
+			<EvidenceList evidence={project.data.evidence} lang={lang} />
+		</ComponentDoc>
+	</Section>
+</div>
+
+<style>
+	@layer components {
+		.design-system {
+			display: grid;
+			gap: var(--space-8);
+		}
+
+		.intro {
+			display: grid;
+			gap: var(--space-2);
+			max-inline-size: var(--measure);
+		}
+
+		.title {
+			font-size: var(--font-size-h1);
+		}
+
+		.lead {
+			font-size: var(--font-size-lead);
+		}
+
+		.prose {
+			display: grid;
+			gap: var(--space-2);
+			max-inline-size: var(--measure);
+		}
+
+		/* A panel with one column per section, so the page's two levels show at a glance. */
+		.toc {
+			display: grid;
+			gap: var(--space-3);
+			padding: var(--space-3);
+			border: var(--border-width) solid var(--color-border);
+			background-color: var(--color-surface);
+			box-shadow: var(--shadow-card);
+		}
+
+		.toc-title {
+			font-family: var(--font-heading-small);
+			font-size: var(--font-size-h3);
+		}
+
+		.toc-groups {
+			display: grid;
+			gap: var(--space-4);
+			padding: 0;
+			list-style: none;
+		}
+
+		@container page (width >= 40rem) {
+			.toc-groups {
+				grid-template-columns: 1fr 2fr;
+			}
+
+			.components {
+				columns: 2;
+				column-gap: var(--space-4);
+			}
+		}
+
+		.toc-group {
+			display: grid;
+			align-content: start;
+			gap: var(--space-1);
+		}
+
+		.toc-heading {
+			font-family: var(--font-heading-small);
+		}
+
+		.toc-links {
+			padding: 0;
+			list-style: none;
+		}
+
+		/* On each item rather than the list, so both columns of components get the rule. */
+		.toc-item {
+			padding-inline-start: var(--space-2);
+			border-inline-start: var(--border-width) solid var(--color-accent);
+			break-inside: avoid;
+		}
+
+		.row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: var(--space-3);
+		}
+
+		.cards {
+			display: grid;
+			inline-size: min(100%, 24rem);
+			padding: 0;
+			list-style: none;
+		}
+
+		/* Room for the icon that peeks above the card. */
+		.interests {
+			padding-block-start: var(--space-6);
+		}
+	}
+</style>

@@ -1,0 +1,33 @@
+---
+interface Props {
+	/** What opening it reveals, such as "The other 12 certifications and courses". */
+	summary: string;
+}
+
+const { summary } = Astro.props;
+---
+
+<details>
+	<summary class="summary">{summary}</summary>
+	<slot />
+</details>
+
+<style>
+	@layer components {
+		.summary {
+			min-block-size: var(--target-min);
+			margin-block-end: var(--space-2);
+			padding-block: var(--space-1);
+			font-weight: var(--font-weight-strong);
+			cursor: pointer;
+		}
+
+		@media (hover: hover) {
+			.summary:hover {
+				text-decoration: underline;
+				text-decoration-color: var(--color-accent);
+				text-decoration-thickness: var(--underline-thickness-hover);
+			}
+		}
+	}
+</style>

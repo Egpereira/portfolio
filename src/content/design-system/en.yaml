@@ -1,0 +1,289 @@
+title: Design system
+description: The design tokens and components of Eduardo Pereira's site, with their states and the accessibility guidance each one follows.
+lead: The tokens and components this site is built from, with the accessibility decisions behind each one.
+intro:
+  - Everything on this page is the real thing. The values are read from the same stylesheets the site uses, and the examples are the same components the other pages use, so this page can't drift from the site.
+magoo:
+  before: The components' interaction rules and acceptance criteria come from
+  by: ", an accessibility guidance library by"
+  authorLanguage: in Portuguese
+labels:
+  onThisPage: On this page
+  code: The code is on
+  token: Token
+  value: Value
+  use: Use
+  sample: Sample
+  light: Light
+  dark: Dark
+  pair: Pair
+  minimum: Minimum
+  "on": on
+  sampleText: Ink on paper
+  families: Families
+  sizes: Sizes
+  colourTable: Colour tokens in each theme
+  spacingTable: The spacing scale
+  shapeTable: Shape and size tokens
+  motionTable: Durations and easings
+  example: Example
+  states: States
+  accessibility: Accessibility
+  follows: Follows Magoo
+  foundations: Magoo foundations
+examples:
+  getInTouch: Get in touch
+  seeProjects: See the Projects
+  downloadPdf: Download the Résumé
+  internalLink: Read the About page
+  externalLink: See this site's code on GitHub
+  disclosureSummary: Why the halftone fades on long pages
+  disclosureText: Dots behind running text make it harder to read, so on pages with longer text the halftone fades to flat paper before the content starts.
+
+tokens:
+  title: Tokens
+  intro:
+    - Tokens come in two levels. Primitives hold raw values, such as a colour ramp or the type scale. Semantic tokens name a role and point at a primitive. Components only use semantic tokens, except for spacing, which they use directly.
+    - Each colour holds its light and dark value, so it follows the visitor's system setting or the theme toggle in the header. Under reduced motion, every duration becomes 0s. Under a request for more contrast, the halftone disappears.
+  colour:
+    title: Colour
+    intro:
+      - Paper, ink and one green. The swatches show each token in both themes, whichever theme this page is in.
+    contrastTitle: Contrast
+    contrastIntro: Every pair of colours the site draws together, with its contrast in each theme. Text needs 4.5:1 and other marks, such as borders and focus rings, need 3:1 (WCAG 2.2 AA). A unit test fails when a pair drops below its minimum.
+  type:
+    title: Type
+    intro:
+      - Atkinson Hyperlegible Next for running text, Dela Gothic One for large short titles, and Archivo Black for smaller titles, where Dela's wide letters would tire the eye. Headings are in sentence case, never all caps. Sizes are in rem, so they follow the visitor's default font size.
+  spacing:
+    title: Spacing
+    intro:
+      - An 8px grid. Each step is a multiple of 8px, and the half and quarter steps are only for tightly related items, such as an icon and its label.
+  shape:
+    title: Shape and size
+    intro:
+      - Square corners, ink borders and hard shadows with no blur. Focus rings meet WCAG 2.2's Focus Appearance (AAA), and controls aim for a 44px target (Target Size, AAA).
+  motion:
+    title: Motion
+    intro:
+      - A hover comes in quickly with a little spring and leaves more slowly. A press is instant, since a click is about as short as a transition. Icons turn more slowly than bars grow, because a sprung rotation at button speed reads as a jolt.
+  uses:
+    --color-bg: "Page background: the paper"
+    --color-surface: Cards, menus and secondary buttons
+    --color-text: Text, and through aliases, links, borders and shadows
+    --color-text-muted: Metadata, notes and secondary text
+    --color-accent: "The one accent: primary buttons, bars, rules and the focus ring"
+    --color-on-accent: Text on the accent
+    --color-tint: Tags, hovered menu options and icon tiles
+    --font-body: All running text, chosen for legibility
+    --font-heading: "Large, short titles: the hero, page titles and caption boxes"
+    --font-heading-small: Smaller, longer titles, such as card titles
+    --font-size-display: The hero on Home; grows with the viewport
+    --font-size-h1: Page titles
+    --font-size-h2: Section caption boxes
+    --font-size-h3: Card and sub-section titles
+    --font-size-lead: A page's opening paragraph
+    --font-size-body: Running text; never below 1rem
+    --font-size-small: Captions, metadata and footnotes only
+    --border-width: Ink borders on cards, buttons and menus
+    --border-width-thin: Borders on small details, such as tags
+    --shadow-button: Buttons at rest; pressing one moves it onto its shadow
+    --shadow-card: Cards and menus at rest
+    --shadow-card-hover: "Cards on hover: further out, and green"
+    --focus-width: Focus ring thickness
+    --focus-offset: Gap between an element and its focus ring
+    --focus-offset-raised: Focus ring gap that clears a button's shadow
+    --target-min: Smallest size of a button, nav link or control
+    --measure: Longest line of running text
+    --content-max: Widest the content column gets
+    --duration-short: Link underlines
+    --duration-medium: Hovering onto buttons and cards
+    --duration-long: Leaving a button's hover
+    --duration-hover-in: Header bars growing on hover
+    --duration-hover-out: Header bars shrinking back
+    --duration-icon-in: Header icons turning on hover
+    --duration-icon-out: Header icons turning back
+    --ease-out: Settling back, when a hover ends
+    --ease-spring: Springing in, when a hover starts
+  pairs:
+    body: Body text
+    surface: Text on cards, menus and buttons
+    muted: Metadata and notes
+    muted-surface: Secondary text on cards
+    tint: Skill tags and hovered menu options
+    caption: Section caption boxes
+    on-accent: Primary buttons and selected text
+    border: Ink borders and shadows
+    accent: Hover underlines, header bars and list rules
+    accent-tint: Icons behind the About page's cards
+    focus: Focus ring on the page
+    focus-surface: Focus ring inside menus
+    focus-tint: Focus ring on a hovered menu option
+
+components:
+  title: Components
+  intro:
+    - Interactive components are native HTML first, with at most a small script.
+    - Each component links to the Magoo pages it follows, and the end-to-end tests of the interactive ones cite them. Page layouts, such as the Résumé or a Project's deep dive, are built from these and aren't listed.
+  items:
+    button-link:
+      name: Button link
+      summary: A link styled as a button, for a page's main calls to action. Primary is green, secondary sits on the surface colour.
+      states:
+        - name: Rest
+          text: An ink border and a hard ink shadow, so it reads as raised.
+        - name: Hover
+          text: Lifts by half the depth of a press, springing in.
+        - name: Focus
+          text: The green ring, pushed out far enough to clear the shadow.
+        - name: Pressed
+          text: Moves onto its shadow, instantly.
+      accessibility:
+        - It takes the visitor somewhere, so it's a link, whatever it looks like. Buttons are kept for actions on the same page.
+        - At least 44px tall, with a label that names the destination.
+        - When it opens a new tab it shows an icon and says so in visually hidden text, "(opens in a new tab)".
+      magoo: [links]
+    link:
+      name: Link and external link
+      summary: Links inside text are underlined in the text colour. Links to other sites use the external link component.
+      states:
+        - name: Rest
+          text: A 2px underline in the text colour.
+        - name: Hover
+          text: The underline thickens and turns green.
+        - name: Focus
+          text: A 2px green ring with a 2px gap.
+      accessibility:
+        - Links are told apart from text by their underline, not by colour alone.
+        - An external link opens a new tab, shows the arrow icon, and adds "(external link, opens in a new tab)" in the page's language, hidden on screen but read by screen readers.
+        - The icon is hidden from assistive technology, since the text already says what it means.
+      magoo: [links]
+    skip-link:
+      name: Skip link
+      summary: The first stop on every page, which jumps past the header to the main content.
+      seeIt: Press Tab once on this page to see it.
+      states:
+        - name: Rest
+          text: Kept above the top of the page, out of sight.
+        - name: Focus
+          text: Slides into the top corner, on the surface colour with an ink border and the focus ring.
+      accessibility:
+        - It's a real link to the main element, so it works with any browser or assistive technology.
+        - It isn't hidden from screen readers, so their users can use it too.
+      magoo: [links, pageRegions]
+    caption-box:
+      name: Caption box
+      summary: A section title in a black box, like the narration boxes in a comic.
+      seeIt: Every section title on this page is one.
+      states:
+        - name: Rest
+          text: Paper-coloured text on an ink box, in Dela Gothic One.
+        - name: Print
+          text: Printers drop backgrounds, so on paper it becomes plain ink text.
+      accessibility:
+        - It's a real heading, and it names its section, so the section shows up in a screen reader's list of regions.
+        - Its colours swap with the theme and keep 4.5:1 in both.
+      magoo: [headings, pageRegions]
+    theme-toggle:
+      name: Theme toggle
+      summary: Switches between the light and dark themes and remembers the choice.
+      seeIt: It's the sun or moon button in the header.
+      states:
+        - name: Rest
+          text: The icon of the theme it switches to, a moon in the light theme and a sun in the dark one.
+        - name: Hover
+          text: A green bar grows from the centre underneath, and the icon turns.
+        - name: Focus
+          text: The green ring.
+        - name: Pressed
+          text: The bar thickens.
+      accessibility:
+        - A native button whose name says what it will do, "Activate dark mode" or "Activate light mode".
+        - A small script in the head applies the saved choice before the page first paints, so the other theme never flashes.
+        - Without JavaScript it can't work, so it's hidden, and the page follows the system setting.
+        - The button is 44 by 44px.
+      magoo: [button]
+    language-menu:
+      name: Language menu
+      summary: A button that opens a list of links to this page in each language.
+      seeIt: It's the button with the language code in the header.
+      states:
+        - name: Rest
+          text: A translate icon, the current language's code and a caret.
+        - name: Hover
+          text: The green bar grows, the icon tilts and the caret nudges down.
+        - name: Open
+          text: The bar stays, the caret flips, and the list opens below with a check next to the current language.
+        - name: Focus
+          text: The green ring on the button, and inside the edge of each option.
+      accessibility:
+        - It's site navigation, so it's a nav named "Language" with plain links, not an ARIA menu. Tab moves through the links.
+        - The button uses the popover attribute, so the browser reports whether the list is open. Escape closes it and returns focus to the button, and tabbing out of it closes it too.
+        - The current language is marked as the current page, and each option is marked with its own language, so screen readers pronounce it correctly.
+        - When a page has no translation, the other option says it goes to that language's home page.
+      magoo: [menu, button]
+    disclosure:
+      name: Disclosure
+      summary: Hides extra content behind a summary that says what it holds. The About page uses it for the longer list of certifications.
+      states:
+        - name: Closed
+          text: The summary in bold, with the browser's own marker.
+        - name: Hover
+          text: A thick green underline.
+        - name: Focus
+          text: The green ring.
+        - name: Open
+          text: The marker turns and the content follows the summary.
+      accessibility:
+        - It's the native details and summary elements, so the browser reports whether it's open, and Enter or Space opens and closes it.
+        - While it's closed, the links inside are skipped by Tab.
+        - The summary says what's inside, such as how many certifications it holds.
+      magoo: [details]
+    project-card:
+      name: Project card
+      summary: A Project's title, outcome, impact and skills, linking to its deep dive.
+      states:
+        - name: Rest
+          text: A panel on the surface colour, with an ink border and a hard shadow.
+        - name: Hover
+          text: Lifts and tilts by one degree, its shadow grows and turns green, and the title's underline thickens. Without motion it doesn't move.
+        - name: Focus
+          text: The ring goes around the whole card.
+      accessibility:
+        - The title's link stretches over the whole card, so the card is one Tab stop with a clear name, not a string of "read more" links.
+        - The title's heading level is set by the page, so it fits under the page's own headings.
+        - Cards sit in a list, so screen readers announce how many there are.
+      magoo: [cards]
+    interest-card:
+      name: Interest card
+      summary: An interest from the About page's "Off the clock" section, with a duotone icon peeking out from behind it.
+      states:
+        - name: Rest
+          text: A panel like the Project card, with the icon tile behind its top edge.
+        - name: Hover
+          text: Lifts and tilts, its shadow turns green, and the icon rises and turns. Without motion only the shadow changes.
+      accessibility:
+        - It has no link or button, so it isn't a Tab stop. Hover only decorates it.
+        - The icon is decorative and hidden from assistive technology. Its meaning is in the title.
+      magoo: [cards]
+    skill-tags:
+      name: Skill tags
+      summary: The skills a Project or role used, as small tags.
+      states:
+        - name: Rest
+          text: Bold small text on the tint, with a thin ink border. Tags are static.
+      accessibility:
+        - Tags only inform, so they're plain text, not buttons, and aren't Tab stops. Long names wrap instead of being cut off.
+        - A list named "Skills", so screen readers announce what it is and how many items it has.
+        - Lists without bullets keep role="list", because Safari drops list semantics from unstyled lists.
+      magoo: [chipsTags, lists]
+    evidence-list:
+      name: Evidence list
+      summary: The evidence behind a Project, each piece labelled with its kind, such as a demo, code or tests.
+      states:
+        - name: Rest
+          text: A green rule along the start of each item, with its kind in small muted text above.
+      accessibility:
+        - Evidence that can't be linked, such as a private repository, stays plain text rather than a link that goes nowhere.
+        - Links to other sites use the external link component and say they open a new tab.
+      magoo: [lists, links]

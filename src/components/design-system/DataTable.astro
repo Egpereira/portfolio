@@ -1,0 +1,61 @@
+---
+interface Props {
+	id: string;
+	caption: string;
+}
+
+const { id, caption } = Astro.props;
+---
+
+<!-- tabindex and a name let keyboard users scroll a table wider than the screen. -->
+<div class="scroller" role="region" aria-labelledby={id} tabindex="0">
+	<table class="table">
+		<caption class="caption" id={id}>{caption}</caption>
+		<slot />
+	</table>
+</div>
+
+<style>
+	@layer components {
+		.scroller {
+			max-inline-size: 100%;
+			overflow-x: auto;
+		}
+
+		/* Narrow screens scroll the table rather than crushing its columns; data tables are exempt from reflow (WCAG 1.4.10). */
+		.table {
+			inline-size: 100%;
+			min-inline-size: 40rem;
+			border-collapse: collapse;
+		}
+
+		.caption {
+			padding-block-end: var(--space-1);
+			font-weight: var(--font-weight-strong);
+			text-align: start;
+		}
+
+		/* The rows come through the slot, so their classes are styled from here. */
+		.table :global(:is(.head, .cell)) {
+			padding: var(--space-1) var(--space-2) var(--space-1) 0;
+			border-block-end: var(--border-width-thin) solid var(--color-border);
+			text-align: start;
+			vertical-align: top;
+		}
+
+		.table :global(.head) {
+			font-size: var(--font-size-small);
+		}
+
+		.table :global(.name) {
+			font-weight: var(--font-weight-strong);
+			white-space: nowrap;
+		}
+
+		.table :global(.note) {
+			display: block;
+			color: var(--color-text-muted);
+			font-size: var(--font-size-small);
+		}
+	}
+</style>

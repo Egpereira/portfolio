@@ -1,0 +1,20 @@
+---
+import { getEntry } from "astro:content";
+import DesignSystem from "../../components/design-system/DesignSystem.astro";
+import { profile } from "../../data/profile";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const entry = await getEntry("designSystem", "pt-br");
+if (!entry) throw new Error("Add src/content/design-system/pt-br.yaml.");
+const { title, description } = entry.data;
+---
+
+<BaseLayout
+	title={`${title}, ${profile.name}`}
+	description={description}
+	heading={title}
+	lang="pt-BR"
+	alternate="/design-system/"
+>
+	<DesignSystem lang="pt-BR" />
+</BaseLayout>

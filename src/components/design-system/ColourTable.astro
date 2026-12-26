@@ -1,0 +1,87 @@
+---
+import {
+	colourTokens,
+	resolveToken,
+	type Scheme,
+} from "../../data/design-tokens";
+import DataTable from "./DataTable.astro";
+
+interface Props {
+	id: string;
+	caption: string;
+	labels: { token: string; use: string; light: string; dark: string };
+	/** What a token is for, in the page's language. */
+	useFor: (name: string) => string;
+}
+
+const { id, caption, labels, useFor } = Astro.props;
+const schemes: Scheme[] = ["light", "dark"];
+const rows = colourTokens.map((name) => ({
+	name,
+	use: useFor(name),
+	values: schemes.map((scheme) => {
+		const { chain, value } = resolveToken(name, scheme);
+		return { scheme, value, primitive: chain.at(-1) };
+	}),
+}));
+---
+
+<DataTable id={id} caption={caption}>
+	<thead>
+		<tr>
+			<th class="head" scope="col">{labels.token}</th>
+			<th class="head" scope="col">{labels.use}</th>
+			<th class="head" scope="col">{labels.light}</th>
+			<th class="head" scope="col">{labels.dark}</th>
+		</tr>
+	</thead>
+	<tbody>
+		{
+			rows.map((row) => (
+				<tr>
+					<th class="cell name" scope="row">
+						<code>{row.name}</code>
+					</th>
+					<td class="cell">{row.use}</td>
+					{row.values.map(({ scheme, value, primitive }) => (
+						<td class="cell">
+							<span class="frame">
+								<span class:list={["swatch", scheme]} style={`--token: var(${row.name})`} />
+							</span>
+							<code>{value}</code>
+							<span class="note">{primitive}</span>
+						</td>
+					))}
+				</tr>
+			))
+		}
+	</tbody>
+</DataTable>
+
+<style>
+	@layer components {
+		/* The frame stays in the page's theme, so its border shows whatever colour the swatch is. */
+		.frame {
+			display: block;
+			inline-size: var(--space-8);
+			margin-block-end: var(--space-half);
+			border: var(--border-width-thin) solid var(--color-border);
+		}
+
+		/* light-dark() resolves against the element's own color-scheme, so each swatch shows one theme. */
+		.swatch {
+			display: block;
+			block-size: var(--space-5);
+			background-color: var(--token);
+		}
+
+		.light {
+			color-scheme: light;
+		}
+
+		.dark {
+			color-scheme: dark;
+		}
+
+	}
+</style>

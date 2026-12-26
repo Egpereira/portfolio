@@ -8,6 +8,7 @@ const paths = [
 	"/projects/accessibility-examples/",
 	"/about/",
 	"/resume/",
+	"/design-system/",
 ];
 
 module.exports = {

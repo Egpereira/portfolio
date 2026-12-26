@@ -1,0 +1,288 @@
+title: Design system
+description: Os tokens de design e os componentes do site de Eduardo Pereira, com seus estados e as orientações de acessibilidade que cada um segue.
+lead: Os tokens e componentes com que este site é construído, com as decisões de acessibilidade por trás de cada um.
+intro:
+  - Tudo nesta página é real. Os valores são lidos das mesmas folhas de estilo que o site usa, e os exemplos são os mesmos componentes das outras páginas, então esta página não tem como ficar diferente do site.
+magoo:
+  before: As regras de interação e os critérios de aceite dos componentes vêm do
+  by: ", uma biblioteca de orientações de acessibilidade de"
+labels:
+  onThisPage: Nesta página
+  code: O código está no
+  token: Token
+  value: Valor
+  use: Uso
+  sample: Amostra
+  light: Claro
+  dark: Escuro
+  pair: Par
+  minimum: Mínimo
+  "on": sobre
+  sampleText: Tinta no papel
+  families: Famílias
+  sizes: Tamanhos
+  colourTable: Tokens de cor em cada tema
+  spacingTable: A escala de espaçamento
+  shapeTable: Tokens de forma e tamanho
+  motionTable: Durações e curvas de animação
+  example: Exemplo
+  states: Estados
+  accessibility: Acessibilidade
+  follows: Segue o Magoo
+  foundations: Fundamentos do Magoo
+examples:
+  getInTouch: Entre em contato
+  seeProjects: Ver os projetos
+  downloadPdf: Baixar o currículo
+  internalLink: Ler a página Sobre
+  externalLink: Ver o código deste site no GitHub
+  disclosureSummary: Por que o pontilhado some nas páginas longas
+  disclosureText: Pontos atrás de um texto corrido dificultam a leitura, então, nas páginas com mais texto, o pontilhado se dissolve em papel liso antes de o conteúdo começar.
+
+tokens:
+  title: Tokens
+  intro:
+    - Os tokens têm dois níveis. Os primitivos guardam valores brutos, como uma escala de cores ou a escala tipográfica. Os semânticos dão nome a um papel e apontam para um primitivo. Os componentes usam só tokens semânticos, exceto o espaçamento, que usam direto.
+    - Cada cor guarda seu valor claro e escuro, então acompanha a configuração do sistema de quem visita ou o botão de tema no cabeçalho. Com movimento reduzido, toda duração vira 0s. Com um pedido de mais contraste, o pontilhado desaparece.
+  colour:
+    title: Cor
+    intro:
+      - Papel, tinta e um verde. As amostras mostram cada token nos dois temas, seja qual for o tema desta página.
+    contrastTitle: Contraste
+    contrastIntro: Todo par de cores que o site usa junto, com seu contraste em cada tema. Texto precisa de 4,5:1, e outras marcas, como bordas e anéis de foco, precisam de 3:1 (WCAG 2.2 AA). Um teste unitário falha quando um par fica abaixo do mínimo.
+  type:
+    title: Tipografia
+    intro:
+      - Atkinson Hyperlegible Next para o texto corrido, Dela Gothic One para títulos grandes e curtos, e Archivo Black para títulos menores, onde as letras largas da Dela cansariam a vista. Títulos usam maiúscula só no início, nunca tudo em maiúsculas. Os tamanhos são em rem, então acompanham o tamanho de fonte padrão de quem visita.
+  spacing:
+    title: Espaçamento
+    intro:
+      - Uma grade de 8px. Cada passo é um múltiplo de 8px, e os passos de metade e de um quarto são só para itens muito ligados, como um ícone e seu rótulo.
+  shape:
+    title: Forma e tamanho
+    intro:
+      - Cantos retos, bordas de tinta e sombras duras, sem desfoque. Os anéis de foco atendem ao critério Focus Appearance da WCAG 2.2 (AAA), e os controles buscam uma área de 44px (Target Size, AAA).
+  motion:
+    title: Movimento
+    intro:
+      - O hover entra rápido, com um leve efeito de mola, e sai mais devagar. O clique é instantâneo, já que dura mais ou menos o mesmo que uma transição. Ícones giram mais devagar do que as barras crescem, porque uma rotação com mola na velocidade de um botão parece um tranco.
+  uses:
+    --color-bg: "Fundo da página: o papel"
+    --color-surface: Cards, menus e botões secundários
+    --color-text: Texto e, por meio de apelidos, links, bordas e sombras
+    --color-text-muted: Metadados, notas e texto secundário
+    --color-accent: "O único destaque: botões primários, barras, linhas e o anel de foco"
+    --color-on-accent: Texto sobre o destaque
+    --color-tint: Etiquetas, opções de menu sob o mouse e fundos de ícones
+    --font-body: Todo o texto corrido, escolhida pela legibilidade
+    --font-heading: "Títulos grandes e curtos: o destaque da página inicial, os títulos de página e as caixas de legenda"
+    --font-heading-small: Títulos menores e mais longos, como os dos cards
+    --font-size-display: O destaque da página inicial; cresce com a janela
+    --font-size-h1: Títulos de página
+    --font-size-h2: Caixas de legenda das seções
+    --font-size-h3: Títulos de cards e subseções
+    --font-size-lead: O parágrafo de abertura de uma página
+    --font-size-body: Texto corrido; nunca abaixo de 1rem
+    --font-size-small: Só legendas, metadados e notas de rodapé
+    --border-width: Bordas de tinta em cards, botões e menus
+    --border-width-thin: Bordas em detalhes pequenos, como etiquetas
+    --shadow-button: Botões em repouso; ao clicar, o botão desce sobre a sombra
+    --shadow-card: Cards e menus em repouso
+    --shadow-card-hover: "Cards sob o mouse: mais afastada, e verde"
+    --focus-width: Espessura do anel de foco
+    --focus-offset: Espaço entre um elemento e seu anel de foco
+    --focus-offset-raised: Espaço do anel de foco que passa da sombra de um botão
+    --target-min: Menor tamanho de um botão, link de navegação ou controle
+    --measure: Maior linha de texto corrido
+    --content-max: Maior largura da coluna de conteúdo
+    --duration-short: Sublinhados de links
+    --duration-medium: Entrada do hover em botões e cards
+    --duration-long: Saída do hover de um botão
+    --duration-hover-in: Barras do cabeçalho crescendo no hover
+    --duration-hover-out: Barras do cabeçalho voltando
+    --duration-icon-in: Ícones do cabeçalho girando no hover
+    --duration-icon-out: Ícones do cabeçalho voltando
+    --ease-out: A volta, quando o hover termina
+    --ease-spring: A mola, quando o hover começa
+  pairs:
+    body: Texto corrido
+    surface: Texto em cards, menus e botões
+    muted: Metadados e notas
+    muted-surface: Texto secundário em cards
+    tint: Etiquetas de habilidades e opções de menu sob o mouse
+    caption: Caixas de legenda das seções
+    on-accent: Botões primários e texto selecionado
+    border: Bordas e sombras de tinta
+    accent: Sublinhados no hover, barras do cabeçalho e linhas de listas
+    accent-tint: Ícones atrás dos cards da página Sobre
+    focus: Anel de foco na página
+    focus-surface: Anel de foco dentro de menus
+    focus-tint: Anel de foco numa opção de menu sob o mouse
+
+components:
+  title: Componentes
+  intro:
+    - Componentes interativos usam HTML nativo primeiro, com no máximo um script pequeno.
+    - Cada componente traz links para as páginas do Magoo que segue, e os testes de ponta a ponta dos interativos as citam. Layouts de página, como o currículo ou o aprofundamento de um projeto, são montados com estes componentes e não aparecem aqui.
+  items:
+    button-link:
+      name: Link com cara de botão
+      summary: Um link com aparência de botão, para as principais chamadas para ação de uma página. O primário é verde, o secundário fica sobre a cor de superfície.
+      states:
+        - name: Repouso
+          text: Uma borda de tinta e uma sombra dura de tinta, para parecer em relevo.
+        - name: Hover
+          text: Sobe metade da profundidade de um clique, com efeito de mola.
+        - name: Foco
+          text: O anel verde, afastado o bastante para passar da sombra.
+        - name: Pressionado
+          text: Desce sobre a sombra, na hora.
+      accessibility:
+        - Leva quem visita a outro lugar, então é um link, seja qual for a aparência. Botões ficam para ações na mesma página.
+        - Tem pelo menos 44px de altura e um rótulo que diz o destino.
+        - Quando abre uma nova aba, mostra um ícone e avisa num texto visualmente oculto, "(abre em uma nova aba)".
+      magoo: [links]
+    link:
+      name: Link e link externo
+      summary: Links no meio do texto são sublinhados na cor do texto. Links para outros sites usam o componente de link externo.
+      states:
+        - name: Repouso
+          text: Um sublinhado de 2px na cor do texto.
+        - name: Hover
+          text: O sublinhado engrossa e fica verde.
+        - name: Foco
+          text: Um anel verde de 2px, com 2px de espaço.
+      accessibility:
+        - Links se diferenciam do texto pelo sublinhado, não só pela cor.
+        - Um link externo abre uma nova aba, mostra o ícone de seta e acrescenta "(link externo, abre em uma nova aba)" no idioma da página, oculto na tela, mas lido pelos leitores de tela.
+        - O ícone fica oculto para tecnologias assistivas, já que o texto diz o que ele significa.
+      magoo: [links]
+    skip-link:
+      name: Link para pular o cabeçalho
+      summary: A primeira parada de toda página, que pula o cabeçalho e vai direto ao conteúdo principal.
+      seeIt: Aperte Tab uma vez nesta página para vê-lo.
+      states:
+        - name: Repouso
+          text: Fica acima do topo da página, fora da vista.
+        - name: Foco
+          text: Desliza para o canto superior, sobre a cor de superfície, com borda de tinta e o anel de foco.
+      accessibility:
+        - É um link de verdade para o elemento main, então funciona em qualquer navegador ou tecnologia assistiva.
+        - Não fica oculto para leitores de tela, então quem os usa também pode usá-lo.
+      magoo: [links, pageRegions]
+    caption-box:
+      name: Caixa de legenda
+      summary: O título de uma seção numa caixa preta, como as caixas de narração de um quadrinho.
+      seeIt: Todo título de seção desta página é uma.
+      states:
+        - name: Repouso
+          text: Texto na cor do papel sobre uma caixa de tinta, em Dela Gothic One.
+        - name: Impressão
+          text: Impressoras descartam fundos, então no papel ela vira um texto simples em tinta.
+      accessibility:
+        - É um título de verdade e dá nome à sua seção, então a seção aparece na lista de regiões do leitor de tela.
+        - As cores trocam com o tema e mantêm 4,5:1 nos dois.
+      magoo: [headings, pageRegions]
+    theme-toggle:
+      name: Botão de tema
+      summary: Alterna entre o tema claro e o escuro e lembra a escolha.
+      seeIt: É o botão de sol ou lua no cabeçalho.
+      states:
+        - name: Repouso
+          text: O ícone do tema para o qual ele troca, uma lua no tema claro e um sol no escuro.
+        - name: Hover
+          text: Uma barra verde cresce a partir do centro, por baixo, e o ícone gira.
+        - name: Foco
+          text: O anel verde.
+        - name: Pressionado
+          text: A barra engrossa.
+      accessibility:
+        - Um botão nativo cujo nome diz o que ele vai fazer, "Ativar modo escuro" ou "Ativar modo claro".
+        - Um script pequeno no head aplica a escolha salva antes da primeira pintura da página, então o outro tema nunca pisca.
+        - Sem JavaScript ele não funciona, então fica oculto, e a página segue a configuração do sistema.
+        - O botão tem 44 por 44px.
+      magoo: [button]
+    language-menu:
+      name: Menu de idioma
+      summary: Um botão que abre uma lista de links para esta página em cada idioma.
+      seeIt: É o botão com o código do idioma no cabeçalho.
+      states:
+        - name: Repouso
+          text: Um ícone de tradução, o código do idioma atual e uma seta.
+        - name: Hover
+          text: A barra verde cresce, o ícone inclina e a seta desce um pouco.
+        - name: Aberto
+          text: A barra fica, a seta vira, e a lista abre embaixo, com um visto ao lado do idioma atual.
+        - name: Foco
+          text: O anel verde no botão, e por dentro da borda de cada opção.
+      accessibility:
+        - É navegação do site, então é um nav chamado "Idioma" com links comuns, não um menu ARIA. Tab percorre os links.
+        - O botão usa o atributo popover, então o navegador informa se a lista está aberta. Esc fecha a lista e devolve o foco ao botão, e sair dela com Tab também a fecha.
+        - O idioma atual é marcado como a página atual, e cada opção é marcada com seu próprio idioma, para que leitores de tela a pronunciem certo.
+        - Quando uma página não tem tradução, a outra opção avisa que leva à página inicial daquele idioma.
+      magoo: [menu, button]
+    disclosure:
+      name: Divulgação progressiva
+      summary: Esconde conteúdo extra atrás de um resumo que diz o que há dentro. A página Sobre o usa para a lista mais longa de certificações.
+      states:
+        - name: Fechado
+          text: O resumo em negrito, com o marcador do próprio navegador.
+        - name: Hover
+          text: Um sublinhado verde grosso.
+        - name: Foco
+          text: O anel verde.
+        - name: Aberto
+          text: O marcador gira e o conteúdo vem logo depois do resumo.
+      accessibility:
+        - São os elementos nativos details e summary, então o navegador informa se está aberto, e Enter ou Espaço abre e fecha.
+        - Enquanto está fechado, Tab pula os links de dentro.
+        - O resumo diz o que há dentro, como quantas certificações ele guarda.
+      magoo: [details]
+    project-card:
+      name: Card de projeto
+      summary: O título, o resultado, o impacto e as habilidades de um projeto, com link para o aprofundamento.
+      states:
+        - name: Repouso
+          text: Um painel na cor de superfície, com borda de tinta e sombra dura.
+        - name: Hover
+          text: Sobe e inclina um grau, a sombra cresce e fica verde, e o sublinhado do título engrossa. Sem movimento, ele não se mexe.
+        - name: Foco
+          text: O anel envolve o card inteiro.
+      accessibility:
+        - O link do título cobre o card inteiro, então o card é uma única parada de Tab com um nome claro, e não uma série de links "leia mais".
+        - O nível do título é definido pela página, para se encaixar nos títulos dela.
+        - Os cards ficam numa lista, então leitores de tela anunciam quantos são.
+      magoo: [cards]
+    interest-card:
+      name: Card de interesse
+      summary: Um interesse da seção "Fora do expediente" da página Sobre, com um ícone em duotone espiando por trás.
+      states:
+        - name: Repouso
+          text: Um painel como o card de projeto, com o fundo do ícone atrás da borda de cima.
+        - name: Hover
+          text: Sobe e inclina, a sombra fica verde, e o ícone sobe e gira. Sem movimento, só a sombra muda.
+      accessibility:
+        - Não tem link nem botão, então não é uma parada de Tab. O hover é só decoração.
+        - O ícone é decorativo e fica oculto para tecnologias assistivas. O significado está no título.
+      magoo: [cards]
+    skill-tags:
+      name: Etiquetas de habilidades
+      summary: As habilidades que um projeto ou cargo usou, como etiquetas pequenas.
+      states:
+        - name: Repouso
+          text: Texto pequeno em negrito sobre o tom verde claro, com uma borda fina de tinta. As etiquetas são estáticas.
+      accessibility:
+        - As etiquetas só informam, então são texto simples, não botões, e não são paradas de Tab. Nomes longos quebram a linha em vez de serem cortados.
+        - Uma lista chamada "Habilidades", para que leitores de tela anunciem o que ela é e quantos itens tem.
+        - Listas sem marcadores mantêm role="list", porque o Safari tira a semântica de lista de listas sem estilo.
+      magoo: [chipsTags, lists]
+    evidence-list:
+      name: Lista de evidências
+      summary: As evidências de um projeto, cada uma com seu tipo, como uma demo, código ou testes.
+      states:
+        - name: Repouso
+          text: Uma linha verde no início de cada item, com o tipo em texto pequeno e discreto acima.
+      accessibility:
+        - Uma evidência que não pode ter link, como um repositório privado, fica como texto simples, e não como um link que não leva a lugar nenhum.
+        - Links para outros sites usam o componente de link externo e avisam que abrem uma nova aba.
+      magoo: [lists, links]

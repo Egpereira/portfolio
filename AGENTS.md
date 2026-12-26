@@ -26,4 +26,4 @@ Interactive components follow [ADR-0007](docs/adr/0007-native-html-first-react-a
 - `search_components` finds a component by name or category; `get_component` returns its full guidance.
 - `get_acceptance_criteria` returns its Gherkin scenarios. Use them as the acceptance criteria and as the basis for its Playwright tests in `tests/e2e/`, citing the Magoo version.
 
-Magoo's content is in Brazilian Portuguese. Translate what you use into English for issues, code comments and test names. Before building or changing an interactive component, look it up in Magoo and say which version of the guidance you used.
+Magoo's content is in Brazilian Portuguese. Translate what you use into English for issues, code comments and test names. Before building or changing an interactive component, look it up in Magoo and say which version of the guidance you used. Every reusable component is documented on `/design-system/`; [docs/styling.md](docs/styling.md) says what to update there.
