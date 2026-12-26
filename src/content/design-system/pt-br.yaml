@@ -83,6 +83,7 @@ tokens:
     --font-size-h3: Títulos de cards e subseções
     --font-size-lead: O parágrafo de abertura de uma página
     --font-size-body: Texto corrido; nunca abaixo de 1rem
+    --font-size-footer: Os links e o copyright do rodapé
     --font-size-small: Só legendas, metadados e notas de rodapé
     --border-width: Bordas de tinta em cards, botões e menus
     --border-width-thin: Bordas em detalhes pequenos, como etiquetas

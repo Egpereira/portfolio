@@ -228,6 +228,7 @@ export const typeScale = [
 	{ name: "--font-size-h3", family: "--font-heading-small" },
 	{ name: "--font-size-lead", family: "--font-body" },
 	{ name: "--font-size-body", family: "--font-body" },
+	{ name: "--font-size-footer", family: "--font-body" },
 	{ name: "--font-size-small", family: "--font-body" },
 ];
 

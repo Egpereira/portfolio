@@ -29,6 +29,7 @@
 		--font-weight-strong: var(--weight-bold);
 		--font-size-small: var(--text-sm);
 		--font-size-body: var(--text-md);
+		--font-size-footer: var(--text-base);
 		--font-size-lead: var(--text-lg);
 		--font-size-h3: var(--text-xl);
 		--font-size-h2: var(--text-2xl);
