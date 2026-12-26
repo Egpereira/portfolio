@@ -38,6 +38,13 @@
 	}
 
 	p,
+	li,
+	dt,
+	dd,
+	blockquote,
+	figcaption,
+	caption,
+	summary,
 	h1,
 	h2,
 	h3,
@@ -47,7 +54,14 @@
 		overflow-wrap: break-word;
 	}
 
-	p {
+	p,
+	li,
+	dt,
+	dd,
+	blockquote,
+	figcaption,
+	caption,
+	summary {
 		text-wrap: pretty;
 	}
 
