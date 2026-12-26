@@ -2,7 +2,7 @@
 	"mcpServers": {
 		"magoo": {
 			"command": "npx",
-			"args": ["-y", "@acessibilidade/magoo-mcp@1.7.0"]
+			"args": ["-y", "@acessibilidade/magoo-mcp@1.9.0"]
 		}
 	}
 }
