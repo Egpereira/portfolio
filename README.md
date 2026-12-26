@@ -24,7 +24,7 @@ The other scripts (build, type-check, lint, format) are listed in `package.json`
 | Command | What it checks | When it runs |
 | --- | --- | --- |
 | `pnpm test` | Unit tests (Vitest) for the logic in `src/`, in `*.test.ts` files next to the code | on push and in CI |
-| `pnpm test:e2e` | Journeys through the built site in Chromium, Firefox and WebKit (navigation, language menu, theme toggle, disclosure, 404), and axe on every page in both themes; see `playwright.config.ts` and `tests/e2e/` | in CI |
+| `pnpm test:e2e` | Journeys through the built site in Chromium, Firefox and WebKit (navigation, language menu, theme toggle, disclosure, 404, the design system's swatches), and axe on every page in both themes; see `playwright.config.ts` and `tests/e2e/` | in CI |
 | `pnpm test:lighthouse` | Performance, accessibility, best practices and SEO budgets on the main English pages; see `lighthouserc.cjs` | in CI |
 
 Run `pnpm build` before the last two: they serve `dist/` with `wrangler dev`, the way Cloudflare does. Install their browsers once with `pnpm exec playwright install chromium firefox webkit`. Browsers can be dropped from `playwright.config.ts` if CI gets too slow.

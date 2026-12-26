@@ -1,0 +1,28 @@
+---
+import { type MagooPage, magooPages, magooUrl } from "../../data/magoo";
+import type { Language } from "../../i18n/ui";
+import ExternalLink from "../ExternalLink.astro";
+
+interface Props {
+	/** Leads the line, such as "Follows Magoo 1.9.0". */
+	label: string;
+	pages: readonly MagooPage[];
+	lang: Language;
+}
+
+const { label, pages, lang } = Astro.props;
+---
+
+<p>
+	{`${label}: `}
+	{
+		pages.map((page, index) => (
+			<>
+				{index > 0 && ", "}
+				<ExternalLink href={magooUrl(page, lang)} lang={lang}>
+					{magooPages[page][lang].name}
+				</ExternalLink>
+			</>
+		))
+	}
+</p>

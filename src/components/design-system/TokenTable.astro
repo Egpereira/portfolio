@@ -1,0 +1,114 @@
+---
+import { resolveToken } from "../../data/design-tokens";
+import DataTable from "./DataTable.astro";
+
+/** What the sample column draws with the token. */
+export type Sample =
+	| { kind: "family" }
+	| { kind: "size"; family: string }
+	| { kind: "space" }
+	| { kind: "border" }
+	| { kind: "shadow" };
+
+interface Props {
+	id: string;
+	caption: string;
+	labels: { token: string; value: string; use: string; sample: string };
+	sampleText: string;
+	rows: { name: string; use?: string; sample?: Sample }[];
+}
+
+const { id, caption, labels, sampleText, rows } = Astro.props;
+const hasUse = rows.some((row) => row.use);
+const hasSample = rows.some((row) => row.sample);
+/** At the browser's default 16px root size, which is what the 8px grid is counted in. */
+const pixels = (value: string) => {
+	const rem = /^(\d*\.?\d+)rem$/.exec(value)?.[1];
+	return rem ? `${Number(rem) * 16}px` : undefined;
+};
+const resolved = rows.map((row) => {
+	const { chain, value } = resolveToken(row.name);
+	const note = [chain.slice(1).join(" → "), pixels(value)].filter(Boolean);
+	return { ...row, value, note: note.join(" · ") };
+});
+---
+
+<DataTable id={id} caption={caption}>
+	<thead>
+		<tr>
+			<th class="head" scope="col">{labels.token}</th>
+			<th class="head" scope="col">{labels.value}</th>
+			{hasUse && <th class="head" scope="col">{labels.use}</th>}
+			{hasSample && <th class="head" scope="col">{labels.sample}</th>}
+		</tr>
+	</thead>
+	<tbody>
+		{
+			resolved.map((row) => (
+				<tr>
+					<th class="cell name" scope="row">
+						<code>{row.name}</code>
+					</th>
+					<td class="cell">
+						<code>{row.value}</code>
+						{row.note && <span class="note">{row.note}</span>}
+					</td>
+					{hasUse && <td class="cell">{row.use}</td>}
+					{hasSample && (
+						<td class="cell" style={`--token: var(${row.name})`}>
+							{row.sample?.kind === "family" && <span class="family">{sampleText}</span>}
+							{row.sample?.kind === "size" && (
+								<span class="size" style={`--family: var(${row.sample.family})`}>
+									{sampleText}
+								</span>
+							)}
+							{row.sample?.kind === "space" && <span class="space" />}
+							{row.sample?.kind === "border" && <span class="box border" />}
+							{row.sample?.kind === "shadow" && <span class="box shadow" />}
+						</td>
+					)}
+				</tr>
+			))
+		}
+	</tbody>
+</DataTable>
+
+<style>
+	@layer components {
+		.family {
+			font-family: var(--token);
+			white-space: nowrap;
+		}
+
+		.size {
+			font-family: var(--family);
+			font-size: var(--token);
+			line-height: var(--line-height-heading);
+			white-space: nowrap;
+		}
+
+		.space {
+			display: block;
+			inline-size: var(--token);
+			block-size: var(--space-2);
+			background-color: var(--color-accent);
+		}
+
+		.box {
+			display: block;
+			inline-size: var(--space-6);
+			block-size: var(--space-4);
+			background-color: var(--color-surface);
+		}
+
+		.border {
+			border: var(--token) solid var(--color-border);
+		}
+
+		.shadow {
+			margin-block-end: var(--space-1);
+			border: var(--border-width) solid var(--color-border);
+			box-shadow: var(--token);
+		}
+	}
+</style>

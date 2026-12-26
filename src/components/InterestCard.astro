@@ -4,15 +4,18 @@ import { type InterestIcon, interestIcons } from "./interest-icons";
 interface Props {
 	title: string;
 	icon: InterestIcon;
+	/** The title's heading level, so it fits under the page's own headings. */
+	level?: 3 | 4;
 }
 
-const { title, icon } = Astro.props;
+const { title, icon, level = 3 } = Astro.props;
+const Heading = `h${level}` as const;
 ---
 
 <li class="card">
 	<span class="art" aria-hidden="true" set:html={interestIcons[icon]} />
 	<div class="content">
-		<h3 class="title">{title}</h3>
+		<Heading class="title">{title}</Heading>
 		<p class="text"><slot /></p>
 	</div>
 </li>

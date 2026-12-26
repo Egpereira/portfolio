@@ -3,6 +3,7 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { interestIcons } from "./components/interest-icons";
 import { industries } from "./data/industries";
+import { type MagooPage, magooPages } from "./data/magoo";
 import { skills } from "./data/skills";
 
 const localized = z.object({ en: z.string(), "pt-BR": z.string() });
@@ -160,4 +161,122 @@ const about = defineCollection({
 	}),
 });
 
-export const collections = { experience, about, projects, deepDives };
+/** The components the design system page documents, in the order it shows them, with their files in src/components/. */
+export const documentedComponents = {
+	"button-link": "ButtonLink.astro",
+	link: "ExternalLink.astro",
+	"skip-link": "SkipLink.astro",
+	"caption-box": "Section.astro",
+	"theme-toggle": "ThemeToggle.astro",
+	"language-menu": "LanguageMenu.astro",
+	disclosure: "Disclosure.astro",
+	"project-card": "ProjectCard.astro",
+	"interest-card": "InterestCard.astro",
+	"skill-tags": "SkillTags.astro",
+	"evidence-list": "EvidenceList.astro",
+} as const;
+
+export type DocumentedComponent = keyof typeof documentedComponents;
+
+const paragraphs = z.array(z.string()).min(1);
+const tokenGroup = z.object({ title: z.string(), intro: paragraphs });
+const magooPage = z.enum(Object.keys(magooPages) as [MagooPage]);
+
+/** The /design-system page in one language: `en.yaml` and `pt-br.yaml`. */
+const designSystem = defineCollection({
+	loader: glob({ pattern: "*.yaml", base: "./src/content/design-system" }),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		lead: z.string(),
+		intro: paragraphs,
+		/**
+		 * The sentence crediting Magoo and its author, after the intro: "{before} Magoo{by} Marcelo Sales.".
+		 * `authorLanguage` names the language of the author's site when it differs from the page's, inside the link so it can't be read as Magoo's.
+		 */
+		magoo: z.object({
+			before: z.string(),
+			by: z.string(),
+			authorLanguage: z.string().optional(),
+		}),
+		/** Short labels: headings of tables and lists, and link text. */
+		labels: z.object({
+			onThisPage: z.string(),
+			code: z.string(),
+			token: z.string(),
+			value: z.string(),
+			use: z.string(),
+			sample: z.string(),
+			light: z.string(),
+			dark: z.string(),
+			pair: z.string(),
+			minimum: z.string(),
+			on: z.string(),
+			sampleText: z.string(),
+			families: z.string(),
+			sizes: z.string(),
+			colourTable: z.string(),
+			spacingTable: z.string(),
+			shapeTable: z.string(),
+			motionTable: z.string(),
+			example: z.string(),
+			states: z.string(),
+			accessibility: z.string(),
+			follows: z.string(),
+			foundations: z.string(),
+		}),
+		/** Text inside the live examples of components. */
+		examples: z.object({
+			getInTouch: z.string(),
+			seeProjects: z.string(),
+			downloadPdf: z.string(),
+			internalLink: z.string(),
+			externalLink: z.string(),
+			disclosureSummary: z.string(),
+			disclosureText: z.string(),
+		}),
+		tokens: z.object({
+			title: z.string(),
+			intro: paragraphs,
+			colour: tokenGroup.extend({
+				contrastTitle: z.string(),
+				contrastIntro: z.string(),
+			}),
+			type: tokenGroup,
+			spacing: tokenGroup,
+			shape: tokenGroup,
+			motion: tokenGroup,
+			/** What each token in src/data/design-tokens.ts is for, by name. */
+			uses: z.record(z.string().startsWith("--"), z.string()),
+			/** What each colour pair in src/data/design-tokens.ts is for, by id. */
+			pairs: z.record(z.string(), z.string()),
+		}),
+		components: z.object({
+			title: z.string(),
+			intro: paragraphs,
+			items: z.record(
+				z.enum(Object.keys(documentedComponents) as [DocumentedComponent]),
+				z.object({
+					name: z.string(),
+					summary: z.string(),
+					/** For components that can't be repeated on the page, where to find the real one. */
+					seeIt: z.string().optional(),
+					states: z
+						.array(z.object({ name: z.string(), text: z.string() }))
+						.min(1),
+					accessibility: paragraphs,
+					/** The Magoo pages it follows, by their key in src/data/magoo.ts. */
+					magoo: z.array(magooPage).min(1),
+				}),
+			),
+		}),
+	}),
+});
+
+export const collections = {
+	experience,
+	about,
+	projects,
+	deepDives,
+	designSystem,
+};

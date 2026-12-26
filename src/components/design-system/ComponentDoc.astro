@@ -1,0 +1,141 @@
+---
+import type { CollectionEntry } from "astro:content";
+import {
+	type DocumentedComponent,
+	documentedComponents,
+} from "../../content.config";
+import { magooVersion } from "../../data/magoo";
+import type { Language } from "../../i18n/ui";
+import MagooLinks from "./MagooLinks.astro";
+
+type Page = CollectionEntry<"designSystem">["data"];
+
+interface Props {
+	id: DocumentedComponent;
+	doc: Page["components"]["items"][DocumentedComponent];
+	labels: Page["labels"];
+	lang: Language;
+}
+
+const { id, doc, labels, lang } = Astro.props;
+---
+
+<section class="component" id={`component-${id}`}>
+	<header class="intro">
+		<h3 class="title">{doc.name}</h3>
+		<p class="file"><code>src/components/{documentedComponents[id]}</code></p>
+		<p>{doc.summary}</p>
+	</header>
+	{
+		doc.seeIt ? (
+			<p class="see-it">{doc.seeIt}</p>
+		) : (
+			<div class="example">
+				<p class="label">{labels.example}</p>
+				<slot />
+			</div>
+		)
+	}
+	<div class="notes">
+		<div class="note">
+			<h4 class="subtitle">{labels.states}</h4>
+			<dl class="items">
+				{
+					doc.states.map((state) => (
+						<div class="item">
+							<dt class="state">{state.name}</dt>
+							<dd>{state.text}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+		<div class="note">
+			<h4 class="subtitle">{labels.accessibility}</h4>
+			<ul class="items" role="list">
+				{doc.accessibility.map((text) => <li class="item">{text}</li>)}
+			</ul>
+		</div>
+	</div>
+	<MagooLinks label={`${labels.follows} ${magooVersion}`} pages={doc.magoo} lang={lang} />
+</section>
+
+<style>
+	@layer components {
+		.component {
+			display: grid;
+			gap: var(--space-3);
+			padding-block-start: var(--space-4);
+			border-block-start: var(--border-width) solid var(--color-border);
+		}
+
+		.intro {
+			display: grid;
+			gap: var(--space-1);
+			max-inline-size: var(--measure);
+		}
+
+		.title {
+			font-family: var(--font-heading-small);
+			font-size: var(--font-size-h3);
+		}
+
+		.file,
+		.see-it {
+			color: var(--color-text-muted);
+		}
+
+		.file {
+			font-size: var(--font-size-small);
+		}
+
+		.example {
+			display: grid;
+			gap: var(--space-2);
+			justify-items: start;
+			padding: var(--space-3);
+			border: var(--border-width-thin) dashed var(--color-border);
+		}
+
+		.label {
+			color: var(--color-text-muted);
+			font-size: var(--font-size-small);
+			font-weight: var(--font-weight-strong);
+		}
+
+		.notes {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+			gap: var(--space-4) var(--space-6);
+		}
+
+		.note {
+			display: grid;
+			align-content: start;
+			gap: var(--space-2);
+		}
+
+		/* A size and family above the items' bold body text, so the two levels read apart. */
+		.subtitle {
+			font-family: var(--font-heading-small);
+			font-size: var(--font-size-lead);
+		}
+
+		.items {
+			display: grid;
+			gap: var(--space-2);
+			padding: 0;
+			list-style: none;
+		}
+
+		/* The rule marks each item as part of the group above it, like the Evidence list. */
+		.item {
+			padding-inline-start: var(--space-2);
+			border-inline-start: var(--border-width) solid var(--color-accent);
+		}
+
+		.state {
+			font-weight: var(--font-weight-strong);
+		}
+	}
+</style>

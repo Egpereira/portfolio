@@ -1,0 +1,45 @@
+---
+import type { MagooPage } from "../../data/magoo";
+import type { Language } from "../../i18n/ui";
+import MagooLinks from "./MagooLinks.astro";
+
+interface Props {
+	id: string;
+	title: string;
+	intro: string[];
+	lang: Language;
+	/** The Magoo foundations the group's tokens put into practice, and the label that leads them. */
+	foundations?: { label: string; pages: readonly MagooPage[] };
+}
+
+const { id, title, intro, lang, foundations } = Astro.props;
+---
+
+<section class="group" id={id}>
+	<h3 class="title">{title}</h3>
+	<div class="intro">
+		{intro.map((text) => <p>{text}</p>)}
+		{foundations && <MagooLinks {...foundations} lang={lang} />}
+	</div>
+	<slot />
+</section>
+
+<style>
+	@layer components {
+		.group {
+			display: grid;
+			gap: var(--space-3);
+		}
+
+		.title {
+			font-family: var(--font-heading-small);
+			font-size: var(--font-size-h3);
+		}
+
+		.intro {
+			display: grid;
+			gap: var(--space-2);
+			max-inline-size: var(--measure);
+		}
+	}
+</style>

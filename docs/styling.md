@@ -22,7 +22,7 @@ The `reset` layer is based on [Josh Comeau's custom CSS reset](https://www.joshw
 - Components use semantic tokens. The one exception is the spacing scale, which components use directly.
 - Spacing is on an 8px grid: `--space-N` is N × 8px (`--space-1` is 8px, `--space-3` is 24px). `--space-half` (4px) and `--space-quarter` (2px) are only for tightly related items, such as an icon and its label.
 - Colours are written with `light-dark()`, so each token carries its light and dark value and follows the visitor's `prefers-color-scheme`. To force a theme, set `--color-scheme` to `light` or `dark`; `base` applies it. The theme toggle does this by setting `data-theme` on the root element, which `tokens.preferences` turns into `--color-scheme`.
-- Every text and UI colour pair meets WCAG 2.2 AA in both themes: 4.5:1 for text, 3:1 for borders, focus rings and icons. Check new pairs before adding them.
+- Every text and UI colour pair meets WCAG 2.2 AA in both themes: 4.5:1 for text, 3:1 for borders, focus rings and icons. Every pair the site draws is listed in `colourPairs` in `src/data/design-tokens.ts`, where a unit test checks it in both themes; add a new pair there.
 - The layers run `tokens.primitives`, then `tokens.design`, then `tokens.preferences`, which applies the visitor's accessibility preferences: the duration tokens become `0s` under `prefers-reduced-motion: reduce`, and `--pattern-page` becomes `none` under `prefers-contrast: more`.
 
 ## Layout
@@ -136,6 +136,15 @@ Printing is for the Résumé, which the build also prints to PDF; other pages pr
 - Browsers drop backgrounds when printing, so anything that relies on a background for contrast, such as the section caption boxes, gets a plain print style.
 - Keep headings with what follows (`break-after: avoid`) and keep short blocks such as a bullet in one piece (`break-inside: avoid`), but let long blocks such as a whole role break across pages.
 - Links in the Résumé are absolute, so they still work in the PDF.
+
+## The design system page
+
+`/design-system/` (and `/pt-br/design-system/`) documents the tokens and components. It reads token values from the token stylesheets, so no value is ever copied in, but it lists tokens and components by name:
+
+- **A new or renamed semantic token**: add its name to its list in `src/data/design-tokens.ts` (a unit test fails on a listed token that doesn't exist), and say what it's for under `tokens.uses` in both `src/content/design-system/en.yaml` and `pt-br.yaml` (the build fails on a missing one). Spacing steps are picked up on their own.
+- **A new reusable component**: add it to `documentedComponents` in `src/content.config.ts` with its file, its text (states, accessibility notes, the Magoo pages it follows) to both YAML files, and a live example in `src/components/design-system/DesignSystem.astro`. A component that can only appear once on a page, such as the skip link, gets `seeIt` instead of an example. Page layouts built from components aren't listed.
+- **A new Magoo page**: add its English and Portuguese name and path to `src/data/magoo.ts`, which also holds the Magoo version the page cites and the author the intro credits.
+- **A change to a component's states or behaviour**: update its entry in the same commit.
 
 ## What is checked automatically
 
