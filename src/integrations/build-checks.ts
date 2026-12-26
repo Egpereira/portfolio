@@ -10,6 +10,7 @@ interface Page {
 	file: string;
 	root: HTMLElement;
 	ids: Set<string>;
+	duplicateIds: string[];
 }
 
 const placeholderPhrases = /coming soon|em breve|\blorem\b/gi;
@@ -123,6 +124,12 @@ function checkPlaceholders(page: Page) {
 	return [...found].map((word) => `has placeholder text: "${word}"`);
 }
 
+/** The ids used by more than one element, which break anchors, labels and ARIA references. */
+export function findDuplicateIds(ids: string[]): string[] {
+	const seen = new Set<string>();
+	return [...new Set(ids.filter((id) => seen.has(id) || !seen.add(id)))];
+}
+
 function checkLanguages(page: Page, pages: Map<string, Page>) {
 	const isPortuguese = page.path.startsWith(`${otherLanguage}/`);
 	const counterpart = isPortuguese
@@ -131,7 +138,7 @@ function checkLanguages(page: Page, pages: Map<string, Page>) {
 	return pages.has(counterpart) ? [] : [`has no counterpart at ${counterpart}`];
 }
 
-/** Fails the build when a page has a broken link, no title or description, placeholder text or only one language. */
+/** Fails the build when a page has a broken link, a repeated id, no title or description, placeholder text or only one language. */
 export function buildChecks(): AstroIntegration {
 	let site: URL;
 	return {
@@ -147,11 +154,17 @@ export function buildChecks(): AstroIntegration {
 				const pages = new Map<string, Page>();
 				for (const file of await htmlFiles(root)) {
 					const html = parse(await readFile(file, "utf8"));
-					const ids = new Set(
-						html.querySelectorAll("[id]").map((element) => element.id),
-					);
+					const allIds = html
+						.querySelectorAll("[id]")
+						.map((element) => element.id);
 					const path = pathOf(root, file);
-					pages.set(path, { path, file, root: html, ids });
+					pages.set(path, {
+						path,
+						file,
+						root: html,
+						ids: new Set(allIds),
+						duplicateIds: findDuplicateIds(allIds),
+					});
 				}
 				const problems: string[] = [];
 				for (const page of pages.values()) {
@@ -159,6 +172,9 @@ export function buildChecks(): AstroIntegration {
 						...(await checkLinks(root, site, page, pages)),
 						...checkHead(page),
 						...checkLanguages(page, pages),
+						...page.duplicateIds.map(
+							(id) => `uses the id "${id}" more than once`,
+						),
 						...checkPlaceholders(page),
 					];
 					problems.push(...found.map((problem) => `${page.path} ${problem}`));

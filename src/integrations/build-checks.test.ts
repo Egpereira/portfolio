@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findPlaceholders } from "./build-checks";
+import { findDuplicateIds, findPlaceholders } from "./build-checks";
 
 describe("findPlaceholders", () => {
 	it("finds placeholder phrases in any case", () => {
@@ -26,5 +26,17 @@ describe("findPlaceholders", () => {
 
 	it("passes words that only contain a marker", () => {
 		expect(findPlaceholders("Lorentz, TODOS, FIXMEs")).toEqual([]);
+	});
+});
+
+describe("findDuplicateIds", () => {
+	it("lists each repeated id once", () => {
+		expect(findDuplicateIds(["main", "menu", "menu", "title", "menu"])).toEqual(
+			["menu"],
+		);
+	});
+
+	it("passes unique ids", () => {
+		expect(findDuplicateIds(["main", "menu"])).toEqual([]);
 	});
 });
