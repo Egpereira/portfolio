@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import athenaAndKai from "../assets/athena-and-kai.png";
+import cats from "../assets/athena-kai-404.png";
 import { localizePath } from "../i18n/routes";
 import { type Language, ui } from "../i18n/ui";
 import ButtonLink from "./ButtonLink.astro";
@@ -30,9 +30,9 @@ const { pages } = ui[lang];
 	</div>
 	<Image
 		class="art"
-		src={athenaAndKai}
+		src={cats}
 		alt={t.imageAlt}
-		widths={[480, 800, athenaAndKai.width]}
+		widths={[480, 800, cats.width]}
 		sizes="(width >= 60rem) 55vw, min(100vw, 36rem)"
 		loading="eager"
 	/>
